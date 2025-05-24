@@ -1,0 +1,243 @@
+Course ID,Language,Description,Question Type,Question,Solution
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,Write a program that takes a number N from the user and prints all numbers from 1 to N using a for loop. Example: Input: 5; Output: 1 2 3 4 5,"N = int(input('Enter a number: '))
+for i in range(1, N+1):
+    print(i, end=' ')"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that takes a list L and prints its elements doubled using a for loop. Example: Input: [1, 2, 3]; Output: 2 4 6","L = eval(input('Enter a list: '))
+for i in range(len(L)):
+    L[i] = L[i] * 2
+print(L)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,Write a program that sums every odd number from 1 to N using a for loop. Example: Input: 5; Output: 9 (1+3+5),"N = int(input('Enter a number: '))
+sum_odd = 0
+for i in range(1, N+1, 2):
+    sum_odd += i
+print(sum_odd)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that takes a list L and removes every even number from it, printing the same list. Example: Input: [1, 2, 3, 4]; Output: [1, 3]
+Note: Be cautious of modifying a list while iterating.","L = eval(input('Enter a list: '))
+for num in L[:]:
+    if num % 2 == 0:
+        L.remove(num)
+print(L)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that takes a list L and counts float numbers in it. Example: Input: [1.3, 2, '5', 6.43]; Output: 2","L = eval(input('Enter a list: '))
+count = 0
+for item in L:
+    if isinstance(item, float):
+        count += 1
+print(count)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,Write a program that takes a number N and prints how many times it can be divided by 2 to reach 1. Example: Input: 13; Output: 3 (13->6->3->1),"N = int(input('Enter a number: '))
+count = 0
+while N > 1:
+    N = N // 2
+    count += 1
+print(count)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that creates a list of squares from 1 to N using a for loop. Example: Input: 4; Output: [1, 4, 9, 16]","N = int(input('Enter a number: '))
+squares = []
+for i in range(1, N+1):
+    squares.append(i ** 2)
+print(squares)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that uses nested for loops to print a 3x3 grid of stars. Example: Output: * * *
+* * *
+* * *","for i in range(3):
+    for j in range(3):
+        print('*', end=' ')
+    print()"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that takes a list L and reverses it in place using a for loop. Example: Input: [1, 2, 3]; Output: [3, 2, 1]","L = eval(input('Enter a list: '))
+for i in range(len(L)//2):
+    L[i], L[len(L)-1-i] = L[len(L)-1-i], L[i]
+print(L)"
+CSCI 102,Python,Iterations (for) and Lists,Complete Code Task,"Write a program that takes a string and prints each character with its index using a for loop. Example: Input: 'cat'; Output: 0 c
+1 a
+2 t","s = input('Enter a string: ')
+for i in range(len(s)):
+    print(i, s[i])"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should print numbers from 0 to 4 but has an error.
+```python
+for i in range(5, -1, -1):
+    print(i)
+```","for i in range(5):
+    print(i)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should sum a list but has an error.
+```python
+L = [1, 2, 3]
+sum = 0
+for i in range(len(L)+1):
+    sum += L[i]
+print(sum)
+```","L = [1, 2, 3]
+sum = 0
+for i in range(len(L)):
+    sum += L[i]
+print(sum)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should print odd numbers from 1 to 5 but has an error.
+```python
+for i in range(0, 5, 2):
+    print(i)
+```","for i in range(1, 6, 2):
+    print(i)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should find the smallest number in a list but has an error.
+```python
+L = [5, 2, 8]
+smallest = 0
+for num in L:
+    if num < smallest:
+        smallest = num
+print(smallest)
+```","L = [5, 2, 8]
+smallest = L[0]
+for num in L:
+    if num < smallest:
+        smallest = num
+print(smallest)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should count numbers > 10 in a list but has an error.
+```python
+L = [5, 15, 8, 12]
+count = 0
+for num in L:
+    if num > 10
+        count += 1
+print(count)
+```","L = [5, 15, 8, 12]
+count = 0
+for num in L:
+    if num > 10:
+        count += 1
+print(count)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should append even numbers to a new list but has an error.
+```python
+L = [1, 2, 3, 4]
+evens = []
+for num in L:
+    if num % 2 == 0:
+        evens.append(num + 1)
+print(evens)
+```","L = [1, 2, 3, 4]
+evens = []
+for num in L:
+    if num % 2 == 0:
+        evens.append(num)
+print(evens)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should print a string’s characters but has an error.
+```python
+s = 'hello'
+for i in range(len(s)-1):
+    print(s[i])
+```","s = 'hello'
+for i in range(len(s)):
+    print(s[i])"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should reverse a list but has an error.
+```python
+L = [1, 2, 3]
+for i in range(len(L)):
+    L[i] = L[len(L)-1-i]
+print(L)
+```","L = [1, 2, 3]
+for i in range(len(L)//2):
+    L[i], L[len(L)-1-i] = L[len(L)-1-i], L[i]
+print(L)"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should print a 2x2 grid but has an error.
+```python
+for i in range(2):
+    for j in range(2):
+        print('*')
+    print()
+```","for i in range(2):
+    for j in range(2):
+        print('*', end=' ')
+    print()"
+CSCI 102,Python,Iterations (for) and Lists,Debug and Correct Task,"The following code should calculate the sum of squares but has an error.
+```python
+sum = 0
+for i in range(1, 4):
+    sum += i * i
+print(sum)
+```","sum = 0
+for i in range(1, 4):
+    sum += i * i
+print(sum)
+# No error in this code."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+for i in range(3):
+    print(i * 2)
+```","0
+2
+4
+Explanation: i takes values 0, 1, 2; each is multiplied by 2."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+L = [1, 2, 3]
+for num in L:
+    num += 1
+print(L)
+```","[1, 2, 3]
+Explanation: num += 1 updates the loop variable, not the list."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+sum = 0
+for i in range(1, 5, 2):
+    sum += i
+print(sum)
+```","4
+Explanation: i takes 1, 3; sum = 1 + 3 = 4."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+L = [4, 1, 3]
+smallest = L[0]
+for num in L:
+    if num < smallest:
+        smallest = num
+print(smallest)
+```","1
+Explanation: smallest starts at 4, updates to 1 (4>1), 3>1 so no change."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+s = 'py'
+for i in range(len(s)):
+    print(s[i])
+```","p
+y
+Explanation: i takes 0, 1; prints s[0]='p', s[1]='y'."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+L = [0, 1, 0]
+count = 0
+for num in L:
+    if num == 0:
+        count += 1
+print(count)
+```","2
+Explanation: num takes 0, 1, 0; counts 0 twice."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+for i in range(2):
+    for j in range(2):
+        print(i + j)
+```","0
+1
+1
+2
+Explanation: i=0, j=0,1 prints 0,1; i=1, j=0,1 prints 1,2."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+L = [1, 2, 3]
+for i in range(len(L)):
+    L[i] += 1
+print(L)
+```","[2, 3, 4]
+Explanation: i takes 0, 1, 2; L[0]=2, L[1]=3, L[2]=4."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+count = 0
+for num in [5, 10, 15]:
+    if num > 10:
+        count += 1
+print(count)
+```","1
+Explanation: num takes 5, 10, 15; only 15 > 10, so count = 1."
+CSCI 102,Python,Iterations (for) and Lists,Trace and Find Output Task,"What is the output of this code?
+```python
+squares = []
+for i in range(1, 3):
+    squares.append(i * i)
+print(squares)
+```","[1, 4]
+Explanation: i takes 1, 2; appends 1*1=1, 2*2=4."

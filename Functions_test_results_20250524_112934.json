@@ -1,0 +1,929 @@
+[
+  {
+    "id": 451,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "3, 4",
+        "expected": "7",
+        "actual": "7",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-1, 5",
+        "expected": "4",
+        "actual": "4",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "10, -10",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 452,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "2, 3",
+        "expected": "6",
+        "actual": "6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "-6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "4, -4",
+        "expected": "-16",
+        "actual": "-16",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 453,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "\"es\"",
+        "expected": "\"Hola\"",
+        "actual": "Hola",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"fr\"",
+        "expected": "\"Bonjour\"",
+        "actual": "Bonjour",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"en\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"xx\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 454,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "5",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "7",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "-1",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 455,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "\"Hello\", \"World\"",
+        "expected": "\"HelloWorld\"",
+        "actual": "HelloWorld",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"\", \"test\"",
+        "expected": "\"test\"",
+        "actual": "test",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"a\", \"\"",
+        "expected": "\"a\"",
+        "actual": "a",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"py\", \"thon\"",
+        "expected": "\"python\"",
+        "actual": "python",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 456,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "4",
+        "expected": "16",
+        "actual": "16",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-3",
+        "expected": "9",
+        "actual": "9",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 457,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "lambda x: x + 1, 5",
+        "expected": "7",
+        "actual": "7",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "lambda x: x * 2, 3",
+        "expected": "12",
+        "actual": "12",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "lambda x: x + 1, 0",
+        "expected": "2",
+        "actual": "2",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x * 2, -1",
+        "expected": "4",
+        "actual": "-4",
+        "error": "",
+        "difference": {
+          "Your Output": "-4",
+          "Expected Output": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": 458,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-5",
+        "expected": "False",
+        "actual": "False",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "True",
+        "actual": "True",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 459,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "5",
+        "expected": "-5",
+        "actual": "-5",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-3",
+        "expected": "3",
+        "actual": "3",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "10",
+        "expected": "-10",
+        "actual": "-10",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 460,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "\"World\"",
+        "expected": "\"HelloWorld\"",
+        "actual": "HelloWorld",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"Test\"",
+        "expected": "\"HelloTest\"",
+        "actual": "HelloTest",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"123\"",
+        "expected": "\"Hello123\"",
+        "actual": "Hello123",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 461,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "2, 3",
+        "expected": "5",
+        "actual": "5",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-1, 1",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "5, 5",
+        "expected": "10",
+        "actual": "10",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 462,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "11",
+        "actual": "11\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "11\nNone",
+          "Expected Output": "11"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "12",
+        "actual": "11\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "11\nNone",
+          "Expected Output": "12"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-5",
+        "expected": "5",
+        "actual": "11\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "11\nNone",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "10",
+        "actual": "11\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "11\nNone",
+          "Expected Output": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 463,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "3, 4",
+        "expected": "12",
+        "actual": "12",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "-6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "2, 2",
+        "expected": "4",
+        "actual": "4",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 464,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "\"Hi\", \"There\"",
+        "expected": "\"HiThere\"",
+        "actual": "HiThere",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"\", \"x\"",
+        "expected": "\"x\"",
+        "actual": "x",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"a\", \"b\"",
+        "expected": "\"ab\"",
+        "actual": "ab",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"Test\", \"\"",
+        "expected": "\"Test\"",
+        "actual": "Test",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 465,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "lambda x: x + 1, 5",
+        "expected": "6",
+        "actual": "6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "lambda x: x * 2, 3",
+        "expected": "6",
+        "actual": "6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "lambda x: x + 1, 0",
+        "expected": "1",
+        "actual": "1",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "lambda x: x * 2, -1",
+        "expected": "-2",
+        "actual": "-2",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 466,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "3",
+        "expected": "9",
+        "actual": "9",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-2",
+        "expected": "4",
+        "actual": "4",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "5",
+        "expected": "25",
+        "actual": "25",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 467,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "\"es\"",
+        "expected": "\"Hola\"",
+        "actual": "Hola",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"en\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"fr\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "\"\"",
+        "expected": "\"Hello\"",
+        "actual": "Hello",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 468,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "5",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "7",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "-1",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 469,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "-5",
+        "expected": "False",
+        "actual": "False",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "True",
+        "actual": "True",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 470,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"There\"",
+        "expected": "\"HiThere\"",
+        "actual": "HiThere\nHiThere",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere\nHiThere",
+          "Expected Output": "\"HiThere\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"Hi\"",
+        "actual": "HiThere\nHi",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere\nHi",
+          "Expected Output": "\"Hi\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Test\"",
+        "expected": "\"HiTest\"",
+        "actual": "HiThere\nHiTest",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere\nHiTest",
+          "Expected Output": "\"HiTest\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"123\"",
+        "expected": "\"Hi123\"",
+        "actual": "HiThere\nHi123",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere\nHi123",
+          "Expected Output": "\"Hi123\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 471,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 472,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 473,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 474,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 475,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 476,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 477,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 478,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 479,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 480,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

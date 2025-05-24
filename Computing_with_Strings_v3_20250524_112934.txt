@@ -1,0 +1,1010 @@
+import csv
+from math import pi, sqrt, sin, radians
+
+# List to hold all questions for topic: Computing with Strings v3
+questions = []
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Reverse String**
+Write a function that reverses a string using slicing.
+
+**Input Format**: A string.
+**Output Format**: A reversed string.
+**Constraints**: None.
+**Example**:
+- Input: \"hello\"
+- Output: \"olleh\"',
+    'solution': 'def reverse_string(s: str) -> str:
+    return s[::-1]',
+    'test_case_1': 'Input: \"hello\" → Output: \"olleh\"',
+    'test_case_2': 'Input: \"\" → Output: \"\"',
+    'test_case_3': 'Input: \"a\" → Output: \"a\"',
+    'test_case_4': 'Input: \"Python\" → Output: \"nohtyP\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'olleh',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Code compiled successfully.',
+    'Test Case 2 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 3': 'a',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'nohtyP',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Count Characters**
+Write a function that counts occurrences of a character in a string.
+
+**Input Format**: A string and a character (single string).
+**Output Format**: An integer.
+**Constraints**: Character is a single char.
+**Example**:
+- Input: \"hello\", \"l\"
+- Output: 2',
+    'solution': 'def count_char(s: str, c: str) -> int:
+    return s.count(c)',
+    'test_case_1': 'Input: \"hello\", \"l\" → Output: 2',
+    'test_case_2': 'Input: \"python\", \"p\" → Output: 1',
+    'test_case_3': 'Input: \"\", \"a\" → Output: 0',
+    'test_case_4': 'Input: \"aaa\", \"a\" → Output: 3',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '2',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '1',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '0',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '3',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Shift Characters**
+Write a function that shifts each character in a string by 1 using ord and chr.
+
+**Input Format**: A string of lowercase letters.
+**Output Format**: A string with each character shifted by 1 (e.g., \"a\" becomes \"b\").
+**Constraints**: Input contains only lowercase a-z.
+**Example**:
+- Input: \"abc\"
+- Output: \"bcd\"',
+    'solution': 'def shift_chars(s: str) -> str:
+    shifted = []
+    for c in s:
+        if c == \"z\":
+            shifted.append(\"a\")
+        else:
+            shifted.append(chr(ord(c) + 1))
+    return \"\".join(shifted)',
+    'test_case_1': 'Input: \"abc\" → Output: \"bcd\"',
+    'test_case_2': 'Input: \"xyz\" → Output: \"yza\"',
+    'test_case_3': 'Input: \"a\" → Output: \"b\"',
+    'test_case_4': 'Input: \"\" → Output: \"\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'bcd',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'yza',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'b',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Code compiled successfully.',
+    'Test Case 4 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Evaluate Math String**
+Write a function that evaluates a string as a math expression.
+
+**Input Format**: A string with a valid math expression (e.g., \"1 + 2\").
+**Output Format**: A float or int result.
+**Constraints**: Expression is valid and uses +, -, *, /.
+**Example**:
+- Input: \"2 + 3\"
+- Output: 5',
+    'solution': 'def evaluate_math(s: str) -> float:
+    return eval(s)',
+    'test_case_1': 'Input: \"2 + 3\" → Output: 5',
+    'test_case_2': 'Input: \"10 - 4\" → Output: 6',
+    'test_case_3': 'Input: \"3 * 4\" → Output: 12',
+    'test_case_4': 'Input: \"8 / 2\" → Output: 4.0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '6',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '12',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '4.0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Capitalize First**
+Write a function that capitalizes the first character of a string.
+
+**Input Format**: A string.
+**Output Format**: A string with first char capitalized.
+**Constraints**: None.
+**Example**:
+- Input: \"hello\"
+- Output: \"Hello\"',
+    'solution': 'def capitalize_first(s: str) -> str:
+    return s.capitalize()',
+    'test_case_1': 'Input: \"hello\" → Output: \"Hello\"',
+    'test_case_2': 'Input: \"WORLD\" → Output: \"World\"',
+    'test_case_3': 'Input: \"\" → Output: \"\"',
+    'test_case_4': 'Input: \"a\" → Output: \"A\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Hello',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'World',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'A',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Remove Ends**
+Write a function that removes the first and last characters of a string.
+
+**Input Format**: A string.
+**Output Format**: A string without first and last chars.
+**Constraints**: String length >= 2.
+**Example**:
+- Input: \"hello\"
+- Output: \"ell\"',
+    'solution': 'def remove_ends(s: str) -> str:
+    return s[1:-1]',
+    'test_case_1': 'Input: \"hello\" → Output: \"ell\"',
+    'test_case_2': 'Input: \"python\" → Output: \"ytho\"',
+    'test_case_3': 'Input: \"ab\" → Output: \"\"',
+    'test_case_4': 'Input: \"testcase\" → Output: \"estcas\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'ell',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'ytho',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'estcas',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Repeat Ends**
+Write a function that repeats the first and last characters of a string n times.
+
+**Input Format**: A string and an integer n.
+**Output Format**: A string.
+**Constraints**: n >= 0, string length >= 1.
+**Example**:
+- Input: \"hello\", 2
+- Output: \"hhll\"',
+    'solution': 'def repeat_ends(s: str, n: int) -> str:
+    return s[0] * n + s[-1] * n',
+    'test_case_1': 'Input: \"hello\", 2 → Output: \"hhll\"',
+    'test_case_2': 'Input: \"a\", 3 → Output: \"aaa\"',
+    'test_case_3': 'Input: \"python\", 0 → Output: \"\"',
+    'test_case_4': 'Input: \"test\", 1 → Output: \"tt\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hhoo',
+    'Test Case 1 Status': 'FAILED: Expected \'\"hhll\"\', Got \'hhoo\'',
+    'Compiler Output 2': 'aaaaaa',
+    'Test Case 2 Status': 'FAILED: Expected \'\"aaa\"\', Got \'aaaaaa\'',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'tt',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Swap Case**
+Write a function that swaps the case of all characters in a string.
+
+**Input Format**: A string.
+**Output Format**: A string with cases swapped.
+**Constraints**: None.
+**Example**:
+- Input: \"Hello\"
+- Output: \"hELLO\"',
+    'solution': 'def swap_case(s: str) -> str:
+    return s.swapcase()',
+    'test_case_1': 'Input: \"Hello\" → Output: \"hELLO\"',
+    'test_case_2': 'Input: \"WORLD\" → Output: \"world\"',
+    'test_case_3': 'Input: \"\" → Output: \"\"',
+    'test_case_4': 'Input: \"a1B\" → Output: \"A1b\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hELLO',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'world',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'A1b',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**Check Vowel**
+Write a function that checks if a string starts with a vowel (a, e, i, o, u).
+
+**Input Format**: A string.
+**Output Format**: A boolean.
+**Constraints**: None.
+**Example**:
+- Input: \"apple\"
+- Output: True',
+    'solution': 'def starts_vowel(s: str) -> bool:
+    return s.lower().startswith((\"a\", \"e\", \"i\", \"o\", \"u\"))',
+    'test_case_1': 'Input: \"apple\" → Output: True',
+    'test_case_2': 'Input: \"Hello\" → Output: False',
+    'test_case_3': 'Input: \"\" → Output: False',
+    'test_case_4': 'Input: \"Egg\" → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Complete Code',
+    'question': '**String to Float**
+Write a function that converts a string to a float.
+
+**Input Format**: A string representing a number.
+**Output Format**: A float.
+**Constraints**: String is a valid number.
+**Example**:
+- Input: \"3.14\"
+- Output: 3.14',
+    'solution': 'def string_to_float(s: str) -> float:
+    return float(s)',
+    'test_case_1': 'Input: \"3.14\" → Output: 3.14',
+    'test_case_2': 'Input: \"0.0\" → Output: 0.0',
+    'test_case_3': 'Input: \"-5.2\" → Output: -5.2',
+    'test_case_4': 'Input: \"10\" → Output: 10.0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '3.14',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0.0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-5.2',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '10.0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Reverse**
+The following code should reverse a string but has an error.
+
+**Buggy Code**:
+```python
+def reverse(s):
+    return s[-1:0]
+```
+**Input Format**: A string.
+**Output Format**: A reversed string.
+**Example**:
+- Input: \"hello\"
+- Output: \"olleh\"',
+    'solution': 'def reverse(s: str) -> str:
+    return s[::-1]',
+    'test_case_1': 'Input: \"hello\" → Output: \"olleh\"',
+    'test_case_2': 'Input: \"\" → Output: \"\"',
+    'test_case_3': 'Input: \"a\" → Output: \"a\"',
+    'test_case_4': 'Input: \"Python\" → Output: \"nohtyP\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'olleh',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Code compiled successfully.',
+    'Test Case 2 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 3': 'a',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'nohtyP',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Bad Concatenation**
+The following code should concatenate strings with a dash but is incorrect.
+
+**Buggy Code**:
+```python
+def concat_dash(s1, s2):
+    return s1 + s2 - \"
+\"
+```
+**Input Format**: Two strings.
+**Output Format**: A string with a dash between.
+**Example**:
+- Input: \"hello\", \"world\"
+- Output: \"hello-world\"',
+    'solution': 'def concat_dash(s1: str, s2: str) -> str:
+    return s1 + \"-\" + s2',
+    'test_case_1': 'Input: \"hello\", \"world\" → Output: \"hello-world\"',
+    'test_case_2': 'Input: \"a\", \"b\" → Output: \"a-b\"',
+    'test_case_3': 'Input: \"python\", \"code\" → Output: \"python-code\"',
+    'test_case_4': 'Input: \"\", \"test\" → Output: \"-test\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hello-world',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'a-b',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'python-code',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-test',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Length**
+The following code should return string length but is wrong.
+
+**Buggy Code**:
+```python
+def get_len(s):
+    return len(s) + 1
+```
+**Input Format**: A string.
+**Output Format**: An integer length.
+**Example**:
+- Input: \"hello\"
+- Output: 5',
+    'solution': 'def get_len(s: str) -> int:
+    return len(s)',
+    'test_case_1': 'Input: \"hello\" → Output: 5',
+    'test_case_2': 'Input: \"\" → Output: 0',
+    'test_case_3': 'Input: \"a\" → Output: 1',
+    'test_case_4': 'Input: \"python\" → Output: 6',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '6',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Faulty Uppercase**
+The following code should convert to uppercase but has an error.
+
+**Buggy Code**:
+```python
+def to_upper(s):
+    return s.UPPER()
+```
+**Input Format**: A string.
+**Output Format**: A string in uppercase.
+**Example**:
+- Input: \"hello\"
+- Output: \"HELLO\"',
+    'solution': 'def to_upper(s: str) -> str:
+    return s.upper()',
+    'test_case_1': 'Input: \"hello\" → Output: \"HELLO\"',
+    'test_case_2': 'Input: \"World\" → Output: \"WORLD\"',
+    'test_case_3': 'Input: \"\" → Output: \"\"',
+    'test_case_4': 'Input: \"a1b\" → Output: \"A1B\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'HELLO',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'WORLD',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'A1B',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Find**
+The following code should find a substring but is incorrect.
+
+**Buggy Code**:
+```python
+def find_pos(s, sub):
+    return s.find(sub, 1)
+```
+**Input Format**: Two strings.
+**Output Format**: An integer position or -1.
+**Example**:
+- Input: \"hello\", \"h\"
+- Output: 0',
+    'solution': 'def find_pos(s: str, sub: str) -> int:
+    return s.find(sub)',
+    'test_case_1': 'Input: \"hello\", \"h\" → Output: 0',
+    'test_case_2': 'Input: \"hello\", \"l\" → Output: 2',
+    'test_case_3': 'Input: \"abc\", \"d\" → Output: -1',
+    'test_case_4': 'Input: \"\", \"a\" → Output: -1',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '0',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '2',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-1',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Bad Replace**
+The following code should replace all \"a\" with \"b\" but is wrong.
+
+**Buggy Code**:
+```python
+def replace_a(s):
+    return s.replace(\"a\", \"b\", 1)
+```
+**Input Format**: A string.
+**Output Format**: A string with all \"a\" replaced by \"b\".
+**Example**:
+- Input: \"aaa\"
+- Output: \"bbb\"',
+    'solution': 'def replace_a(s: str) -> str:
+    return s.replace(\"a\", \"b\")',
+    'test_case_1': 'Input: \"aaa\" → Output: \"bbb\"',
+    'test_case_2': 'Input: \"abc\" → Output: \"bbc\"',
+    'test_case_3': 'Input: \"\" → Output: \"\"',
+    'test_case_4': 'Input: \"xyz\" → Output: \"xyz\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'bbb',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'bbc',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'xyz',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Strip**
+The following code should strip whitespace but has an error.
+
+**Buggy Code**:
+```python
+def trim(s):
+    return s.strip(\" \")
+```
+**Input Format**: A string.
+**Output Format**: A string without leading/trailing whitespace.
+**Example**:
+- Input: \"  hello  \"
+- Output: \"hello\"',
+    'solution': 'def trim(s: str) -> str:
+    return s.strip()',
+    'test_case_1': 'Input: \"  hello  \" → Output: \"hello\"',
+    'test_case_2': 'Input: \"a\" → Output: \"a\"',
+    'test_case_3': 'Input: \"   \" → Output: \"\"',
+    'test_case_4': 'Input: \" hello world \" → Output: \"hello world\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hello',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'a',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Code compiled successfully.',
+    'Test Case 3 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 4': 'hello world',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Eval**
+The following code should evaluate a string but is incorrect.
+
+**Buggy Code**:
+```python
+def calc(s):
+    return int(s)
+```
+**Input Format**: A string with a math expression.
+**Output Format**: A float or int result.
+**Example**:
+- Input: \"2 + 3\"
+- Output: 5',
+    'solution': 'def calc(s: str) -> float:
+    return eval(s)',
+    'test_case_1': 'Input: \"2 + 3\" → Output: 5',
+    'test_case_2': 'Input: \"10 - 4\" → Output: 6',
+    'test_case_3': 'Input: \"3 * 2\" → Output: 6',
+    'test_case_4': 'Input: \"8 / 4\" → Output: 2.0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '6',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '6',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '2.0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Bad Ord**
+The following code should return the ord of the first char but is wrong.
+
+**Buggy Code**:
+```python
+def first_ord(s):
+    return ord(s)
+```
+**Input Format**: A string.
+**Output Format**: An integer (ASCII of first char).
+**Constraints**: String is non-empty.
+**Example**:
+- Input: \"hello\"
+- Output: 104',
+    'solution': 'def first_ord(s: str) -> int:
+    return ord(s[0])',
+    'test_case_1': 'Input: \"hello\" → Output: 104',
+    'test_case_2': 'Input: \"a\" → Output: 97',
+    'test_case_3': 'Input: \"Z\" → Output: 90',
+    'test_case_4': 'Input: \"python\" → Output: 112',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '104',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '97',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '90',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '112',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Repeat**
+The following code should repeat a string but has an error.
+
+**Buggy Code**:
+```python
+def repeat(s, n):
+    return s + n
+```
+**Input Format**: A string and an integer n.
+**Output Format**: A string repeated n times.
+**Example**:
+- Input: \"hi\", 3
+- Output: \"hihihi\"',
+    'solution': 'def repeat(s: str, n: int) -> str:
+    return s * n',
+    'test_case_1': 'Input: \"hi\", 3 → Output: \"hihihi\"',
+    'test_case_2': 'Input: \"a\", 0 → Output: \"\"',
+    'test_case_3': 'Input: \"xyz\", 2 → Output: \"xyzxyz\"',
+    'test_case_4': 'Input: \"test\", 1 → Output: \"test\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hihihi',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Code compiled successfully.',
+    'Test Case 2 Status': 'FAILED: Expected \'\"\"\', Got \'Code compiled successfully.\'',
+    'Compiler Output 3': 'xyzxyz',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'test',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"python\"
+print(s[1:4])
+```',
+    'solution': 'yth',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"Hello World\"
+print(s.lower())
+```',
+    'solution': 'hello world',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"banana\"
+print(s.find(\"na\"))
+```',
+    'solution': '2',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"  test  \"
+print(s.strip())
+```',
+    'solution': 'test',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"hello\"
+print(s.replace(\"l\", \"w\"))
+```',
+    'solution': 'hewwo',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"42\"
+print(int(s) * 2)
+```',
+    'solution': '84',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"abc\"
+print(s * 2)
+```',
+    'solution': 'abcabc',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"python\"
+print(s.startswith(\"py\"))
+```',
+    'solution': 'True',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"test\"
+print(s[0] + s[-1])
+```',
+    'solution': 'tt',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Computing with Strings v3',
+    'description': 'String Input, Casting, Evaluating Strings, String Library',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"abcdef\"
+print(s[::2])
+```',
+    'solution': 'ace',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+# Write to CSV
+output_file = 'Computing_with_Strings_v3_20250524_112934.csv'
+print(f'Writing results to {output_file}...')
+
+# All columns to include in the CSV
+fieldnames = ['course_id', 'language', 'topic', 'description', 'question_type', 'question', 'solution', 'test_case_1', 'test_case_2', 'test_case_3', 'test_case_4', 'status', 'comments', 'Compiler Output 1', 'Test Case 1 Status', 'Compiler Output 2', 'Test Case 2 Status', 'Compiler Output 3', 'Test Case 3 Status', 'Compiler Output 4', 'Test Case 4 Status']
+
+with open(output_file, 'w', newline='', encoding='utf-8') as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+    writer.writeheader()
+    for question in questions:
+        # Create a row with only the desired fields
+        row = {field: question.get(field, '') for field in fieldnames}
+        writer.writerow(row)
+
+print(f'Successfully wrote 30 questions to Computing_with_Strings_v3_20250524_112934.csv')

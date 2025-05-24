@@ -1,0 +1,275 @@
+Course ID,Language,Description,Question Type,Question,Solution
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a string as input and prints whether its length is even or odd. Example: Input: hello; Output: Odd,"text = input('Enter a string: ')
+if len(text) % 2 == 0:
+    print('Even')
+else:
+    print('Odd')"
+CSCI 102,Python,Making Choices,Complete Code Task,"Write a program that takes two numbers as input and prints whether their sum is greater than 10. Example: Input: 6, 5; Output: Greater than 10","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 + num2 > 10:
+    print('Greater than 10')
+else:
+    print('Not greater than 10')"
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a string as input and checks if it ends with 'ing'. Example: Input: running; Output: Ends with ing,"text = input('Enter a string: ')
+if text[-3:] == 'ing':
+    print('Ends with ing')
+else:
+    print('Does not end with ing')"
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a number as input and prints whether it is divisible by both 2 and 3. Example: Input: 6; Output: Divisible by both,"num = int(input('Enter a number: '))
+if num % 2 == 0 and num % 3 == 0:
+    print('Divisible by both')
+else:
+    print('Not divisible by both')"
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a string and prints whether it contains both 'a' and 'b'. Example: Input: apple; Output: Contains a but not b,"text = input('Enter a string: ')
+if 'a' in text and 'b' in text:
+    print('Contains both a and b')
+elif 'a' in text:
+    print('Contains a but not b')
+elif 'b' in text:
+    print('Contains b but not a')
+else:
+    print('Contains neither a nor b')"
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a number as input and prints whether it is positive and even. Example: Input: 4; Output: Positive and even,"num = int(input('Enter a number: '))
+if num > 0 and num % 2 == 0:
+    print('Positive and even')
+else:
+    print('Not positive and even')"
+CSCI 102,Python,Making Choices,Complete Code Task,"Write a program that takes two strings and prints whether the first is longer than the second. Example: Input: hello, hi; Output: Longer","str1 = input('Enter first string: ')
+str2 = input('Enter second string: ')
+if len(str1) > len(str2):
+    print('Longer')
+else:
+    print('Not longer')"
+CSCI 102,Python,Making Choices,Complete Code Task,Write a program that takes a number and checks if it is between -5 and 5 inclusive. Example: Input: 3; Output: Between -5 and 5,"num = float(input('Enter a number: '))
+if -5 <= num <= 5:
+    print('Between -5 and 5')
+else:
+    print('Not between -5 and 5')"
+CSCI 102,Python,Making Choices,Complete Code Task,"Write a program that takes a string and prints whether it has more than 3 vowels (a, e, i, o, u). Example: Input: audio; Output: More than 3 vowels","text = input('Enter a string: ')
+vowels = 'aeiou'
+count = 0
+for char in text:
+    if char in vowels:
+        count += 1
+if count > 3:
+    print('More than 3 vowels')
+else:
+    print('3 or fewer vowels')"
+CSCI 102,Python,Making Choices,Complete Code Task,"Write a program that takes a number and prints whether it is a perfect square (e.g., 4 = 2²). Example: Input: 16; Output: Perfect square
+Note: Use int(num ** 0.5) to check the square root.","num = int(input('Enter a number: '))
+root = int(num ** 0.5)
+if root * root == num:
+    print('Perfect square')
+else:
+    print('Not a perfect square')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Long' if the string is longer than 4 characters, but has an error.
+```python
+text = input('Enter a string: ')
+if len(text > 4):
+    print('Long')
+else:
+    print('Short')
+```","text = input('Enter a string: ')
+if len(text) > 4:
+    print('Long')
+else:
+    print('Short')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Equal' if two numbers are equal, but has an error.
+```python
+num1 = input('Enter first number: ')
+num2 = input('Enter second number: ')
+if num1 = num2:
+    print('Equal')
+else:
+    print('Not equal')
+```","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 == num2:
+    print('Equal')
+else:
+    print('Not equal')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Positive' if the number is positive, but has an error.
+```python
+num = float(input('Enter a number: '))
+if num > 0
+    print('Positive')
+else:
+    print('Not positive')
+```","num = float(input('Enter a number: '))
+if num > 0:
+    print('Positive')
+else:
+    print('Not positive')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Contains space' if the string has a space, but has an error.
+```python
+text = input('Enter a string: ')
+if ' ' in text
+    print('Contains space')
+else:
+    print('No space')
+```","text = input('Enter a string: ')
+if ' ' in text:
+    print('Contains space')
+else:
+    print('No space')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Even' if the number is even, but has an error.
+```python
+num = input('Enter a number: ')
+if num % 2 == 0:
+    print('Even')
+else:
+    print('Odd')
+```","num = int(input('Enter a number: '))
+if num % 2 == 0:
+    print('Even')
+else:
+    print('Odd')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Greater' if the first number is greater, but has an error.
+```python
+num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 > num2
+    print('Greater')
+else:
+    print('Not greater')
+```","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 > num2:
+    print('Greater')
+else:
+    print('Not greater')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Both positive' if both numbers are positive, but has an error.
+```python
+num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 > 0 and num2 > 0
+    print('Both positive')
+else:
+    print('Not both positive')
+```","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 > 0 and num2 > 0:
+    print('Both positive')
+else:
+    print('Not both positive')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Short' if the string is shorter than 3 characters, but has an error.
+```python
+text = input('Enter a string: ')
+if len[text] < 3:
+    print('Short')
+else:
+    print('Not short')
+```","text = input('Enter a string: ')
+if len(text) < 3:
+    print('Short')
+else:
+    print('Not short')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Negative' if the number is negative, but has an error.
+```python
+num = float(input('Enter a number: '))
+if num < 0:
+    print('Negative')
+else
+    print('Not negative')
+```","num = float(input('Enter a number: '))
+if num < 0:
+    print('Negative')
+else:
+    print('Not negative')"
+CSCI 102,Python,Making Choices,Debug and Correct Task,"The following code should print 'Valid' if the number is between 0 and 100, but has an error.
+```python
+num = float(input('Enter a number: '))
+if 0 < num < 100:
+    print('Valid')
+else:
+    print('Invalid')
+```","num = float(input('Enter a number: '))
+if 0 <= num <= 100:
+    print('Valid')
+else:
+    print('Invalid')"
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 'python'?
+```python
+text = input('Enter a string: ')
+if len(text) > 5:
+    print('Long')
+else:
+    print('Short')
+```","The user enters 'python', which has length 6. Since 6 > 5, 'Long' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 8?
+```python
+num = int(input('Enter a number: '))
+if num % 2 == 0:
+    print('Even')
+else:
+    print('Odd')
+```","The user enters 8, which is assigned to num. Since 8 % 2 == 0, 'Even' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 'cat'?
+```python
+text = input('Enter a string: ')
+if 'a' in text:
+    print('Contains a')
+else:
+    print('No a')
+```","The user enters 'cat', which contains 'a'. Since 'a' in 'cat' is True, 'Contains a' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 0?
+```python
+num = float(input('Enter a number: '))
+if num > 0:
+    print('Positive')
+elif num < 0:
+    print('Negative')
+else:
+    print('Zero')
+```","The user enters 0. Since 0 > 0 is False and 0 < 0 is False, the else block executes, printing 'Zero'."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 3 and 4?
+```python
+num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+if num1 + num2 > 5:
+    print('Sum greater than 5')
+else:
+    print('Sum not greater than 5')
+```","The user enters 3 and 4. Since 3 + 4 = 7 and 7 > 5, 'Sum greater than 5' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 'hi there'?
+```python
+text = input('Enter a string: ')
+if ' ' in text:
+    print('Has space')
+else:
+    print('No space')
+```","The user enters 'hi there', which contains a space. Since ' ' in 'hi there' is True, 'Has space' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters -2?
+```python
+num = int(input('Enter a number: '))
+if num < 0:
+    print('Negative')
+else:
+    print('Non-negative')
+```","The user enters -2. Since -2 < 0 is True, 'Negative' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 10?
+```python
+num = int(input('Enter a number: '))
+if num > 0 and num <= 10:
+    print('Between 0 and 10')
+else:
+    print('Not between 0 and 10')
+```","The user enters 10. Since 10 > 0 and 10 <= 10 are both True, 'Between 0 and 10' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 'book'?
+```python
+text = input('Enter a string: ')
+if text[0] == 'b':
+    print('Starts with b')
+else:
+    print('Does not start with b')
+```","The user enters 'book', so text[0] is 'b'. Since 'b' == 'b' is True, 'Starts with b' is printed."
+CSCI 102,Python,Making Choices,Trace and Find Output Task,"What is the output of the following code if the user enters 15?
+```python
+num = int(input('Enter a number: '))
+if num < 10:
+    print('Small')
+elif num < 20:
+    print('Medium')
+else:
+    print('Large')
+```","The user enters 15. Since 15 < 10 is False and 15 < 20 is True, 'Medium' is printed."

@@ -1,0 +1,534 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Print Greeting N Times**
+Write a C program that reads an integer N and prints ""Hello, C World!"" N times, each on a new line.
+
+**Input Format**: An integer N
+**Output Format**: N lines, each with ""Hello, C World!""
+**Constraints**: 1 ≤ N ≤ 10
+**Example**:
+- Input: 2
+- Output:
+Hello, C World!
+Hello, C World!","#include <stdio.h>
+int main(void) {
+    int n;
+    scanf(""%d"", &n);
+    for (int i = 0; i < n; i++) {
+        printf(""Hello, C World!\n"");
+    }
+    return 0;
+}","Input: 1 → Output: Hello, C World!","Input: 2 → Output: Hello, C World!
+Hello, C World!","Input: 3 → Output: Hello, C World!
+Hello, C World!
+Hello, C World!","Input: 5 → Output: Hello, C World!
+Hello, C World!
+Hello, C World!
+Hello, C World!
+Hello, C World!"
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Sum of Two Numbers**
+Write a C program that reads two integers from the user and prints their sum.
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 5 7
+- Output: 12","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a + b);
+    return 0;
+}",Input: 5 7 → Output: 12,Input: 0 0 → Output: 0,Input: -3 4 → Output: 1,Input: 10 -5 → Output: 5
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Multiply Two Integers**
+Write a C program that reads two integers and prints their product.
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 4 6
+- Output: 24","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a * b);
+    return 0;
+}",Input: 4 6 → Output: 24,Input: 0 5 → Output: 0,Input: -2 3 → Output: -6,Input: 10 -10 → Output: -100
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Check Equality**
+Write a C program that reads two integers and prints ""Equal"" if they are equal, otherwise ""Not Equal"".
+
+**Input Format**: Two space-separated integers
+**Output Format**: A string
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 3 3
+- Output: Equal","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a == b) {
+        printf(""Equal\n"");
+    } else {
+        printf(""Not Equal\n"");
+    }
+    return 0;
+}",Input: 3 3 → Output: Equal,Input: 5 7 → Output: Not Equal,Input: 0 0 → Output: Equal,Input: -1 1 → Output: Not Equal
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Find Remainder**
+Write a C program that reads two integers and prints the remainder when the first is divided by the second.
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a ≤ 1000, 1 ≤ b ≤ 1000
+**Example**:
+- Input: 10 3
+- Output: 1","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a % b);
+    return 0;
+}",Input: 10 3 → Output: 1,Input: 7 4 → Output: 3,Input: -5 2 → Output: -1,Input: 8 5 → Output: 3
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Compare Two Numbers**
+Write a C program that reads two integers and prints ""Greater"" if the first is greater than the second, otherwise ""Less or Equal"".
+
+**Input Format**: Two space-separated integers
+**Output Format**: A string
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 8 5
+- Output: Greater","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a > b) {
+        printf(""Greater\n"");
+    } else {
+        printf(""Less or Equal\n"");
+    }
+    return 0;
+}",Input: 8 5 → Output: Greater,Input: 3 7 → Output: Less or Equal,Input: 4 4 → Output: Less or Equal,Input: -1 0 → Output: Less or Equal
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Calculate Difference**
+Write a C program that reads two integers and prints their difference (first minus second).
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 10 4
+- Output: 6","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a - b);
+    return 0;
+}",Input: 10 4 → Output: 6,Input: 5 8 → Output: -3,Input: 0 0 → Output: 0,Input: -2 3 → Output: -5
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Integer Division**
+Write a C program that reads two integers and prints the result of their integer division (first divided by second).
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a ≤ 1000, -1000 ≤ b ≤ 1000, b ≠ 0
+**Example**:
+- Input: 15 4
+- Output: 3","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    int quotient = a / b;
+    printf(""%d\n"", quotient);
+    return 0;
+}",Input: 15 4 → Output: 3,Input: 10 2 → Output: 5,Input: -8 2 → Output: -4,Input: 7 -3 → Output: -2
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Check Positive**
+Write a C program that reads an integer and prints ""Positive"" if it is greater than zero, otherwise ""Non-Positive"".
+
+**Input Format**: An integer
+**Output Format**: A string
+**Constraints**: -1000 ≤ n ≤ 1000
+**Example**:
+- Input: 5
+- Output: Positive","#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    if (num > 0) {
+        printf(""Positive\n"");
+    } else {
+        printf(""Non-Positive\n"");
+    }
+    return 0;
+}",Input: 5 → Output: Positive,Input: 0 → Output: Non-Positive,Input: -3 → Output: Non-Positive,Input: 1 → Output: Positive
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Complete Code,"**Average of Three Integers**
+Write a C program that reads three integers and prints their average as an integer (using integer division).
+
+**Input Format**: Three space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b, c ≤ 1000
+**Example**:
+- Input: 4 5 6
+- Output: 5","#include <stdio.h>
+int main(void) {
+    int a, b, c;
+    scanf(""%d %d %d"", &a, &b, &c);
+    printf(""%d\n"", (a + b + c) / 3);
+    return 0;
+}",Input: 4 5 6 → Output: 5,Input: 1 2 3 → Output: 2,Input: -3 -3 -3 → Output: -3,Input: 10 10 9 → Output: 9
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Print N Messages**
+The following code should read an integer N and print ""C is Fun!"" N times, each on a new line, but has errors.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int n;
+    scanf(""%d"", n);
+    for (int i = 0; i < n; i++) {
+        printf(""C is Fun!\n"");
+    }
+    return 0;
+}
+**Input Format**: An integer N
+**Output Format**: N lines, each with ""C is Fun!""
+**Constraints**: 1 ≤ N ≤ 10
+**Example**:
+- Input: 2
+- Output:
+C is Fun!
+C is Fun!","#include <stdio.h>
+int main(void) {
+    int n;
+    scanf(""%d"", &n);
+    for (int i = 0; i < n; i++) {
+        printf(""C is Fun!\n"");
+    }
+    return 0;
+}",Input: 1 → Output: C is Fun!,"Input: 2 → Output: C is Fun!
+C is Fun!","Input: 3 → Output: C is Fun!
+C is Fun!
+C is Fun!","Input: 4 → Output: C is Fun!
+C is Fun!
+C is Fun!
+C is Fun!"
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Add Numbers**
+The following code should add two integers but contains mistakes.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", a, b);
+    printf(""%d\n"", a + b);
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 2 3
+- Output: 5","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a + b);
+    return 0;
+}",Input: 2 3 → Output: 5,Input: 0 1 → Output: 1,Input: -4 6 → Output: 2,Input: 10 -5 → Output: 5
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Check Greater**
+This code should print ""Yes"" if the first number is greater than the second, otherwise ""No"", but it’s incorrect.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a = b) {
+        printf(""No\n"");
+    } else {
+        printf(""Yes\n"");
+    }
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: A string
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 5 3
+- Output: Yes","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a > b) {
+        printf(""Yes\n"");
+    } else {
+        printf(""No\n"");
+    }
+    return 0;
+}",Input: 5 3 → Output: Yes,Input: 2 4 → Output: No,Input: 3 3 → Output: No,Input: 0 -1 → Output: Yes
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Subtract Numbers**
+This code should subtract the second number from the first but has errors.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int x, y;
+    scanf(""%d %d"", x, &y);
+    printf(""%d\n"", x - y);
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ x, y ≤ 1000
+**Example**:
+- Input: 8 3
+- Output: 5","#include <stdio.h>
+int main(void) {
+    int x, y;
+    scanf(""%d %d"", &x, &y);
+    printf(""%d\n"", x - y);
+    return 0;
+}",Input: 8 3 → Output: 5,Input: 5 5 → Output: 0,Input: 2 7 → Output: -5,Input: -1 -2 → Output: 1
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Modulus Operation**
+This code should print the remainder but contains mistakes.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", b % a);
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a ≤ 1000, 1 ≤ b ≤ 1000
+**Example**:
+- Input: 9 4
+- Output: 1","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a % b);
+    return 0;
+}",Input: 9 4 → Output: 1,Input: 6 2 → Output: 0,Input: 7 3 → Output: 1,Input: -5 2 → Output: -1
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Check Zero**
+This code should print ""Zero"" if the number is zero, otherwise ""Non-Zero"", but it’s wrong.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int n;
+    scanf(""%d"", n);
+    if (n == 0) {
+        printf(""Zero\n"");
+    } else {
+        printf(""Non-Zero\n"");
+    }
+    return 0;
+}
+**Input Format**: An integer
+**Output Format**: A string
+**Constraints**: -1000 ≤ n ≤ 1000
+**Example**:
+- Input: 0
+- Output: Zero","#include <stdio.h>
+int main(void) {
+    int n;
+    scanf(""%d"", &n);
+    if (n == 0) {
+        printf(""Zero\n"");
+    } else {
+        printf(""Non-Zero\n"");
+    }
+    return 0;
+}",Input: 0 → Output: Zero,Input: 5 → Output: Non-Zero,Input: -1 → Output: Non-Zero,Input: 1 → Output: Non-Zero
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Divide Integers**
+This code should perform integer division but has errors.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b)
+    printf(""%d\n"", a / b);
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a ≤ 1000, -1000 ≤ b ≤ 1000, b ≠ 0
+**Example**:
+- Input: 10 2
+- Output: 5","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a / b);
+    return 0;
+}",Input: 10 2 → Output: 5,Input: 8 3 → Output: 2,Input: -6 2 → Output: -3,Input: 15 -5 → Output: -3
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Compare Less Than**
+This code should print ""Less"" if the first number is less than the second, otherwise ""Greater or Equal"", but it’s incorrect.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int x, y;
+    scanf(""%d %d"", &x, &y);
+    if (x < y) {
+        printf(""Greater or Equal\n"");
+    } else {
+        printf(""Less\n"");
+    }
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: A string
+**Constraints**: -1000 ≤ x, y ≤ 1000
+ quadrants**Example**:
+- Input: 3 5
+- Output: Less","#include <stdio.h>
+int main(void) {
+    int x, y;
+    scanf(""%d %d"", &x, &y);
+    if (x < y) {
+        printf(""Less\n"");
+    } else {
+        printf(""Greater or Equal\n"");
+    }
+    return 0;
+}",Input: 3 5 → Output: Less,Input: 7 2 → Output: Greater or Equal,Input: 4 4 → Output: Greater or Equal,Input: -1 0 → Output: Less
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Multiply Numbers**
+This code should multiply two integers but has errors.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a + b);
+    return 0;
+}
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 4 5
+- Output: 20","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a * b);
+    return 0;
+}",Input: 4 5 → Output: 20,Input: 0 3 → Output: 0,Input: -2 6 → Output: -12,Input: 7 -4 → Output: -28
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Debug and Correct,"**Debug: Sum Three Numbers**
+This code should sum three integers but contains mistakes.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int a, b, c;
+    scanf(""%d %d %d"", &a, &b);
+    printf(""%d\n"", a + b + c);
+    return 0;
+}
+**Input Format**: Three space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b, c ≤ 1000
+**Example**:
+- Input: 1 2 3
+- Output: 6","#include <stdio.h>
+int main(void) {
+    int a, b, c;
+    scanf(""%d %d %d"", &a, &b, &c);
+    printf(""%d\n"", a + b + c);
+    return 0;
+}",Input: 1 2 3 → Output: 6,Input: 0 0 0 → Output: 0,Input: -1 2 -3 → Output: -2,Input: 5 5 5 → Output: 15
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 3;
+    int y = 4;
+    printf(""%d\n"", x + y);
+    return 0;
+}",7,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 10;
+    if (a > 5) {
+        printf(""Yes\n"");
+    } else {
+        printf(""No\n"");
+    }
+    return 0;
+}",Yes,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 7;
+    int y = 2;
+    printf(""%d\n"", x % y);
+    return 0;
+}",1,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 4;
+    int b = 6;
+    if (a != b) {
+        printf(""Different\n"");
+    } else {
+        printf(""Same\n"");
+    }
+    return 0;
+}",Different,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 15;
+    int y = 3;
+    printf(""%d\n"", x / y);
+    return 0;
+}",5,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 8;
+    int b = 10;
+    printf(""%d\n"", a - b);
+    return 0;
+}",-2,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 0;
+    if (x <= 0) {
+        printf(""True\n"");
+    } else {
+        printf(""False\n"");
+    }
+    return 0;
+}",True,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 3;
+    int b = 4;
+    int c = a * b + a;
+    printf(""%d\n"", c);
+    return 0;
+}",15,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 5;
+    if (x >= 0) {
+        printf(""Non-Negative\n"");
+    } else {
+        printf(""Negative\n"");
+    }
+    return 0;
+}",Non-Negative,,,,
+CSCI 112,C,Lecture 2: Introduction to C Programming,"Arithmetic, Equality and Relational Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    printf(""Line1\nLine2\n"");
+    return 0;
+}","Line1
+Line2",,,,

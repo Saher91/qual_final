@@ -1,0 +1,351 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Calculate Circle Area**
+Write a function that calculates the area of a circle given its radius.
+
+**Input Format**: A float representing the radius.
+**Output Format**: A float representing the area.
+**Constraints**: Radius > 0.
+**Example**:
+- Input: 2.0
+- Output: 12.56636","from math import pi
+def calculate_area(radius: float) -> float:
+    return pi * (radius ** 2)",Input: 1.0 → Output: 3.14159,Input: 2.0 → Output: 12.56636,Input: 3.5 → Output: 38.48451,Input: 5.0 → Output: 78.53981
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Celsius to Fahrenheit**
+Write a function that converts Celsius to Fahrenheit.
+
+**Input Format**: A float (Celsius).
+**Output Format**: A float (Fahrenheit).
+**Constraints**: None.
+**Example**:
+- Input: 0.0
+- Output: 32.0","def celsius_to_fahrenheit(celsius: float) -> float:
+    return (celsius * 9 / 5) + 32",Input: 0.0 → Output: 32.0,Input: 100.0 → Output: 212.0,Input: -40.0 → Output: -40.0,Input: 37.0 → Output: 98.6
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Simple Interest**
+Write a function that calculates simple interest.
+
+**Input Format**: Three floats: principal, rate, time.
+**Output Format**: A float (interest).
+**Constraints**: All inputs > 0.
+**Example**:
+- Input: 1000.0, 5.0, 2.0
+- Output: 100.0","def simple_interest(principal: float, rate: float, time: float) -> float:
+    return (principal * rate * time) / 100","Input: 1000.0, 5.0, 2.0 → Output: 100.0","Input: 500.0, 3.5, 1.0 → Output: 17.5","Input: 2000.0, 4.0, 3.0 → Output: 240.0","Input: 1500.0, 2.5, 2.5 → Output: 93.75"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Power Calculation**
+Write a function that raises a base to an exponent.
+
+**Input Format**: Two integers: base, exponent.
+**Output Format**: An integer.
+**Constraints**: Exponent >= 0.
+**Example**:
+- Input: 2, 3
+- Output: 8","def power(base: int, exponent: int) -> int:
+    return base ** exponent","Input: 2, 3 → Output: 8","Input: 5, 0 → Output: 1","Input: 3, 2 → Output: 9","Input: 10, 1 → Output: 10"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Average of Three**
+Write a function that computes the average of three numbers.
+
+**Input Format**: Three floats.
+**Output Format**: A float.
+**Constraints**: None.
+**Example**:
+- Input: 1.0, 2.0, 3.0
+- Output: 2.0","def average_three(num1: float, num2: float, num3: float) -> float:
+    return (num1 + num2 + num3) / 3","Input: 1.0, 2.0, 3.0 → Output: 2.0","Input: 0.0, 0.0, 0.0 → Output: 0.0","Input: -1.0, 1.0, 0.0 → Output: 0.0","Input: 4.5, 5.5, 6.5 → Output: 5.5"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**BMI Calculator**
+Write a function that calculates BMI.
+
+**Input Format**: Two floats: weight (kg), height (m).
+**Output Format**: A float (BMI).
+**Constraints**: Weight > 0, Height > 0.
+**Example**:
+- Input: 70.0, 1.75
+- Output: 22.85714","def calculate_bmi(weight: float, height: float) -> float:
+    return weight / (height ** 2)","Input: 70.0, 1.75 → Output: 22.85714","Input: 50.0, 1.60 → Output: 19.53125","Input: 85.0, 1.80 → Output: 26.23457","Input: 100.0, 2.00 → Output: 25.0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Quadratic Root**
+Write a function that calculates one root of a quadratic equation.
+
+**Input Format**: Three floats: a, b, c.
+**Output Format**: A float (root).
+**Constraints**: a != 0, discriminant >= 0.
+**Example**:
+- Input: 1.0, -3.0, 2.0
+- Output: 2.0","from math import sqrt
+def quadratic_root(a: float, b: float, c: float) -> float:
+    discriminant = b**2 - 4*a*c
+    return (-b + sqrt(discriminant)) / (2*a)","Input: 1.0, -3.0, 2.0 → Output: 2.0","Input: 2.0, -4.0, -6.0 → Output: 3.0","Input: 1.0, -4.0, 4.0 → Output: 2.0","Input: 3.0, 6.0, -9.0 → Output: 1.0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Distance Between Points**
+Write a function that calculates the distance between two points (x1, y1) and (x2, y2).
+
+**Input Format**: Four floats: x1, y1, x2, y2.
+**Output Format**: A float (distance).
+**Constraints**: None.
+**Example**:
+- Input: 0.0, 0.0, 3.0, 4.0
+- Output: 5.0","from math import sqrt
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
+    return sqrt((x2 - x1)**2 + (y2 - y1)**2)","Input: 0.0, 0.0, 3.0, 4.0 → Output: 5.0","Input: 1.0, 2.0, 1.0, 2.0 → Output: 0.0","Input: -1.0, -1.0, 1.0, 1.0 → Output: 2.82843","Input: 5.0, 12.0, 8.0, 15.0 → Output: 4.24264"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Volume of Sphere**
+Write a function that calculates the volume of a sphere.
+
+**Input Format**: A float (radius).
+**Output Format**: A float (volume).
+**Constraints**: Radius > 0.
+**Example**:
+- Input: 3.0
+- Output: 113.09724","from math import pi
+def sphere_volume(radius: float) -> float:
+    return (4/3) * pi * (radius ** 3)",Input: 1.0 → Output: 4.18879,Input: 2.0 → Output: 33.51029,Input: 3.0 → Output: 113.09724,Input: 5.0 → Output: 523.59878
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Complete Code,"**Convert Seconds**
+Write a function that converts seconds to hours, minutes, and seconds.
+
+**Input Format**: An integer (seconds).
+**Output Format**: A tuple of three integers: hours, minutes, seconds.
+**Constraints**: Seconds >= 0.
+**Example**:
+- Input: 3661
+- Output: (1, 1, 1)","def convert_seconds(total_seconds: int) -> tuple:
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    seconds = total_seconds % 60
+    return hours, minutes, seconds","Input: 3661 → Output: 1, 1, 1","Input: 0 → Output: 0, 0, 0","Input: 59 → Output: 0, 0, 59","Input: 3600 → Output: 1, 0, 0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Area Calculation**
+The following code is intended to calculate the area of a rectangle but contains errors.
+
+**Buggy Code**:
+```python
+def rectangle_area(length, width):
+    area = length + width
+    return area
+```
+**Input Format**: Two floats: length, width.
+**Output Format**: A float (area).
+**Constraints**: None.
+**Example**:
+- Input: 4.0, 5.0
+- Output: 20.0","def rectangle_area(length: float, width: float) -> float:
+    area = length * width
+    return area","Input: 4.0, 5.0 → Output: 20.0","Input: 0.0, 0.0 → Output: 0.0","Input: 3.5, 2.0 → Output: 7.0","Input: 10.0, 10.0 → Output: 100.0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Fahrenheit to Celsius**
+The following code is intended to convert Fahrenheit to Celsius but contains errors.
+
+**Buggy Code**:
+```python
+def fahrenheit_to_celsius(fahrenheit):
+    celsius = (fahrenheit - 32) * 5 / 9
+    return fahrenheit
+```
+**Input Format**: A float (Fahrenheit).
+**Output Format**: A float (Celsius).
+**Constraints**: None.
+**Example**:
+- Input: 32.0
+- Output: 0.0","def fahrenheit_to_celsius(fahrenheit: float) -> float:
+    celsius = (fahrenheit - 32) * 5 / 9
+    return celsius",Input: 32.0 → Output: 0.0,Input: 212.0 → Output: 100.0,Input: -40.0 → Output: -40.0,Input: 98.6 → Output: 37.0
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Modulo Operation**
+The following code is intended to check if a number is even but contains errors.
+
+**Buggy Code**:
+```python
+def is_even(number):
+    return number / 2 == 0
+```
+**Input Format**: An integer.
+**Output Format**: A boolean.
+**Constraints**: None.
+**Example**:
+- Input: 4
+- Output: True","def is_even(number: int) -> bool:
+    return number % 2 == 0",Input: 4 → Output: True,Input: 5 → Output: False,Input: 0 → Output: True,Input: -2 → Output: True
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Type Casting**
+The following code is intended to calculate integer division but contains errors.
+
+**Buggy Code**:
+```python
+def integer_division(a, b):
+    return a / b
+```
+**Input Format**: Two integers: a, b.
+**Output Format**: An integer.
+**Constraints**: b != 0.
+**Example**:
+- Input: 10, 3
+- Output: 3","def integer_division(a: int, b: int) -> int:
+    return a // b","Input: 10, 3 → Output: 3","Input: 5, 2 → Output: 2","Input: 0, 1 → Output: 0","Input: -10, 3 → Output: -4"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Missing Square in Hypotenuse**
+The following code is intended to calculate the hypotenuse but contains errors.
+
+**Buggy Code**:
+```python
+def hypotenuse(a, b):
+    from math import sqrt
+    return sqrt(a + b)
+```
+**Input Format**: Two floats: a, b.
+**Output Format**: A float.
+**Constraints**: None.
+**Example**:
+- Input: 3.0, 4.0
+- Output: 5.0","from math import sqrt
+def hypotenuse(a: float, b: float) -> float:
+    return sqrt(a**2 + b**2)","Input: 3.0, 4.0 → Output: 5.0","Input: 5.0, 12.0 → Output: 13.0","Input: 0.0, 0.0 → Output: 0.0","Input: 8.0, 15.0 → Output: 17.0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Variable Assignment**
+The following code is intended to swap two variables but contains errors.
+
+**Buggy Code**:
+```python
+def swap(a, b):
+    a = b
+    b = a
+    return a, b
+```
+**Input Format**: Two integers.
+**Output Format**: A tuple of two integers.
+**Constraints**: None.
+**Example**:
+- Input: 1, 2
+- Output: (2, 1)","def swap(a: int, b: int) -> tuple:
+    temp = a
+    a = b
+    b = temp
+    return a, b","Input: 1, 2 → Output: 2, 1","Input: 5, 5 → Output: 5, 5","Input: -3, 4 → Output: 4, -3","Input: 0, 0 → Output: 0, 0"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Operator Precedence**
+The following code is intended to calculate (a + b) * c but contains errors.
+
+**Buggy Code**:
+```python
+def calculate(a, b, c):
+    return a + b * c
+```
+**Input Format**: Three integers: a, b, c.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 2, 3, 4
+- Output: 20","def calculate(a: int, b: int, c: int) -> int:
+    return (a + b) * c","Input: 2, 3, 4 → Output: 20","Input: 0, 0, 0 → Output: 0","Input: 1, -1, 5 → Output: 0","Input: 5, 5, 2 → Output: 20"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Use of Input**
+The following code is intended to read two numbers and add them but contains errors.
+
+**Buggy Code**:
+```python
+def add_numbers():
+    a = input()
+    b = input()
+    return a + b
+```
+**Input Format**: Two integers on separate lines.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 3
+5
+- Output: 8","def add_numbers():
+    a = int(input())
+    b = int(input())
+    return a + b","Input: 3
+5 → Output: 8","Input: 0
+0 → Output: 0","Input: -2
+3 → Output: 1","Input: 10
+20 → Output: 30"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Calculation of Mean**
+The following code is intended to calculate the mean of three numbers but contains errors.
+
+**Buggy Code**:
+```python
+def mean_three(a, b, c):
+    return a + b + c / 3
+```
+**Input Format**: Three floats.
+**Output Format**: A float.
+**Constraints**: None.
+**Example**:
+- Input: 1.0, 2.0, 3.0
+- Output: 2.0","def mean_three(a: float, b: float, c: float) -> float:
+    return (a + b + c) / 3","Input: 1.0, 2.0, 3.0 → Output: 2.0","Input: 0.0, 0.0, 0.0 → Output: 0.0","Input: -1.0, 1.0, 0.0 → Output: 0.0","Input: 4.5, 5.5, 6.5 → Output: 5.5"
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Debug and Correct,"**Debug: Incorrect Use of Math Library**
+The following code is intended to calculate the sine of an angle in degrees but contains errors.
+
+**Buggy Code**:
+```python
+def sine_degrees(angle):
+    from math import sin
+    return sin(angle)
+```
+**Input Format**: A float (angle in degrees).
+**Output Format**: A float.
+**Constraints**: None.
+**Example**:
+- Input: 30.0
+- Output: 0.5","from math import sin, radians
+def sine_degrees(angle: float) -> float:
+    return sin(radians(angle))",Input: 30.0 → Output: 0.5,Input: 0.0 → Output: 0.0,Input: 90.0 → Output: 1.0,Input: 180.0 → Output: 0.0
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 5
+y = 2
+z = x % y
+print(z)
+```",1,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+a = 10
+b = 3
+c = a / b
+print(c)
+```",3.3333333333333335,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+p = 2
+q = 3
+r = p ** q
+print(r)
+```",8,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+m = 7
+n = 2
+m += n * 3
+print(m)
+```",13,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 4.5
+y = int(x)
+print(y)
+```",4,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+a = 3
+b = 4
+a, b = b, a
+print(a, b)
+```",4 3,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+from math import pi
+radius = 2
+area = pi * radius ** 2
+print(area)
+```",12.566370614359172,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 10
+y = 20
+z = x
+x = y
+y = z
+print(x, y)
+```",20 10,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+a = 5
+b = 2
+c = a // b
+print(c)
+```",2,,,,
+CSCI 102,Python,Introduction to PythonMod.,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 3.14
+y = float(int(x))
+print(y)
+```",3.0,,,,

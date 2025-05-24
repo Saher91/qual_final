@@ -1,0 +1,665 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Insert Node at Head
+Description: Implement a function `addToHead` that inserts a new node with a given integer value at the head of a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode**), int value
+Output Format: None (modifies the list)
+Constraints: -1000 <= value <= 1000
+Example: Input: head = nullptr, value = 5 → Output: [5]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void addToHead(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value, *head);
+    *head = newNode;
+}","Input: head = nullptr, value = 5 → Output: [5]","Input: head = [1 -> 2], value = 0 → Output: [0 -> 1 -> 2]","Input: head = [10], value = -10 → Output: [-10 -> 10]","Input: head = [1 -> 2 -> 3], value = 1000 → Output: [1000 -> 1 -> 2 -> 3]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Delete Node from Head
+Description: Implement a function `deleteFromHead` that deletes the node at the head of a singly linked list and returns its value.
+Input Format: Pointer to the head of the list (IntSLLNode**)
+Output Format: int (deleted node's value)
+Constraints: List is not empty
+Example: Input: head = [1 -> 2 -> 3] → Output: 1, list becomes [2 -> 3]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int deleteFromHead(IntSLLNode** head) {
+    IntSLLNode* temp = *head;
+    int value = temp->info;
+    *head = (*head)->next;
+    delete temp;
+    return value;
+}","Input: head = [1 -> 2 -> 3] → Output: 1, list = [2 -> 3]","Input: head = [5] → Output: 5, list = []","Input: head = [0 -> 1] → Output: 0, list = [1]","Input: head = [10 -> 20] → Output: 10, list = [20]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Search for Value
+Description: Implement a function `isInList` that checks if a given value exists in a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode*), int value
+Output Format: bool
+Constraints: -1000 <= value <= 1000
+Example: Input: head = [1 -> 2 -> 3], value = 2 → Output: true","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+bool isInList(IntSLLNode* head, int value) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        if (current->info == value) return true;
+        current = current->next;
+    }
+    return false;
+}","Input: head = [1 -> 2 -> 3], value = 2 → Output: true","Input: head = [], value = 1 → Output: false","Input: head = [0], value = 0 → Output: true","Input: head = [1 -> 1 -> 1], value = 2 → Output: false"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Insert Node at Tail
+Description: Implement a function `addToTail` that inserts a new node with a given integer value at the tail of a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode**), int value
+Output Format: None (modifies the list)
+Constraints: -1000 <= value <= 1000
+Example: Input: head = [1 -> 2], value = 3 → Output: [1 -> 2 -> 3]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void addToTail(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value);
+    if (*head == nullptr) {
+        *head = newNode;
+    } else {
+        IntSLLNode* current = *head;
+        while (current->next != nullptr) {
+            current = current->next;
+        }
+        current->next = newNode;
+    }
+}","Input: head = [1 -> 2], value = 3 → Output: [1 -> 2 -> 3]","Input: head = [], value = 1 → Output: [1]","Input: head = [0], value = -1 → Output: [0 -> -1]","Input: head = [1 -> 2 -> 3], value = 4 → Output: [1 -> 2 -> 3 -> 4]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Delete Specific Node
+Description: Implement a function `deleteNode` that deletes the first node with a given value from a singly linked list. If the value is not found, the list remains unchanged.
+Input Format: Pointer to the head of the list (IntSLLNode**), int value
+Output Format: None (modifies the list)
+Constraints: -1000 <= value <= 1000
+Example: Input: head = [1 -> 2 -> 3], value = 2 → Output: [1 -> 3]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void deleteNode(IntSLLNode** head, int value) {
+    if (*head == nullptr) return;
+    if ((*head)->info == value) {
+        IntSLLNode* temp = *head;
+        *head = (*head)->next;
+        delete temp;
+        return;
+    }
+    IntSLLNode* current = *head;
+    while (current->next != nullptr) {
+        if (current->next->info == value) {
+            IntSLLNode* temp = current->next;
+            current->next = current->next->next;
+            delete temp;
+            return;
+        }
+        current = current->next;
+    }
+}","Input: head = [1 -> 2 -> 3], value = 2 → Output: [1 -> 3]","Input: head = [1 -> 2 -> 3], value = 4 → Output: [1 -> 2 -> 3]","Input: head = [], value = 1 → Output: []","Input: head = [0 -> 1 -> 0], value = 0 → Output: [1 -> 0]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Count Nodes
+Description: Implement a function `countNodes` that returns the number of nodes in a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode*)
+Output Format: int
+Constraints: None
+Example: Input: head = [1 -> 2 -> 3] → Output: 3","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int countNodes(IntSLLNode* head) {
+    int count = 0;
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}",Input: head = [1 -> 2 -> 3] → Output: 3,Input: head = [] → Output: 0,Input: head = [5] → Output: 1,Input: head = [0 -> 1 -> 2] → Output: 3
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Print List
+Description: Implement a function `printList` that prints all values in a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode*)
+Output Format: None (prints to console)
+Constraints: None
+Example: Input: head = [1 -> 2 -> 3] → Output: 1 2 3","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void printList(IntSLLNode* head) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        std::cout << current->info << "" "";
+        current = current->next;
+    }
+    std::cout << std::endl;
+}",Input: head = [1 -> 2 -> 3] → Output: 1 2 3,Input: head = [] → Output: (empty line),Input: head = [0] → Output: 0,Input: head = [-1 -> -2] → Output: -1 -2
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Check if Empty
+Description: Implement a function `isEmpty` that checks if a singly linked list is empty.
+Input Format: Pointer to the head of the list (IntSLLNode*)
+Output Format: bool
+Constraints: None
+Example: Input: head = [] → Output: true","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+bool isEmpty(IntSLLNode* head) {
+    return head == nullptr;
+}",Input: head = [] → Output: true,Input: head = [1] → Output: false,Input: head = [1 -> 2] → Output: false,Input: head = [1 -> 2 -> 3 -> 4] → Output: false
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Get Head Value
+Description: Implement a function `getHeadValue` that returns the value of the head node in a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode*)
+Output Format: int
+Constraints: List is not empty
+Example: Input: head = [1 -> 2 -> 3] → Output: 1","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int getHeadValue(IntSLLNode* head) {
+    return head->info;
+}",Input: head = [1 -> 2 -> 3] → Output: 1,Input: head = [5] → Output: 5,Input: head = [-1 -> 0] → Output: -1,Input: head = [1000 -> 200] → Output: 1000
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Complete Code,"Title: Free Linked List
+Description: Implement a function `freeList` that deallocates all nodes in a singly linked list.
+Input Format: Pointer to the head of the list (IntSLLNode**)
+Output Format: None (frees memory)
+Constraints: None
+Example: Input: head = [1 -> 2 -> 3] → Output: Memory freed","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void freeList(IntSLLNode** head) {
+    IntSLLNode* current = *head;
+    while (current != nullptr) {
+        IntSLLNode* temp = current;
+        current = current->next;
+        delete temp;
+    }
+    *head = nullptr;
+}",Input: head = [1 -> 2 -> 3] → Output: Memory freed,Input: head = [] → Output: No action,Input: head = [5] → Output: Memory freed,Input: head = [0 -> 1] → Output: Memory freed
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This function should insert a node at the head but has a memory leak. Fix it.
+Buggy Code:
+void addToHead(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value, *head);
+    // Missing line to update head
+}
+Input Format: Pointer to head, int
+Output Format: None
+Example: Input: head = nullptr, value = 5 → Output: [5]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void addToHead(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value, *head);
+    *head = newNode;
+}","Input: head = nullptr, value = 5 → Output: [5]","Input: head = [1 -> 2], value = 0 → Output: [0 -> 1 -> 2]","Input: head = [10], value = -10 → Output: [-10 -> 10]","Input: head = [1 -> 2 -> 3], value = 1000 → Output: [1000 -> 1 -> 2 -> 3]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This function should delete from head but causes a crash on empty list. Fix it.
+Buggy Code:
+int deleteFromHead(IntSLLNode** head) {
+    IntSLLNode* temp = *head;
+    int value = temp->info;
+    *head = (*head)->next;
+    delete temp;
+    return value;
+}
+Input Format: Pointer to head
+Output Format: int
+Example: Input: head = [1 -> 2] → Output: 1","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int deleteFromHead(IntSLLNode** head) {
+    if (*head == nullptr) throw std::runtime_error(""List is empty"");
+    IntSLLNode* temp = *head;
+    int value = temp->info;
+    *head = (*head)->next;
+    delete temp;
+    return value;
+}","Input: head = [1 -> 2] → Output: 1, list = [2]","Input: head = [5] → Output: 5, list = []","Input: head = [0 -> 1] → Output: 0, list = [1]","Input: head = [10 -> 20] → Output: 10, list = [20]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This search function has an infinite loop. Fix it.
+Buggy Code:
+bool isInList(IntSLLNode* head, int value) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        if (current->info == value) return true;
+        // Missing current = current->next
+    }
+    return false;
+}
+Input Format: Pointer to head, int
+Output Format: bool
+Example: Input: head = [1 -> 2], value = 2 → Output: true","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+bool isInList(IntSLLNode* head, int value) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        if (current->info == value) return true;
+        current = current->next;
+    }
+    return false;
+}","Input: head = [1 -> 2], value = 2 → Output: true","Input: head = [], value = 1 → Output: false","Input: head = [0], value = 0 → Output: true","Input: head = [1 -> 1], value = 2 → Output: false"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This insertion at tail has a bug when list is empty. Fix it.
+Buggy Code:
+void addToTail(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value);
+    IntSLLNode* current = *head;
+    while (current->next != nullptr) {
+        current = current->next;
+    }
+    current->next = newNode;
+}
+Input Format: Pointer to head, int
+Output Format: None
+Example: Input: head = [], value = 1 → Output: [1]","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void addToTail(IntSLLNode** head, int value) {
+    IntSLLNode* newNode = new IntSLLNode(value);
+    if (*head == nullptr) {
+        *head = newNode;
+    } else {
+        IntSLLNode* current = *head;
+        while (current->next != nullptr) {
+            current = current->next;
+        }
+        current->next = newNode;
+    }
+}","Input: head = [], value = 1 → Output: [1]","Input: head = [1 -> 2], value = 3 → Output: [1 -> 2 -> 3]","Input: head = [0], value = -1 → Output: [0 -> -1]","Input: head = [1 -> 2 -> 3], value = 4 → Output: [1 -> 2 -> 3 -> 4]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This deletion function does not handle single-node list. Fix it.
+Buggy Code:
+void deleteNode(IntSLLNode** head, int value) {
+    if (*head == nullptr) return;
+    IntSLLNode* current = *head;
+    while (current->next != nullptr) {
+        if (current->next->info == value) {
+            IntSLLNode* temp = current->next;
+            current->next = current->next->next;
+            delete temp;
+            return;
+        }
+        current = current->next;
+    }
+}
+Input Format: Pointer to head, int
+Output Format: None
+Example: Input: head = [2], value = 2 → Output: []","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void deleteNode(IntSLLNode** head, int value) {
+    if (*head == nullptr) return;
+    if ((*head)->info == value) {
+        IntSLLNode* temp = *head;
+        *head = (*head)->next;
+        delete temp;
+        return;
+    }
+    IntSLLNode* current = *head;
+    while (current->next != nullptr) {
+        if (current->next->info == value) {
+            IntSLLNode* temp = current->next;
+            current->next = current->next->next;
+            delete temp;
+            return;
+        }
+        current = current->next;
+    }
+}","Input: head = [2], value = 2 → Output: []","Input: head = [1 -> 2 -> 3], value = 4 → Output: [1 -> 2 -> 3]","Input: head = [], value = 1 → Output: []","Input: head = [0 -> 1 -> 0], value = 0 → Output: [1 -> 0]"
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This count function has an off-by-one error. Fix it.
+Buggy Code:
+int countNodes(IntSLLNode* head) {
+    int count = 1;
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+Input Format: Pointer to head
+Output Format: int
+Example: Input: head = [1 -> 2] → Output: 2","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int countNodes(IntSLLNode* head) {
+    int count = 0;
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}",Input: head = [1 -> 2] → Output: 2,Input: head = [] → Output: 0,Input: head = [5] → Output: 1,Input: head = [0 -> 1 -> 2] → Output: 3
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This print function crashes on empty list. Fix it.
+Buggy Code:
+void printList(IntSLLNode* head) {
+    IntSLLNode* current = head;
+    do {
+        std::cout << current->info << "" "";
+        current = current->next;
+    } while (current != nullptr);
+}
+Input Format: Pointer to head
+Output Format: None
+Example: Input: head = [1 -> 2] → Output: 1 2","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void printList(IntSLLNode* head) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        std::cout << current->info << "" "";
+        current = current->next;
+    }
+    std::cout << std::endl;
+}",Input: head = [1 -> 2] → Output: 1 2,Input: head = [] → Output: (empty line),Input: head = [0] → Output: 0,Input: head = [-1 -> -2] → Output: -1 -2
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This empty check always returns true for single-node lists. Fix it.
+Buggy Code:
+bool isEmpty(IntSLLNode* head) {
+    return head == nullptr || head->next == nullptr;
+}
+Input Format: Pointer to head
+Output Format: bool
+Example: Input: head = [1] → Output: false","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+bool isEmpty(IntSLLNode* head) {
+    return head == nullptr;
+}",Input: head = [1] → Output: false,Input: head = [] → Output: true,Input: head = [1 -> 2] → Output: false,Input: head = [1 -> 2 -> 3 -> 4] → Output: false
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This head value function crashes on empty list. Fix it.
+Buggy Code:
+int getHeadValue(IntSLLNode* head) {
+    return head->info;
+}
+Input Format: Pointer to head
+Output Format: int
+Example: Input: head = [1 -> 2] → Output: 1","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int getHeadValue(IntSLLNode* head) {
+    if (head == nullptr) throw std::runtime_error(""List is empty"");
+    return head->info;
+}",Input: head = [1 -> 2] → Output: 1,Input: head = [5] → Output: 5,Input: head = [-1 -> 0] → Output: -1,Input: head = [1000 -> 200] → Output: 1000
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Debug and Correct,"Description: This free function causes double deletion. Fix it.
+Buggy Code:
+void freeList(IntSLLNode** head) {
+    IntSLLNode* current = *head;
+    while (current != nullptr) {
+        delete current;
+        current = current->next;
+    }
+    *head = nullptr;
+}
+Input Format: Pointer to head
+Output Format: None
+Example: Input: head = [1 -> 2] → Output: Memory freed","#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void freeList(IntSLLNode** head) {
+    IntSLLNode* current = *head;
+    while (current != nullptr) {
+        IntSLLNode* temp = current;
+        current = current->next;
+        delete temp;
+    }
+    *head = nullptr;
+}",Input: head = [1 -> 2] → Output: Memory freed,Input: head = [] → Output: No action,Input: head = [5] → Output: Memory freed,Input: head = [0 -> 1] → Output: Memory freed
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = new IntSLLNode(1);
+    head->next = new IntSLLNode(2);
+    head->next->next = new IntSLLNode(3);
+    std::cout << head->info << "" "" << head->next->info << "" "" << head->next->next->info << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",1 2 3,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+void printList(IntSLLNode* head) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        std::cout << current->info << "" "";
+        current = current->next;
+    }
+}
+int main() {
+    IntSLLNode* head = nullptr;
+    head = new IntSLLNode(1, head);
+    head = new IntSLLNode(0, head);
+    printList(head);
+    return 0;
+}
+Prompt: What is the output of the following code?",0 1,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = new IntSLLNode(5);
+    head->next = new IntSLLNode(10);
+    IntSLLNode* temp = head;
+    head = head->next;
+    delete temp;
+    std::cout << head->info << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",10,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int countNodes(IntSLLNode* head) {
+    int count = 0;
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+int main() {
+    IntSLLNode* head = nullptr;
+    head = new IntSLLNode(1, head);
+    head = new IntSLLNode(2, head);
+    std::cout << countNodes(head) << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",2,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = new IntSLLNode(1);
+    head->next = new IntSLLNode(2);
+    IntSLLNode* current = head;
+    current->next->next = current;
+    std::cout << head->info << "" "" << head->next->info << "" "" << head->next->next->info << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code? Note: The code intentionally creates a cycle for this trace.",1 2 1,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = nullptr;
+    head = new IntSLLNode(3, head);
+    head = new IntSLLNode(2, head);
+    head = new IntSLLNode(1, head);
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        std::cout << current->info << "" "";
+        current = current->next;
+    }
+    return 0;
+}
+Prompt: What is the output of the following code?",1 2 3,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = new IntSLLNode(0);
+    head->next = new IntSLLNode(-1);
+    head->next->next = new IntSLLNode(-2);
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        std::cout << current->info << "" "";
+        current = current->next;
+    }
+    return 0;
+}
+Prompt: What is the output of the following code?",0 -1 -2,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = nullptr;
+    std::cout << (head == nullptr ? ""Empty"" : ""Not Empty"") << std::endl;
+    head = new IntSLLNode(1, head);
+    std::cout << (head == nullptr ? ""Empty"" : ""Not Empty"") << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?","Empty
+Not Empty",None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+int main() {
+    IntSLLNode* head = new IntSLLNode(10);
+    head->next = new IntSLLNode(20);
+    IntSLLNode* temp = head;
+    head = head->next;
+    head->next = temp;
+    std::cout << head->info << "" "" << head->next->info << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",20 10,None,None,None,None
+CSCI 207,C++,Lecture 4: Linked Lists I,"Singly Linked Lists (SLL), Insertion, Deletion, Search, Pointer Management",Trace and Find Output,"Code Snippet:
+#include <iostream>
+class IntSLLNode {
+public:
+    int info;
+    IntSLLNode* next;
+    IntSLLNode(int i, IntSLLNode* n = nullptr) : info(i), next(n) {}
+};
+bool isInList(IntSLLNode* head, int value) {
+    IntSLLNode* current = head;
+    while (current != nullptr) {
+        if (current->info == value) return true;
+        current = current->next;
+    }
+    return false;
+}
+int main() {
+    IntSLLNode* head = new IntSLLNode(1);
+    head->next = new IntSLLNode(2);
+    std::cout << (isInList(head, 2) ? ""Found"" : ""Not Found"") << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",Found,None,None,None,None

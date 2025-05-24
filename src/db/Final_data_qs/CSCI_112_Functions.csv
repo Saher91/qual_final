@@ -1,0 +1,532 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Calculate Hypotenuse**
+Write a function `double hypotenuse(double a, double b)` that calculates the hypotenuse of a right triangle given the lengths of the two legs a and b. Use the formula sqrt(a^2 + b^2). Include the necessary header.
+
+**Input Format**: Two double parameters a and b
+**Output Format**: A double value
+**Constraints**: a >= 0, b >= 0
+**Example**:
+- For a=3.0, b=4.0, the function should return 5.0","#include <math.h>
+double hypotenuse(double a, double b) {
+    return sqrt(pow(a, 2) + pow(b, 2));
+}","Input: a=3.0, b=4.0 → Output: 5.0","Input: a=0.0, b=0.0 → Output: 0.0","Input: a=1.0, b=1.0 → Output: 1.414214","Input: a=5.0, b=12.0 → Output: 13.0"
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Recursive Power Function**
+Write a recursive function `double power(double base, int exponent)` that computes base raised to the power of exponent. Assume exponent >= 0.
+
+**Input Format**: A double base and an integer exponent
+**Output Format**: A double value
+**Constraints**: exponent >= 0
+**Example**:
+- For base=2.0, exponent=3, the function should return 8.0","double power(double base, int exponent) {
+    if (exponent == 0) return 1.0;
+    return base * power(base, exponent - 1);
+}","Input: base=2.0, exponent=3 → Output: 8.0","Input: base=5.0, exponent=0 → Output: 1.0","Input: base=3.5, exponent=2 → Output: 12.25","Input: base=1.0, exponent=10 → Output: 1.0"
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Maximum of Three Integers**
+Write a function `int maximum(int x, int y, int z)` that returns the maximum of three integers.
+
+**Input Format**: Three integer parameters x, y, z
+**Output Format**: An integer value
+**Constraints**: None
+**Example**:
+- For x=3, y=5, z=2, the function should return 5","int maximum(int x, int y, int z) {
+    int max = x;
+    if (y > max) max = y;
+    if (z > max) max = z;
+    return max;
+}","Input: x=3, y=5, z=2 → Output: 5","Input: x=0, y=0, z=0 → Output: 0","Input: x=-1, y=-5, z=-2 → Output: -1","Input: x=10, y=7, z=9 → Output: 10"
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Circle Area**
+Write a function `double circle_area(double radius)` that calculates the area of a circle using the formula π * radius^2. Use M_PI from <math.h>.
+
+**Input Format**: A double parameter radius
+**Output Format**: A double value
+**Constraints**: radius >= 0
+**Example**:
+- For radius=2.0, the function should return 12.566371","#include <math.h>
+double circle_area(double radius) {
+    return M_PI * pow(radius, 2);
+}",Input: radius=2.0 → Output: 12.566371,Input: radius=0.0 → Output: 0.0,Input: radius=1.0 → Output: 3.141593,Input: radius=3.5 → Output: 38.484510
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Is Even**
+Write a function `int is_even(int n)` that returns 1 if n is even, 0 otherwise.
+
+**Input Format**: An integer parameter n
+**Output Format**: An integer (1 or 0)
+**Constraints**: None
+**Example**:
+- For n=4, the function should return 1","int is_even(int n) {
+    return n % 2 == 0;
+}",Input: n=4 → Output: 1,Input: n=7 → Output: 0,Input: n=0 → Output: 1,Input: n=-3 → Output: 0
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Recursive Factorial**
+Write a recursive function `long factorial(int n)` that computes the factorial of n. Assume n >= 0.
+
+**Input Format**: An integer parameter n
+**Output Format**: A long value
+**Constraints**: n >= 0
+**Example**:
+- For n=5, the function should return 120","long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}",Input: n=5 → Output: 120,Input: n=0 → Output: 1,Input: n=3 → Output: 6,Input: n=1 → Output: 1
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Recursive GCD**
+Write a recursive function `int gcd(int a, int b)` that computes the greatest common divisor of a and b using Euclid’s algorithm. Assume a, b >= 0.
+
+**Input Format**: Two integer parameters a and b
+**Output Format**: An integer value
+**Constraints**: a >= 0, b >= 0
+**Example**:
+- For a=48, b=18, the function should return 6","int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}","Input: a=48, b=18 → Output: 6","Input: a=0, b=0 → Output: 0","Input: a=7, b=13 → Output: 1","Input: a=25, b=5 → Output: 5"
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Celsius to Fahrenheit**
+Write a function `double celsius_to_fahrenheit(double c)` that converts a temperature from Celsius to Fahrenheit using the formula F = (9/5) * C + 32.
+
+**Input Format**: A double parameter c
+**Output Format**: A double value
+**Constraints**: None
+**Example**:
+- For c=0.0, the function should return 32.0","double celsius_to_fahrenheit(double c) {
+    return (9.0 / 5.0) * c + 32.0;
+}",Input: c=0.0 → Output: 32.0,Input: c=100.0 → Output: 212.0,Input: c=-40.0 → Output: -40.0,Input: c=37.0 → Output: 98.6
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Sum of First N Numbers**
+Write a function `int sum_n(int n)` that computes the sum of the first n natural numbers (1 + 2 + ... + n). Assume n >= 0.
+
+**Input Format**: An integer parameter n
+**Output Format**: An integer value
+**Constraints**: n >= 0
+**Example**:
+- For n=5, the function should return 15","int sum_n(int n) {
+    if (n <= 0) return 0;
+    return n + sum_n(n - 1);
+}",Input: n=5 → Output: 15,Input: n=0 → Output: 0,Input: n=1 → Output: 1,Input: n=10 → Output: 55
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Complete Code,"**Nth Triangular Number**
+Write a function `int triangular_number(int n)` that computes the nth triangular number (sum of numbers from 1 to n). Assume n >= 0.
+
+**Input Format**: An integer parameter n
+**Output Format**: An integer value
+**Constraints**: n >= 0
+**Example**:
+- For n=4, the function should return 10","int triangular_number(int n) {
+    if (n <= 0) return 0;
+    return n + triangular_number(n - 1);
+}",Input: n=4 → Output: 10,Input: n=0 → Output: 0,Input: n=1 → Output: 1,Input: n=7 → Output: 28
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Factorial Function**
+The following code is intended to compute the factorial of a number recursively but contains an error. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+int factorial(int n) {
+    if (n == 0) return 0;
+    return n * factorial(n - 1);
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", factorial(n));
+    return 0;
+}
+
+**Input Format**: An integer n
+**Output Format**: An integer value
+**Example**:
+- Input: 5
+- Output: 120
+**Error**: The base case returns 0 instead of 1.","#include <stdio.h>
+int factorial(int n) {
+    if (n == 0) return 1;
+    return n * factorial(n - 1);
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", factorial(n));
+    return 0;
+}",Input: 5 → Output: 120,Input: 0 → Output: 1,Input: 3 → Output: 6,Input: 1 → Output: 1
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Power Function**
+The following code should compute base^exponent recursively but has an error. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+double power(double base, int exponent) {
+    return base * power(base, exponent - 1);
+}
+int main() {
+    double b; int e;
+    scanf(""%lf %d"", &b, &e);
+    printf(""%.1f\n"", power(b, e));
+    return 0;
+}
+
+**Input Format**: A double base and an integer exponent
+**Output Format**: A double value
+**Example**:
+- Input: 2.0 3
+- Output: 8.0
+**Error**: Missing base case causes infinite recursion.","#include <stdio.h>
+double power(double base, int exponent) {
+    if (exponent == 0) return 1.0;
+    return base * power(base, exponent - 1);
+}
+int main() {
+    double b; int e;
+    scanf(""%lf %d"", &b, &e);
+    printf(""%.1f\n"", power(b, e));
+    return 0;
+}",Input: 2.0 3 → Output: 8.0,Input: 5.0 0 → Output: 1.0,Input: 3.0 2 → Output: 9.0,Input: 1.0 5 → Output: 1.0
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Max Function**
+The following code should return the maximum of two integers but contains a logical error. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+int max(int a, int b) {
+    if (a < b) return a;
+    else return b;
+}
+int main() {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", max(a, b));
+    return 0;
+}
+
+**Input Format**: Two integers a and b
+**Output Format**: An integer value
+**Example**:
+- Input: 3 5
+- Output: 5
+**Error**: The condition returns the smaller value.","#include <stdio.h>
+int max(int a, int b) {
+    if (a > b) return a;
+    else return b;
+}
+int main() {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", max(a, b));
+    return 0;
+}",Input: 3 5 → Output: 5,Input: 10 2 → Output: 10,Input: -1 -5 → Output: -1,Input: 0 0 → Output: 0
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Missing Return**
+The following code should compute the absolute value but has an error. Correct it.
+
+**Buggy Code**:
+#include <math.h>
+double absolute(double x) {
+    if (x >= 0) return x;
+    else fabs(x);
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.2f\n"", absolute(x));
+    return 0;
+}
+
+**Input Format**: A double x
+**Output Format**: A double value
+**Example**:
+- Input: -5.0
+- Output: 5.00
+**Error**: Missing return in else branch.","#include <math.h>
+double absolute(double x) {
+    if (x >= 0) return x;
+    else return fabs(x);
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.2f\n"", absolute(x));
+    return 0;
+}",Input: -5.0 → Output: 5.00,Input: 3.0 → Output: 3.00,Input: 0.0 → Output: 0.00,Input: -0.5 → Output: 0.50
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Undefined Variable**
+The following code should square a number but has an error. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+int square(int x) {
+    return y * y;
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", square(n));
+    return 0;
+}
+
+**Input Format**: An integer n
+**Output Format**: An integer value
+**Example**:
+- Input: 4
+- Output: 16
+**Error**: Uses undefined variable y instead of x.","#include <stdio.h>
+int square(int x) {
+    return x * x;
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", square(n));
+    return 0;
+}",Input: 4 → Output: 16,Input: 0 → Output: 0,Input: -3 → Output: 9,Input: 1 → Output: 1
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Infinite Recursion**
+The following code should sum numbers from 1 to n but has an error. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+int sum(int n) {
+    return n + sum(n - 1);
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", sum(n));
+    return 0;
+}
+
+**Input Format**: An integer n
+**Output Format**: An integer value
+**Example**:
+- Input: 5
+- Output: 15
+**Error**: No base case for recursion.","#include <stdio.h>
+int sum(int n) {
+    if (n <= 0) return 0;
+    return n + sum(n - 1);
+}
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", sum(n));
+    return 0;
+}",Input: 5 → Output: 15,Input: 0 → Output: 0,Input: 1 → Output: 1,Input: 3 → Output: 6
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Parameter Type**
+The following code should compute the ceiling but has an error. Correct it.
+
+**Buggy Code**:
+#include <math.h>
+double ceiling(int x) {
+    return ceil(x);
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.1f\n"", ceiling(x));
+    return 0;
+}
+
+**Input Format**: A double x
+**Output Format**: A double value
+**Example**:
+- Input: 3.7
+- Output: 4.0
+**Error**: Parameter type mismatch with ceil.","#include <math.h>
+double ceiling(double x) {
+    return ceil(x);
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.1f\n"", ceiling(x));
+    return 0;
+}",Input: 3.7 → Output: 4.0,Input: -2.3 → Output: -2.0,Input: 0.0 → Output: 0.0,Input: 5.0 → Output: 5.0
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Swap Function**
+The following code should swap two integers but doesn’t work. Correct it (without using pointers). Note: C uses call by value.
+
+**Buggy Code**:
+#include <stdio.h>
+void swap(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+int main() {
+    int x = 3, y = 5;
+    swap(x, y);
+    printf(""%d %d\n"", x, y);
+    return 0;
+}
+
+**Input Format**: Two integers x and y (hardcoded in main)
+**Output Format**: Two integers
+**Example**:
+- Input: x=3, y=5
+- Output: 5 3
+**Error**: Parameters are passed by value, so changes don’t affect main.","#include <stdio.h>
+int main() {
+    int x = 3, y = 5;
+    int temp = x;
+    x = y;
+    y = temp;
+    printf(""%d %d\n"", x, y);
+    return 0;
+}","Input: x=3, y=5 → Output: 5 3","Input: x=0, y=1 → Output: 1 0","Input: x=-1, y=-2 → Output: -2 -1","Input: x=10, y=10 → Output: 10 10"
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Missing Prototype**
+The following code should compute the square but fails to compile. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", square(n));
+    return 0;
+}
+int square(int x) {
+    return x * x;
+}
+
+**Input Format**: An integer n
+**Output Format**: An integer value
+**Example**:
+- Input: 5
+- Output: 25
+**Error**: Function used before declaration.","#include <stdio.h>
+int square(int x);
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    printf(""%d\n"", square(n));
+    return 0;
+}
+int square(int x) {
+    return x * x;
+}",Input: 5 → Output: 25,Input: 0 → Output: 0,Input: -2 → Output: 4,Input: 3 → Output: 9
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Debug and Correct,"**Debug Missing Header**
+The following code should compute the square root but fails to compile. Correct it.
+
+**Buggy Code**:
+#include <stdio.h>
+double get_sqrt(double x) {
+    if (x >= 0) return sqrt(x);
+    return -1;
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.2f\n"", get_sqrt(x));
+    return 0;
+}
+
+**Input Format**: A double x
+**Output Format**: A double value
+**Example**:
+- Input: 16.0
+- Output: 4.00
+**Error**: Missing <math.h> header.","#include <stdio.h>
+#include <math.h>
+double get_sqrt(double x) {
+    if (x >= 0) return sqrt(x);
+    return -1;
+}
+int main() {
+    double x;
+    scanf(""%lf"", &x);
+    printf(""%.2f\n"", get_sqrt(x));
+    return 0;
+}",Input: 16.0 → Output: 4.00,Input: 0.0 → Output: 0.00,Input: -1.0 → Output: -1.00,Input: 25.0 → Output: 5.00
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+void counter() {
+    static int count = 0;
+    count++;
+    printf(""%d\n"", count);
+}
+int main() {
+    counter();
+    counter();
+    counter();
+    return 0;
+}","1
+2
+3",,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int fact(int n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+}
+int main() {
+    printf(""%d\n"", fact(4));
+    return 0;
+}",24,,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int square(int x) {
+    return x * x;
+}
+int main() {
+    printf(""%d\n"", square(3));
+    printf(""%d\n"", square(5));
+    return 0;
+}","9
+25",,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+#include <math.h>
+int main() {
+    printf(""%.1f\n"", ceil(3.7));
+    printf(""%.1f\n"", ceil(-2.3));
+    return 0;
+}","4.0
+-2.0",,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main() {
+    int x = 1;
+    {
+        int x = 2;
+        printf(""%d\n"", x);
+    }
+    printf(""%d\n"", x);
+    return 0;
+}","2
+1",,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int sum(int n) {
+    if (n <= 0) return 0;
+    return n + sum(n - 1);
+}
+int main() {
+    printf(""%d\n"", sum(3));
+    return 0;
+}",6,,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int g = 5;
+void increment() {
+    g++;
+    printf(""%d\n"", g);
+}
+int main() {
+    increment();
+    increment();
+    return 0;
+}","6
+7",,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int check(int x) {
+    if (x > 0) return 1;
+    if (x < 0) return -1;
+    return 0;
+}
+int main() {
+    printf(""%d\n"", check(-2));
+    return 0;
+}",-1,,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int double_it(int x) {
+    return x * 2;
+}
+int main() {
+    int x = 3;
+    printf(""%d\n"", double_it(double_it(x)));
+    return 0;
+}",12,,,,
+CSCI 112,C,Lecture 5: Functions,"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+#include <math.h>
+int main() {
+    printf(""%.1f\n"", pow(2.0, 3.0));
+    return 0;
+}",8.0,,,,

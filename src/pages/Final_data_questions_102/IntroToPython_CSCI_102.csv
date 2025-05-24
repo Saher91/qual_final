@@ -1,0 +1,160 @@
+Course ID,Language,Description,Question Type,Question,Solution
+CSCI 102,Python,Introduction to Python,Complete Code Task,"Write a program that takes two numbers as input and prints their sum. Example: Input: 3, 5; Output: 8","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+print(num1 + num2)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that calculates the area of a circle given its radius. Example: Input: 2; Output: 12.56636. Note: Use Area = π * radius² and the math library.,"from math import *
+radius = float(input('Enter radius: '))
+area = pi * (radius ** 2)
+print(area)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that converts Celsius to Fahrenheit. Example: Input: 0; Output: 32. Note: Use F = (C * 9/5) + 32.,"celsius = float(input('Enter Celsius: '))
+fahrenheit = (celsius * 9/5) + 32
+print(fahrenheit)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that takes a number and prints its square. Example: Input: 4; Output: 16,"num = float(input('Enter a number: '))
+square = num ** 2
+print(square)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,"Write a program that takes two numbers and prints their product. Example: Input: 2, 3; Output: 6","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+print(num1 * num2)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that takes a number and prints its cube. Example: Input: 2; Output: 8,"num = float(input('Enter a number: '))
+cube = num ** 3
+print(cube)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that takes a number and prints its square root. Example: Input: 9; Output: 3.0. Note: Use the math library.,"from math import *
+num = float(input('Enter a number: '))
+print(sqrt(num))"
+CSCI 102,Python,Introduction to Python,Complete Code Task,"Write a program that takes two numbers and prints their difference. Example: Input: 5, 3; Output: 2","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+print(num1 - num2)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that takes a number and prints its double. Example: Input: 4; Output: 8,"num = float(input('Enter a number: '))
+double = num * 2
+print(double)"
+CSCI 102,Python,Introduction to Python,Complete Code Task,Write a program that takes a number and prints its negation. Example: Input: 5; Output: -5,"num = float(input('Enter a number: '))
+print(-num)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print ""Hello, World!"" but has an error.
+```python
+print(Hello, World!)
+```","print(""Hello, World!"")"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should calculate the sum of two numbers but has an error.
+```python
+num1 = input('Enter first number: ')
+num2 = input('Enter second number: ')
+print(num1 + num2)
+```","num1 = float(input('Enter first number: '))
+num2 = float(input('Enter second number: '))
+print(num1 + num2)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should calculate the area of a circle but has an error.
+```python
+radius = 2
+area = 3.14 * radius * 2
+print(area)
+```","radius = 2
+area = 3.14 * (radius ** 2)
+print(area)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should convert Celsius to Fahrenheit but has an error.
+```python
+celsius = input('Enter Celsius: ')
+fahrenheit = celsius * 9/5 + 32
+print(fahrenheit)
+```","celsius = float(input('Enter Celsius: '))
+fahrenheit = (celsius * 9/5) + 32
+print(fahrenheit)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the square of a number but has an error.
+```python
+num = 5
+print(num * 2)
+```","num = 5
+print(num ** 2)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the product of two numbers but has an error.
+```python
+num1 = 2
+num2 = 3
+print(num1 + num2)
+```","num1 = 2
+num2 = 3
+print(num1 * num2)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the cube of a number but has an error.
+```python
+num = 2
+print(num ** 2)
+```","num = 2
+print(num ** 3)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the square root of a number but has an error.
+```python
+num = 9
+print(sqrt(num))
+```","from math import *
+num = 9
+print(sqrt(num))"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the difference of two numbers but has an error.
+```python
+num1 = 5
+num2 = 3
+print(num1 + num2)
+```","num1 = 5
+num2 = 3
+print(num1 - num2)"
+CSCI 102,Python,Introduction to Python,Debug and Correct Task,"The following code should print the double of a number but has an error.
+```python
+num = 4
+print(num + 2)
+```","num = 4
+print(num * 2)"
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+x = 5
+y = 3
+print(x + y)
+```","First, x is assigned 5. Then, y is assigned 3. Finally, print(x + y) calculates 5 + 3 = 8 and prints it. So, the output is 8."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+a = 10
+b = 2
+print(a / b)
+```","First, a is assigned 10 and b is assigned 2. Then, print(a / b) calculates 10 / 2 = 5.0 and prints it. So, the output is 5.0."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+num = 4
+print(num ** 2)
+```","First, num is assigned 4. Then, print(num ** 2) calculates 4 squared, which is 16, and prints it. So, the output is 16."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+from math import *
+print(sqrt(16))
+```","First, the math library is imported. Then, sqrt(16) calculates the square root of 16, which is 4.0, and print displays it. So, the output is 4.0."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+x = 7
+y = 2
+print(x % y)
+```","First, x is assigned 7 and y is assigned 2. Then, print(x % y) calculates the remainder of 7 divided by 2, which is 1, and prints it. So, the output is 1."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+a = 3.5
+b = 2.0
+print(a * b)
+```","First, a is assigned 3.5 and b is assigned 2.0. Then, print(a * b) calculates 3.5 * 2.0 = 7.0 and prints it. So, the output is 7.0."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+num = 10
+num = num + 1
+print(num)
+```","First, num is assigned 10. Then, num = num + 1 increments it to 11. Finally, print(num) outputs 11. So, the output is 11."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+x = 5
+y = x
+print(y)
+```","First, x is assigned 5. Then, y is assigned the value of x, which is 5. Finally, print(y) outputs 5. So, the output is 5."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+from math import *
+radius = 3
+area = pi * radius ** 2
+print(area)
+```","First, the math library is imported. Then, radius is assigned 3. Next, area = pi * radius ** 2 calculates π * 3² = π * 9 ≈ 28.27433. Finally, print(area) outputs approximately 28.27433. So, the output is 28.27433."
+CSCI 102,Python,Introduction to Python,Trace and Find Output Task,"What is the output of the following code?
+```python
+x = 10
+y = 20
+x, y = y, x
+print(x, y)
+```","First, x is assigned 10 and y is assigned 20. Then, x, y = y, x swaps their values, so x becomes 20 and y becomes 10. Finally, print(x, y) outputs 20 10. So, the output is 20 10."

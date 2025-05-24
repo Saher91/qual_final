@@ -1,0 +1,1001 @@
+[
+  {
+    "id": 481,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "5",
+        "expected": "9",
+        "actual": "9",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "7",
+        "expected": "16",
+        "actual": "16",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "10",
+        "expected": "25",
+        "actual": "25",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 482,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3, 4, 5, 6]",
+        "expected": "[1, 3, 5]",
+        "actual": "[1,, 3,, 5]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 3,, 5]",
+          "Expected Output": "[1, 3, 5]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[2, 4, 6]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 3, 5]",
+        "expected": "[1, 3, 5]",
+        "actual": "[1,, 3,, 5]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 3,, 5]",
+          "Expected Output": "[1, 3, 5]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 483,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "[1.3, 2.0, -1, \"5\", 6.43]",
+        "expected": "3",
+        "actual": "3",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[1, 2, 3]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[1.0]",
+        "expected": "1",
+        "actual": "1",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 484,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], 3",
+        "expected": "[1, 2, 1, 2, 1, 2]",
+        "actual": "[1,, 2,, 1,, 2,, 1,, 2]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 2,, 1,, 2,, 1,, 2]",
+          "Expected Output": "[1, 2, 1, 2, 1, 2]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[3], 2",
+        "expected": "[3, 3]",
+        "actual": "[3,, 3]",
+        "error": "",
+        "difference": {
+          "Your Output": "[3,, 3]",
+          "Expected Output": "[3, 3]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[], 5",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[1, 2], 0",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 485,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "13",
+        "expected": "3",
+        "actual": "3",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "8",
+        "expected": "3",
+        "actual": "3",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "4",
+        "expected": "2",
+        "actual": "2",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 486,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], [3, 4]",
+        "expected": "[3, 4, 6, 8]",
+        "actual": "[3,, 4,, 6,, 8]",
+        "error": "",
+        "difference": {
+          "Your Output": "[3,, 4,, 6,, 8]",
+          "Expected Output": "[3, 4, 6, 8]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2], [1, 2]",
+        "expected": "[2, 4]",
+        "actual": "[2,, 4]",
+        "error": "",
+        "difference": {
+          "Your Output": "[2,, 4]",
+          "Expected Output": "[2, 4]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[], [5, 6]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 3], [0]",
+        "expected": "[0, 0]",
+        "actual": "[0,, 0]",
+        "error": "",
+        "difference": {
+          "Your Output": "[0,, 0]",
+          "Expected Output": "[0, 0]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 487,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[2, 4, 6]",
+        "actual": "[2,, 4,, 6]",
+        "error": "",
+        "difference": {
+          "Your Output": "[2,, 4,, 6]",
+          "Expected Output": "[2, 4, 6]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[0]",
+        "expected": "[0]",
+        "actual": "[0]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[-1, 1]",
+        "expected": "[-2, 2]",
+        "actual": "[-2,, 2]",
+        "error": "",
+        "difference": {
+          "Your Output": "[-2,, 2]",
+          "Expected Output": "[-2, 2]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 488,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[9, 41, 12, 3, 74, 15], 20",
+        "expected": "[41, 74]",
+        "actual": "[41,, 74]",
+        "error": "",
+        "difference": {
+          "Your Output": "[41,, 74]",
+          "Expected Output": "[41, 74]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[1, 2, 3], 5",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[10], 5",
+        "expected": "[10]",
+        "actual": "[10]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[], 0",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 489,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\", \"c\"]",
+        "expected": "[\"c\", \"b\", \"a\"]",
+        "actual": "['c',, 'b',, 'a']",
+        "error": "",
+        "difference": {
+          "Your Output": "['c',, 'b',, 'a']",
+          "Expected Output": "[\"c\", \"b\", \"a\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"x\"]",
+        "expected": "[\"x\"]",
+        "actual": "['x']",
+        "error": "",
+        "difference": {
+          "Your Output": "['x']",
+          "Expected Output": "[\"x\"]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"hi\", \"there\"]",
+        "expected": "[\"there\", \"hi\"]",
+        "actual": "['there',, 'hi']",
+        "error": "",
+        "difference": {
+          "Your Output": "['there',, 'hi']",
+          "Expected Output": "[\"there\", \"hi\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 490,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "[1, [2, 3], 4]",
+        "expected": "10",
+        "actual": "10",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[[1, 2], [3]]",
+        "expected": "6",
+        "actual": "6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[5]",
+        "expected": "5",
+        "actual": "5",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 491,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "[1, 2, 3]",
+        "expected": "6",
+        "actual": "6",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[0, 0]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[-1, 1]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 492,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[10, 20, 30]",
+        "expected": "10\n20\n30",
+        "actual": "10\n20\n30\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "10\n20\n30\nNone",
+          "Expected Output": "10\n20\n30"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1]",
+        "expected": "1",
+        "actual": "1\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "1\nNone",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\"]",
+        "expected": "a\nb",
+        "actual": "a\nb\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "a\nb\nNone",
+          "Expected Output": "a\nb"
+        }
+      }
+    ]
+  },
+  {
+    "id": 493,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], [3, 4]",
+        "expected": "[1, 2, 3, 4]",
+        "actual": "[1,, 2,, 3,, 4]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 2,, 3,, 4]",
+          "Expected Output": "[1, 2, 3, 4]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[], [5]",
+        "expected": "[5]",
+        "actual": "[5]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[6], []",
+        "expected": "[6]",
+        "actual": "[6]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\"], [\"b\"]",
+        "expected": "[\"a\", \"b\"]",
+        "actual": "['a',, 'b']",
+        "error": "",
+        "difference": {
+          "Your Output": "['a',, 'b']",
+          "Expected Output": "[\"a\", \"b\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 494,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "*\n**\n***",
+        "actual": "*\n**\n***\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "*\n**\n***\nNone",
+          "Expected Output": "*\n**\n***"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "*",
+        "actual": "*\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "*\nNone",
+          "Expected Output": "*"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "*\n**",
+        "actual": "*\n**\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "*\n**\nNone",
+          "Expected Output": "*\n**"
+        }
+      }
+    ]
+  },
+  {
+    "id": 495,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3, 4]",
+        "expected": "[3, 4]",
+        "actual": "[3,, 4]",
+        "error": "",
+        "difference": {
+          "Your Output": "[3,, 4]",
+          "Expected Output": "[3, 4]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2]",
+        "expected": "[1, 2]",
+        "actual": "[1,, 2]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 2]",
+          "Expected Output": "[1, 2]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[5]",
+        "expected": "[5]",
+        "actual": "[5]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[0, 1, 2]",
+        "expected": "[1, 2]",
+        "actual": "[1,, 2]",
+        "error": "",
+        "difference": {
+          "Your Output": "[1,, 2]",
+          "Expected Output": "[1, 2]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 496,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "[0, 1, 4]",
+        "actual": "[0,, 1,, 4]",
+        "error": "",
+        "difference": {
+          "Your Output": "[0,, 1,, 4]",
+          "Expected Output": "[0, 1, 4]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "[0]",
+        "actual": "[0]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "[0, 1, 4, 9]",
+        "actual": "[0,, 1,, 4,, 9]",
+        "error": "",
+        "difference": {
+          "Your Output": "[0,, 1,, 4,, 9]",
+          "Expected Output": "[0, 1, 4, 9]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 497,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "[1, 2, 1, 3], 1",
+        "expected": "2",
+        "actual": "2",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[2, 2], 2",
+        "expected": "2",
+        "actual": "2",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[1], 0",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[], 5",
+        "expected": "0",
+        "actual": "0",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 498,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "1\n2\n3",
+        "actual": "1\n2\n3\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "1\n2\n3\nNone",
+          "Expected Output": "1\n2\n3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "1",
+        "actual": "1\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "1\nNone",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "1\n2",
+        "actual": "1\n2\nNone",
+        "error": "",
+        "difference": {
+          "Your Output": "1\n2\nNone",
+          "Expected Output": "1\n2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 499,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[3, 2, 1]",
+        "actual": "[3,, 2,, 1]",
+        "error": "",
+        "difference": {
+          "Your Output": "[3,, 2,, 1]",
+          "Expected Output": "[3, 2, 1]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[1]",
+        "expected": "[1]",
+        "actual": "[1]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[4, 5]",
+        "expected": "[5, 4]",
+        "actual": "[5,, 4]",
+        "error": "",
+        "difference": {
+          "Your Output": "[5,, 4]",
+          "Expected Output": "[5, 4]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 500,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[2, 3]",
+        "actual": "[2,, 3]",
+        "error": "",
+        "difference": {
+          "Your Output": "[2,, 3]",
+          "Expected Output": "[2, 3]"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[5]",
+        "expected": "[]",
+        "actual": "[]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "PASSED",
+        "input": "[0, 1]",
+        "expected": "[1]",
+        "actual": "[1]",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[9, 8, 7]",
+        "expected": "[8, 7]",
+        "actual": "[8,, 7]",
+        "error": "",
+        "difference": {
+          "Your Output": "[8,, 7]",
+          "Expected Output": "[8, 7]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 501,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 502,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 503,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 504,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 505,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 506,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 507,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 508,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 509,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 510,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

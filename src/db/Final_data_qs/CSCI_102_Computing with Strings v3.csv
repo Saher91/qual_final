@@ -1,0 +1,299 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Reverse String**
+Write a function that reverses a string using slicing.
+
+**Input Format**: A string.
+**Output Format**: A reversed string.
+**Constraints**: None.
+**Example**:
+- Input: ""hello""
+- Output: ""olleh""","def reverse_string(s: str) -> str:
+    return s[::-1]","Input: ""hello"" → Output: ""olleh""","Input: """" → Output: """"","Input: ""a"" → Output: ""a""","Input: ""Python"" → Output: ""nohtyP"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Count Characters**
+Write a function that counts occurrences of a character in a string.
+
+**Input Format**: A string and a character (single string).
+**Output Format**: An integer.
+**Constraints**: Character is a single char.
+**Example**:
+- Input: ""hello"", ""l""
+- Output: 2","def count_char(s: str, c: str) -> int:
+    return s.count(c)","Input: ""hello"", ""l"" → Output: 2","Input: ""python"", ""p"" → Output: 1","Input: """", ""a"" → Output: 0","Input: ""aaa"", ""a"" → Output: 3"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Shift Characters**
+Write a function that shifts each character in a string by 1 using ord and chr.
+
+**Input Format**: A string of lowercase letters.
+**Output Format**: A string with each character shifted by 1 (e.g., ""a"" becomes ""b"").
+**Constraints**: Input contains only lowercase a-z.
+**Example**:
+- Input: ""abc""
+- Output: ""bcd""","def shift_chars(s: str) -> str:
+    shifted = []
+    for c in s:
+        if c == ""z"":
+            shifted.append(""a"")
+        else:
+            shifted.append(chr(ord(c) + 1))
+    return """".join(shifted)","Input: ""abc"" → Output: ""bcd""","Input: ""xyz"" → Output: ""yza""","Input: ""a"" → Output: ""b""","Input: """" → Output: """""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Evaluate Math String**
+Write a function that evaluates a string as a math expression.
+
+**Input Format**: A string with a valid math expression (e.g., ""1 + 2"").
+**Output Format**: A float or int result.
+**Constraints**: Expression is valid and uses +, -, *, /.
+**Example**:
+- Input: ""2 + 3""
+- Output: 5","def evaluate_math(s: str) -> float:
+    return eval(s)","Input: ""2 + 3"" → Output: 5","Input: ""10 - 4"" → Output: 6","Input: ""3 * 4"" → Output: 12","Input: ""8 / 2"" → Output: 4.0"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Capitalize First**
+Write a function that capitalizes the first character of a string.
+
+**Input Format**: A string.
+**Output Format**: A string with first char capitalized.
+**Constraints**: None.
+**Example**:
+- Input: ""hello""
+- Output: ""Hello""","def capitalize_first(s: str) -> str:
+    return s.capitalize()","Input: ""hello"" → Output: ""Hello""","Input: ""WORLD"" → Output: ""World""","Input: """" → Output: """"","Input: ""a"" → Output: ""A"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Remove Ends**
+Write a function that removes the first and last characters of a string.
+
+**Input Format**: A string.
+**Output Format**: A string without first and last chars.
+**Constraints**: String length >= 2.
+**Example**:
+- Input: ""hello""
+- Output: ""ell""","def remove_ends(s: str) -> str:
+    return s[1:-1]","Input: ""hello"" → Output: ""ell""","Input: ""python"" → Output: ""ytho""","Input: ""ab"" → Output: """"","Input: ""testcase"" → Output: ""estcas"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Repeat Ends**
+Write a function that repeats the first and last characters of a string n times.
+
+**Input Format**: A string and an integer n.
+**Output Format**: A string.
+**Constraints**: n >= 0, string length >= 1.
+**Example**:
+- Input: ""hello"", 2
+- Output: ""hhll""","def repeat_ends(s: str, n: int) -> str:
+    return s[0] * n + s[-1] * n","Input: ""hello"", 2 → Output: ""hhll""","Input: ""a"", 3 → Output: ""aaa""","Input: ""python"", 0 → Output: """"","Input: ""test"", 1 → Output: ""tt"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Swap Case**
+Write a function that swaps the case of all characters in a string.
+
+**Input Format**: A string.
+**Output Format**: A string with cases swapped.
+**Constraints**: None.
+**Example**:
+- Input: ""Hello""
+- Output: ""hELLO""","def swap_case(s: str) -> str:
+    return s.swapcase()","Input: ""Hello"" → Output: ""hELLO""","Input: ""WORLD"" → Output: ""world""","Input: """" → Output: """"","Input: ""a1B"" → Output: ""A1b"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**Check Vowel**
+Write a function that checks if a string starts with a vowel (a, e, i, o, u).
+
+**Input Format**: A string.
+**Output Format**: A boolean.
+**Constraints**: None.
+**Example**:
+- Input: ""apple""
+- Output: True","def starts_vowel(s: str) -> bool:
+    return s.lower().startswith((""a"", ""e"", ""i"", ""o"", ""u""))","Input: ""apple"" → Output: True","Input: ""Hello"" → Output: False","Input: """" → Output: False","Input: ""Egg"" → Output: True"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Complete Code,"**String to Float**
+Write a function that converts a string to a float.
+
+**Input Format**: A string representing a number.
+**Output Format**: A float.
+**Constraints**: String is a valid number.
+**Example**:
+- Input: ""3.14""
+- Output: 3.14","def string_to_float(s: str) -> float:
+    return float(s)","Input: ""3.14"" → Output: 3.14","Input: ""0.0"" → Output: 0.0","Input: ""-5.2"" → Output: -5.2","Input: ""10"" → Output: 10.0"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Wrong Reverse**
+The following code should reverse a string but has an error.
+
+**Buggy Code**:
+```python
+def reverse(s):
+    return s[-1:0]
+```
+**Input Format**: A string.
+**Output Format**: A reversed string.
+**Example**:
+- Input: ""hello""
+- Output: ""olleh""","def reverse(s: str) -> str:
+    return s[::-1]","Input: ""hello"" → Output: ""olleh""","Input: """" → Output: """"","Input: ""a"" → Output: ""a""","Input: ""Python"" → Output: ""nohtyP"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Bad Concatenation**
+The following code should concatenate strings with a dash but is incorrect.
+
+**Buggy Code**:
+```python
+def concat_dash(s1, s2):
+    return s1 + s2 - ""
+""
+```
+**Input Format**: Two strings.
+**Output Format**: A string with a dash between.
+**Example**:
+- Input: ""hello"", ""world""
+- Output: ""hello-world""","def concat_dash(s1: str, s2: str) -> str:
+    return s1 + ""-"" + s2","Input: ""hello"", ""world"" → Output: ""hello-world""","Input: ""a"", ""b"" → Output: ""a-b""","Input: ""python"", ""code"" → Output: ""python-code""","Input: """", ""test"" → Output: ""-test"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Incorrect Length**
+The following code should return string length but is wrong.
+
+**Buggy Code**:
+```python
+def get_len(s):
+    return len(s) + 1
+```
+**Input Format**: A string.
+**Output Format**: An integer length.
+**Example**:
+- Input: ""hello""
+- Output: 5","def get_len(s: str) -> int:
+    return len(s)","Input: ""hello"" → Output: 5","Input: """" → Output: 0","Input: ""a"" → Output: 1","Input: ""python"" → Output: 6"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Faulty Uppercase**
+The following code should convert to uppercase but has an error.
+
+**Buggy Code**:
+```python
+def to_upper(s):
+    return s.UPPER()
+```
+**Input Format**: A string.
+**Output Format**: A string in uppercase.
+**Example**:
+- Input: ""hello""
+- Output: ""HELLO""","def to_upper(s: str) -> str:
+    return s.upper()","Input: ""hello"" → Output: ""HELLO""","Input: ""World"" → Output: ""WORLD""","Input: """" → Output: """"","Input: ""a1b"" → Output: ""A1B"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Wrong Find**
+The following code should find a substring but is incorrect.
+
+**Buggy Code**:
+```python
+def find_pos(s, sub):
+    return s.find(sub, 1)
+```
+**Input Format**: Two strings.
+**Output Format**: An integer position or -1.
+**Example**:
+- Input: ""hello"", ""h""
+- Output: 0","def find_pos(s: str, sub: str) -> int:
+    return s.find(sub)","Input: ""hello"", ""h"" → Output: 0","Input: ""hello"", ""l"" → Output: 2","Input: ""abc"", ""d"" → Output: -1","Input: """", ""a"" → Output: -1"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Bad Replace**
+The following code should replace all ""a"" with ""b"" but is wrong.
+
+**Buggy Code**:
+```python
+def replace_a(s):
+    return s.replace(""a"", ""b"", 1)
+```
+**Input Format**: A string.
+**Output Format**: A string with all ""a"" replaced by ""b"".
+**Example**:
+- Input: ""aaa""
+- Output: ""bbb""","def replace_a(s: str) -> str:
+    return s.replace(""a"", ""b"")","Input: ""aaa"" → Output: ""bbb""","Input: ""abc"" → Output: ""bbc""","Input: """" → Output: """"","Input: ""xyz"" → Output: ""xyz"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Incorrect Strip**
+The following code should strip whitespace but has an error.
+
+**Buggy Code**:
+```python
+def trim(s):
+    return s.strip("" "")
+```
+**Input Format**: A string.
+**Output Format**: A string without leading/trailing whitespace.
+**Example**:
+- Input: ""  hello  ""
+- Output: ""hello""","def trim(s: str) -> str:
+    return s.strip()","Input: ""  hello  "" → Output: ""hello""","Input: ""a"" → Output: ""a""","Input: ""   "" → Output: """"","Input: "" hello world "" → Output: ""hello world"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Wrong Eval**
+The following code should evaluate a string but is incorrect.
+
+**Buggy Code**:
+```python
+def calc(s):
+    return int(s)
+```
+**Input Format**: A string with a math expression.
+**Output Format**: A float or int result.
+**Example**:
+- Input: ""2 + 3""
+- Output: 5","def calc(s: str) -> float:
+    return eval(s)","Input: ""2 + 3"" → Output: 5","Input: ""10 - 4"" → Output: 6","Input: ""3 * 2"" → Output: 6","Input: ""8 / 4"" → Output: 2.0"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Bad Ord**
+The following code should return the ord of the first char but is wrong.
+
+**Buggy Code**:
+```python
+def first_ord(s):
+    return ord(s)
+```
+**Input Format**: A string.
+**Output Format**: An integer (ASCII of first char).
+**Constraints**: String is non-empty.
+**Example**:
+- Input: ""hello""
+- Output: 104","def first_ord(s: str) -> int:
+    return ord(s[0])","Input: ""hello"" → Output: 104","Input: ""a"" → Output: 97","Input: ""Z"" → Output: 90","Input: ""python"" → Output: 112"
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Debug and Correct,"**Debug: Incorrect Repeat**
+The following code should repeat a string but has an error.
+
+**Buggy Code**:
+```python
+def repeat(s, n):
+    return s + n
+```
+**Input Format**: A string and an integer n.
+**Output Format**: A string repeated n times.
+**Example**:
+- Input: ""hi"", 3
+- Output: ""hihihi""","def repeat(s: str, n: int) -> str:
+    return s * n","Input: ""hi"", 3 → Output: ""hihihi""","Input: ""a"", 0 → Output: """"","Input: ""xyz"", 2 → Output: ""xyzxyz""","Input: ""test"", 1 → Output: ""test"""
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""python""
+print(s[1:4])
+```",yth,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""Hello World""
+print(s.lower())
+```",hello world,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""banana""
+print(s.find(""na""))
+```",2,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""  test  ""
+print(s.strip())
+```",test,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""hello""
+print(s.replace(""l"", ""w""))
+```",hewwo,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""42""
+print(int(s) * 2)
+```",84,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""abc""
+print(s * 2)
+```",abcabc,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""python""
+print(s.startswith(""py""))
+```",True,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""test""
+print(s[0] + s[-1])
+```",tt,,,,
+CSCI 102,Python,Computing with Strings v3,"String Input, Casting, Evaluating Strings, String Library",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""abcdef""
+print(s[::2])
+```",ace,,,,

@@ -1,0 +1,240 @@
+Course ID,Language,Description,Question Type,Question,Solution
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that opens a file 'data.txt' in read mode and prints its first line. Example: Input file: 'Hello
+World'; Output: Hello","f = open('data.txt', 'r')
+line = f.readline()
+print(line.strip())
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,Write a program that creates a file 'output.txt' and writes 'Welcome to Python' to it. Example: Output file: Welcome to Python,"f = open('output.txt', 'w')
+f.write('Welcome to Python')
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that appends 'New line' to 'log.txt' on a new line. Example: Input file: 'Old data'; Output file: Old data
+New line","f = open('log.txt', 'a')
+f.write('
+New line')
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that reads all lines from 'input.txt' as a list and prints the number of lines. Example: Input file: Line1
+Line2; Output: 2","f = open('input.txt', 'r')
+lines = f.readlines()
+print(len(lines))
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that reads 'emails.txt' and prints lines starting with 'From:'. Example: Input file: From: user@example.com
+Subject: Hi; Output: From: user@example.com","f = open('emails.txt', 'r')
+for line in f:
+    if line.startswith('From:'):
+        print(line.strip())
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that takes a filename as input and counts lines containing 'error'. Example: Input: log.txt; Input file: error: crash
+ok
+error: fail; Output: 2","fname = input('Enter filename: ')
+f = open(fname, 'r')
+count = 0
+for line in f:
+    if 'error' in line.lower():
+        count += 1
+print(count)
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that reads the entire content of 'story.txt' as a single string and prints its length. Example: Input file: Hi
+Bye; Output: 6 (includes newlines)","f = open('story.txt', 'r')
+content = f.read()
+print(len(content))
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that writes numbers 1 to 5 to 'numbers.txt', each on a new line. Example: Output file: 1
+2
+3
+4
+5","f = open('numbers.txt', 'w')
+for i in range(1, 6):
+    f.write(str(i) + '
+')
+f.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that reads from a URL (http://example.com) and prints the first 100 characters. Example: Output: ... (first 100 chars)
+Note: Use urllib.urlopen.","import urllib
+url = 'http://example.com'
+web_page = urllib.urlopen(url)
+content = web_page.read(100)
+print(content)
+web_page.close()"
+CSCI 102,Python,File Processing,Complete Code Task,"Write a program that opens 'data.txt' in write mode, writes 'Test', flushes the buffer, and closes it. Example: Output file: Test
+Note: Flushing ensures immediate write.","f = open('data.txt', 'w')
+f.write('Test')
+f.flush()
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code should read 'test.txt' but crashes if the file doesn’t exist. Fix it.
+```python
+f = open('test.txt', 'r')
+print(f.read())
+f.close()
+```","try:
+    f = open('test.txt', 'r')
+    print(f.read())
+    f.close()
+except:
+    print('File not found')"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code writes to 'out.txt' but doesn’t create a new line. Fix it.
+```python
+f = open('out.txt', 'w')
+f.write('Line1')
+f.write('Line2')
+f.close()
+```","f = open('out.txt', 'w')
+f.write('Line1
+')
+f.write('Line2
+')
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code fails to append properly, overwriting instead. Fix it.
+```python
+f = open('log.txt', 'w')
+f.write('New data')
+f.close()
+```","f = open('log.txt', 'a')
+f.write('New data')
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code has a syntax error in the file path. Fix it.
+```python
+f = open('C:\data.txt', 'r')
+print(f.readline())
+f.close()
+```","f = open('C:\\data.txt', 'r')
+print(f.readline())
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code fails to convert a number to a string when writing. Fix it.
+```python
+f = open('nums.txt', 'w')
+f.write(42)
+f.close()
+```","f = open('nums.txt', 'w')
+f.write(str(42))
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code prints extra newlines when reading lines. Fix it.
+```python
+f = open('data.txt', 'r')
+for line in f:
+    print(line)
+f.close()
+```","f = open('data.txt', 'r')
+for line in f:
+    print(line.strip())
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code doesn’t close the URL connection. Fix it.
+```python
+import urllib
+url = 'http://example.com'
+web_page = urllib.urlopen(url)
+print(web_page.read(50))
+```","import urllib
+url = 'http://example.com'
+web_page = urllib.urlopen(url)
+print(web_page.read(50))
+web_page.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code uses readline incorrectly. Fix it to read 10 characters from a line.
+```python
+f = open('data.txt', 'r')
+print(f.readline(10))
+f.close()
+```","f = open('data.txt', 'r')
+print(f.read(10))
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code doesn’t strip whitespace when searching. Fix it.
+```python
+f = open('emails.txt', 'r')
+for line in f:
+    if line.startswith('From:'):
+        print(line)
+f.close()
+```","f = open('emails.txt', 'r')
+for line in f:
+    line = line.rstrip()
+    if line.startswith('From:'):
+        print(line)
+f.close()"
+CSCI 102,Python,File Processing,Debug and Correct Task,"The following code uses an undefined variable. Fix it.
+```python
+f = open(filename, 'r')
+print(f.read())
+f.close()
+```","filename = input('Enter filename: ')
+f = open(filename, 'r')
+print(f.read())
+f.close()"
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'data.txt' contains 'Hello
+World'?
+```python
+f = open('data.txt', 'r')
+print(f.readline())
+f.close()
+```","The output is 'Hello'. Explanation: readline() reads the first line up to and including the newline, but strip() removes it, so 'Hello' is printed."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'log.txt' contains 'error: crash
+ok'?
+```python
+f = open('log.txt', 'r')
+count = 0
+for line in f:
+    if 'error' in line:
+        count += 1
+print(count)
+f.close()
+```","The output is 1. Explanation: 'error' is in the first line, so count increments to 1. The second line has no 'error', so count remains 1."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'nums.txt' is empty?
+```python
+f = open('nums.txt', 'r')
+lines = f.readlines()
+print(len(lines))
+f.close()
+```","The output is 0. Explanation: readlines() returns an empty list for an empty file, so len([]) is 0."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'test.txt' contains 'Hi there'?
+```python
+f = open('test.txt', 'r')
+print(f.read(4))
+f.close()
+```","The output is 'Hi t'. Explanation: read(4) reads exactly 4 characters from the start, which are 'Hi t'."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'out.txt' doesn’t exist initially?
+```python
+f = open('out.txt', 'w')
+f.write('Test')
+f.close()
+```","The output is none (file created with 'Test'). Explanation: 'w' mode creates 'out.txt' if it doesn’t exist, writes 'Test', and closes the file. No console output."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'data.txt' contains 'Line1
+Line2'?
+```python
+f = open('data.txt', 'r')
+f.seek(6)
+print(f.readline())
+f.close()
+```","The output is 'Line2'. Explanation: seek(6) moves the pointer to after the first newline, so readline() reads 'Line2'."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'emails.txt' contains 'From: user@example.com
+Hi'?
+```python
+f = open('emails.txt', 'r')
+for line in f:
+    line = line.rstrip()
+    if '@' in line:
+        print(line)
+f.close()
+```","The output is 'From: user@example.com'. Explanation: '@' is in the first line, which is stripped and printed. The second line has no '@'."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'numbers.txt' is empty?
+```python
+f = open('numbers.txt', 'r')
+print(f.read())
+f.close()
+```",The output is ''. Explanation: read() returns an empty string for an empty file.
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if 'log.txt' contains 'Subject: Test
+Data'?
+```python
+fname = 'log.txt'
+f = open(fname, 'r')
+count = 0
+for line in f:
+    if line.startswith('Subject:'):
+        count += 1
+print(count)
+f.close()
+```","The output is 1. Explanation: Only the first line starts with 'Subject:', so count is 1."
+CSCI 102,Python,File Processing,Trace and Find Output Task,"What is the output if the URL returns 'Test'?
+```python
+import urllib
+url = 'http://example.com'
+web_page = urllib.urlopen(url)
+print(web_page.read(5))
+web_page.close()
+```","The output is 'Test'. Explanation: read(5) reads up to 5 characters from the URL content, which is 'Test' (4 characters)."

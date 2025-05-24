@@ -1,0 +1,332 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Sum of Even Numbers**
+Write a function that takes a list of integers and returns the sum of all even numbers in the list.
+
+**Input Format**: A list of integers.
+**Output Format**: An integer representing the sum of even numbers.
+**Constraints**: The list may be empty.
+**Example**:
+- Input: [1, 2, 3, 4]
+- Output: 6","def sum_even_numbers(nums: list) -> int:
+    total = 0
+    for num in nums:
+        if num % 2 == 0:
+            total += num
+    return total","Input: [1, 2, 3, 4] → Output: 6",Input: [] → Output: 0,"Input: [1, 3, 5] → Output: 0","Input: [2, 4, 6] → Output: 12"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Reverse Tuple**
+Write a function that takes a tuple and returns a new tuple with the elements in reverse order.
+
+**Input Format**: A tuple.
+**Output Format**: A tuple.
+**Constraints**: None.
+**Example**:
+- Input: (1, 2, 3)
+- Output: (3, 2, 1)","def reverse_tuple(t: tuple) -> tuple:
+    return t[::-1]","Input: (1, 2, 3) → Output: (3, 2, 1)",Input: () → Output: (),"Input: (1,) → Output: (1)","Input: (4, 5, 6, 7) → Output: (7, 6, 5, 4)"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Get Dictionary Value**
+Write a function that takes a dictionary and a key, and returns the value associated with that key if it exists, otherwise returns None.
+
+**Input Format**: A dictionary and a key.
+**Output Format**: The value or None.
+**Constraints**: None.
+**Example**:
+- Input: {""a"": 1, ""b"": 2}, ""a""
+- Output: 1","def get_value(d: dict, key) -> any:
+    return d.get(key)","Input: {""a"": 1, ""b"": 2}, ""a"" → Output: 1","Input: {""a"": 1, ""b"": 2}, ""c"" → Output: None","Input: {}, ""a"" → Output: None","Input: {""x"": 10}, ""x"" → Output: 10"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Set Intersection**
+Write a function that takes two sets and returns their intersection.
+
+**Input Format**: Two sets.
+**Output Format**: A set.
+**Constraints**: None.
+**Example**:
+- Input: {1, 2, 3}, {2, 3, 4}
+- Output: {2, 3}","def set_intersection(s1: set, s2: set) -> set:
+    return s1.intersection(s2)","Input: {1, 2, 3}, {2, 3, 4} → Output: {2, 3}","Input: {1, 2}, {3, 4} → Output: set()","Input: set(), {1, 2} → Output: set()","Input: {1, 2, 3}, {1, 2, 3} → Output: {1, 2, 3}"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**List Slice**
+Write a function that takes a list and two integers start and end, and returns a slice of the list from start to end (exclusive).
+
+**Input Format**: A list and two integers.
+**Output Format**: A list.
+**Constraints**: 0 <= start < end <= len(list).
+**Example**:
+- Input: [""a"", ""b"", ""c"", ""d""], 1, 3
+- Output: [""b"", ""c""]","def list_slice(lst: list, start: int, end: int) -> list:
+    return lst[start:end]","Input: [""a"", ""b"", ""c"", ""d""], 1, 3 → Output: [""b"", ""c""]","Input: [1, 2, 3], 0, 1 → Output: [1]","Input: [5, 6, 7, 8], 2, 4 → Output: [7, 8]","Input: [""x""], 0, 1 → Output: [""x""]"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Add to Dictionary**
+Write a function that takes a dictionary, a key, and a value, and adds the key-value pair to the dictionary.
+
+**Input Format**: A dictionary, a key, and a value.
+**Output Format**: None (modifies dictionary in place).
+**Constraints**: None.
+**Example**:
+- Input: {}, ""name"", ""Alice""
+- Output: None (dictionary becomes {""name"": ""Alice""})","def add_to_dict(d: dict, key, value) -> None:
+    d[key] = value","Input: {}, ""name"", ""Alice"" → Output: None","Input: {""age"": 25}, ""name"", ""Bob"" → Output: None","Input: {""a"": 1}, ""b"", 2 → Output: None","Input: {""x"": 10}, ""x"", 20 → Output: None"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Remove Duplicates**
+Write a function that takes a list and returns a new list with duplicates removed while preserving the original order.
+
+**Input Format**: A list.
+**Output Format**: A list.
+**Constraints**: None.
+**Example**:
+- Input: [1, 2, 2, 3]
+- Output: [1, 2, 3]","def remove_duplicates(lst: list) -> list:
+    seen = set()
+    result = []
+    for item in lst:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result","Input: [1, 2, 2, 3] → Output: [1, 2, 3]",Input: [] → Output: [],"Input: [1, 1, 1] → Output: [1]","Input: [""a"", ""b"", ""a""] → Output: [""a"", ""b""]"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Tuple Concatenation**
+Write a function that takes two tuples and returns a new tuple that concatenates them.
+
+**Input Format**: Two tuples.
+**Output Format**: A tuple.
+**Constraints**: None.
+**Example**:
+- Input: (1, 2), (3, 4)
+- Output: (1, 2, 3, 4)","def concat_tuples(t1: tuple, t2: tuple) -> tuple:
+    return t1 + t2","Input: (1, 2), (3, 4) → Output: (1, 2, 3, 4)","Input: (), (1,) → Output: (1,)","Input: (1, 2, 3), () → Output: (1, 2, 3)","Input: (""a"",), (""b"", ""c"") → Output: (""a"", ""b"", ""c"")"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Set Difference**
+Write a function that takes two sets and returns their difference (elements in the first set but not the second).
+
+**Input Format**: Two sets.
+**Output Format**: A set.
+**Constraints**: None.
+**Example**:
+- Input: {1, 2, 3}, {2, 3, 4}
+- Output: {1}","def set_difference(s1: set, s2: set) -> set:
+    return s1.difference(s2)","Input: {1, 2, 3}, {2, 3, 4} → Output: {1}","Input: {1, 2}, {3, 4} → Output: {1, 2}","Input: set(), {1, 2} → Output: set()","Input: {1, 2, 3}, {1, 2, 3} → Output: set()"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Complete Code,"**Count Elements**
+Write a function that takes a list and returns a dictionary with each element as a key and its count as the value.
+
+**Input Format**: A list.
+**Output Format**: A dictionary.
+**Constraints**: None.
+**Example**:
+- Input: [1, 2, 2, 3]
+- Output: {1: 1, 2: 2, 3: 1}","def count_elements(lst: list) -> dict:
+    counts = {}
+    for item in lst:
+        if item in counts:
+            counts[item] += 1
+        else:
+            counts[item] = 1
+    return counts","Input: [1, 2, 2, 3] → Output: {1: 1, 2: 2, 3: 1}",Input: [] → Output: {},"Input: [""a"", ""a""] → Output: {""a"": 2}","Input: [1, 1, 1] → Output: {1: 3}"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Add to Tuple**
+The following function is supposed to create a new tuple by adding an element to an existing tuple, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def add_to_tuple(t, elem):
+    t.append(elem)
+    return t
+```
+**Input Format**: A tuple and an element.
+**Output Format**: A new tuple with the element added.
+**Example**:
+- Input: (1, 2), 3
+- Output: (1, 2, 3)","def add_to_tuple(t: tuple, elem) -> tuple:
+    return t + (elem,)","Input: (1, 2), 3 → Output: (1, 2, 3)","Input: (), 1 → Output: (1,)","Input: (4, 5), 6 → Output: (4, 5, 6)","Input: (1,), 2 → Output: (1, 2)"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Remove from Dictionary**
+The following function is supposed to remove a key from a dictionary if it exists, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def remove_key(d, key):
+    d.remove(key)
+```
+**Input Format**: A dictionary and a key.
+**Output Format**: None (the dictionary is modified in place).
+**Example**:
+- Input: {""a"": 1, ""b"": 2}, ""a""
+- Output: None (dictionary becomes {""b"": 2})","def remove_key(d: dict, key) -> None:
+    if key in d:
+        del d[key]","Input: {""a"": 1, ""b"": 2}, ""a"" → Output: None","Input: {""a"": 1, ""b"": 2}, ""c"" → Output: None","Input: {}, ""a"" → Output: None","Input: {""x"": 10}, ""x"" → Output: None"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: List Append**
+The following function is supposed to append an element to a list and return it, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def append_to_list(lst, elem):
+    lst + elem
+    return lst
+```
+**Input Format**: A list and an element.
+**Output Format**: The modified list.
+**Example**:
+- Input: [1, 2], 3
+- Output: [1, 2, 3]","def append_to_list(lst: list, elem) -> list:
+    lst.append(elem)
+    return lst","Input: [1, 2], 3 → Output: [1, 2, 3]","Input: [], 1 → Output: [1]","Input: [""a""], ""b"" → Output: [""a"", ""b""]","Input: [1, 2, 3], 4 → Output: [1, 2, 3, 4]"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Set Add**
+The following function is supposed to add an element to a set, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def add_to_set(s, elem):
+    s.append(elem)
+```
+**Input Format**: A set and an element.
+**Output Format**: None (the set is modified in place).
+**Example**:
+- Input: {1, 2}, 3
+- Output: None (set becomes {1, 2, 3})","def add_to_set(s: set, elem) -> None:
+    s.add(elem)","Input: {1, 2}, 3 → Output: None","Input: set(), 1 → Output: None","Input: {1, 2}, 2 → Output: None","Input: {""a""}, ""b"" → Output: None"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Dictionary Update**
+The following function is supposed to update a dictionary with a new key-value pair, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def update_dict(d, key, value):
+    d.append({key: value})
+```
+**Input Format**: A dictionary, a key, and a value.
+**Output Format**: None (the dictionary is modified in place).
+**Example**:
+- Input: {""a"": 1}, ""b"", 2
+- Output: None (dictionary becomes {""a"": 1, ""b"": 2})","def update_dict(d: dict, key, value) -> None:
+    d[key] = value","Input: {""a"": 1}, ""b"", 2 → Output: None","Input: {}, ""x"", 10 → Output: None","Input: {""name"": ""Alice""}, ""age"", 25 → Output: None","Input: {""a"": 1}, ""a"", 2 → Output: None"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Remove from List**
+The following function is supposed to remove an element from a list if it exists, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def remove_from_list(lst, elem):
+    lst.delete(elem)
+```
+**Input Format**: A list and an element.
+**Output Format**: None (the list is modified in place).
+**Example**:
+- Input: [1, 2, 3], 2
+- Output: None (list becomes [1, 3])","def remove_from_list(lst: list, elem) -> None:
+    if elem in lst:
+        lst.remove(elem)","Input: [1, 2, 3], 2 → Output: None","Input: [1, 2], 3 → Output: None","Input: [], 1 → Output: None","Input: [""a"", ""b""], ""a"" → Output: None"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Set Clear**
+The following function is supposed to clear all elements from a set, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def clear_set(s):
+    s = set()
+```
+**Input Format**: A set.
+**Output Format**: None (the set is modified in place).
+**Example**:
+- Input: {1, 2, 3}
+- Output: None (set becomes set())","def clear_set(s: set) -> None:
+    s.clear()","Input: {1, 2, 3} → Output: None",Input: set() → Output: None,"Input: {""a"", ""b""} → Output: None",Input: {1} → Output: None
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Tuple Index**
+The following function is supposed to return the index of an element in a tuple, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def find_index(t, elem):
+    return t.find(elem)
+```
+**Input Format**: A tuple and an element.
+**Output Format**: An integer (index) or -1 if not found.
+**Example**:
+- Input: (1, 2, 3), 2
+- Output: 1","def find_index(t: tuple, elem) -> int:
+    if elem in t:
+        return t.index(elem)
+    return -1","Input: (1, 2, 3), 2 → Output: 1","Input: (1, 2, 3), 4 → Output: -1","Input: (), 1 → Output: -1","Input: (""a"", ""b""), ""b"" → Output: 1"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: Dictionary Keys**
+The following function is supposed to return a list of dictionary keys, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def get_keys(d):
+    return d.keys
+```
+**Input Format**: A dictionary.
+**Output Format**: A list of keys.
+**Example**:
+- Input: {""a"": 1, ""b"": 2}
+- Output: [""a"", ""b""]","def get_keys(d: dict) -> list:
+    return list(d.keys())","Input: {""a"": 1, ""b"": 2} → Output: [""a"", ""b""]",Input: {} → Output: [],"Input: {""x"": 10} → Output: [""x""]","Input: {1: ""a"", 2: ""b""} → Output: [1, 2]"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Debug and Correct,"**Debug: List Sum**
+The following function is supposed to return the sum of a list of numbers, but it contains an error. Fix it.
+
+**Buggy Code**:
+```python
+def list_sum(lst):
+    total = 0
+    for i in range(len(lst)):
+        total += i
+    return total
+```
+**Input Format**: A list of integers.
+**Output Format**: An integer.
+**Example**:
+- Input: [1, 2, 3]
+- Output: 6","def list_sum(lst: list) -> int:
+    total = 0
+    for num in lst:
+        total += num
+    return total","Input: [1, 2, 3] → Output: 6",Input: [] → Output: 0,Input: [5] → Output: 5,"Input: [2, 4, 6] → Output: 12"
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = {1, 2, 3}
+s.add(4)
+s.remove(2)
+print(s)
+```","{1, 3, 4}",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+t = (1, 2, 3)
+for num in t:
+    print(num * 2)
+```","2
+4
+6",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+d = {""a"": 1, ""b"": 2}
+d[""c""] = 3
+print(d)
+```","{""a"": 1, ""b"": 2, ""c"": 3}",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3]
+lst.append(4)
+lst.remove(2)
+print(lst)
+```","[1, 3, 4]",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+s1 = {1, 2, 3}
+s2 = {2, 3, 4}
+print(s1.intersection(s2))
+```","{2, 3}",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+t = (1, 2, 3)
+print(t[1:])
+```","(2, 3)",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+d = {""name"": ""Alice""}
+del d[""name""]
+print(d)
+```",{},,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = list(range(1, 4))
+print(sum(lst))
+```",6,,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = set([1, 2, 2, 3])
+print(s)
+```","{1, 2, 3}",,,,
+CSCI 102,Python,Data Collections,"Lists, Tuples, Dictionary, Set",Trace and Find Output,"**What is the output of the following code?**
+```python
+d = {""a"": 1, ""b"": 2}
+for key in d:
+    print(key)
+```","a
+b",,,,

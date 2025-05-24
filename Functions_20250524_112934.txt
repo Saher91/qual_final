@@ -1,0 +1,1064 @@
+import csv
+from math import pi, sqrt, sin, radians
+
+# List to hold all questions for topic: Functions
+questions = []
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Calculate Sum**
+Write a function that calculates the sum of two integers.
+
+**Input Format**: Two integers as parameters.
+**Output Format**: An integer representing the sum.
+**Constraints**: None.
+**Example**:
+- Input: 3, 4
+- Output: 7',
+    'solution': 'def add_numbers(a: int, b: int) -> int:
+    return a + b',
+    'test_case_1': 'Input: 3, 4 → Output: 7',
+    'test_case_2': 'Input: 0, 0 → Output: 0',
+    'test_case_3': 'Input: -1, 5 → Output: 4',
+    'test_case_4': 'Input: 10, -10 → Output: 0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '7',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '4',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Multiply Numbers**
+Write a function that multiplies two integers.
+
+**Input Format**: Two integers as parameters.
+**Output Format**: An integer representing the product.
+**Constraints**: None.
+**Example**:
+- Input: 2, 3
+- Output: 6',
+    'solution': 'def multiply(a: int, b: int) -> int:
+    return a * b',
+    'test_case_1': 'Input: 2, 3 → Output: 6',
+    'test_case_2': 'Input: 0, 5 → Output: 0',
+    'test_case_3': 'Input: -2, 3 → Output: -6',
+    'test_case_4': 'Input: 4, -4 → Output: -16',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '6',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-6',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-16',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Greet User**
+Write a function that returns a greeting based on a language code.
+
+**Input Format**: A string (es, fr, or other).
+**Output Format**: A string greeting.
+**Constraints**: Input is lowercase.
+**Example**:
+- Input: \"es\"
+- Output: \"Hola\"',
+    'solution': 'def greet(lang: str) -> str:
+    if lang == \"es\":
+        return \"Hola\"
+    elif lang == \"fr\":
+        return \"Bonjour\"
+    else:
+        return \"Hello\"',
+    'test_case_1': 'Input: \"es\" → Output: \"Hola\"',
+    'test_case_2': 'Input: \"fr\" → Output: \"Bonjour\"',
+    'test_case_3': 'Input: \"en\" → Output: \"Hello\"',
+    'test_case_4': 'Input: \"xx\" → Output: \"Hello\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Hola',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Bonjour',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Hello',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Hello',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Max of Two**
+Write a function that returns the maximum of two integers.
+
+**Input Format**: Two integers as parameters.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 3, 5
+- Output: 5',
+    'solution': 'def max_of_two(a: int, b: int) -> int:
+    if a > b:
+        return a
+    else:
+        return b',
+    'test_case_1': 'Input: 3, 5 → Output: 5',
+    'test_case_2': 'Input: 7, 2 → Output: 7',
+    'test_case_3': 'Input: -1, -5 → Output: -1',
+    'test_case_4': 'Input: 0, 0 → Output: 0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '7',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Concatenate Strings**
+Write a function that concatenates two strings.
+
+**Input Format**: Two strings as parameters.
+**Output Format**: A single string.
+**Constraints**: None.
+**Example**:
+- Input: \"Hello\", \"World\"
+- Output: \"HelloWorld\"',
+    'solution': 'def concat_strings(s1: str, s2: str) -> str:
+    return s1 + s2',
+    'test_case_1': 'Input: \"Hello\", \"World\" → Output: \"HelloWorld\"',
+    'test_case_2': 'Input: \"\", \"test\" → Output: \"test\"',
+    'test_case_3': 'Input: \"a\", \"\" → Output: \"a\"',
+    'test_case_4': 'Input: \"py\", \"thon\" → Output: \"python\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'HelloWorld',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'test',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'a',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'python',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Square Number**
+Write a function that returns the square of an integer.
+
+**Input Format**: An integer as a parameter.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 4
+- Output: 16',
+    'solution': 'def square(n: int) -> int:
+    return n * n',
+    'test_case_1': 'Input: 4 → Output: 16',
+    'test_case_2': 'Input: 0 → Output: 0',
+    'test_case_3': 'Input: -3 → Output: 9',
+    'test_case_4': 'Input: 1 → Output: 1',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '16',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '9',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '1',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Double Value**
+Write a function that doubles a number using a function as an argument.
+
+**Input Format**: A function and an integer.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: lambda x: x + 1, 5
+- Output: 7',
+    'solution': 'def double_value(func, n: int) -> int:
+    return func(func(n))',
+    'test_case_1': 'Input: lambda x: x + 1, 5 → Output: 7',
+    'test_case_2': 'Input: lambda x: x * 2, 3 → Output: 12',
+    'test_case_3': 'Input: lambda x: x + 1, 0 → Output: 2',
+    'test_case_4': 'Input: lambda x: x * 2, -1 → Output: 4',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '7',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '12',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '2',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-4',
+    'Test Case 4 Status': 'FAILED: Expected \'4\', Got \'-4\'',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Is Positive**
+Write a function that checks if a number is positive.
+
+**Input Format**: An integer as a parameter.
+**Output Format**: A boolean.
+**Constraints**: None.
+**Example**:
+- Input: 5
+- Output: True',
+    'solution': 'def is_positive(n: int) -> bool:
+    return n > 0',
+    'test_case_1': 'Input: 5 → Output: True',
+    'test_case_2': 'Input: 0 → Output: False',
+    'test_case_3': 'Input: -5 → Output: False',
+    'test_case_4': 'Input: 1 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Swap Sign**
+Write a function that returns the negative of a number.
+
+**Input Format**: An integer as a parameter.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 5
+- Output: -5',
+    'solution': 'def swap_sign(n: int) -> int:
+    return -n',
+    'test_case_1': 'Input: 5 → Output: -5',
+    'test_case_2': 'Input: -3 → Output: 3',
+    'test_case_3': 'Input: 0 → Output: 0',
+    'test_case_4': 'Input: 10 → Output: -10',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '-5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '3',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '0',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-10',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Complete Code',
+    'question': '**Add Prefix**
+Write a function that adds a prefix to a string using a global variable.
+
+**Input Format**: A string as a parameter.
+**Output Format**: A string.
+**Constraints**: None.
+**Example**:
+- Input: \"World\"
+- Output: \"HelloWorld\"',
+    'solution': 'prefix = \"Hello\"
+def add_prefix(s: str) -> str:
+    return prefix + s',
+    'test_case_1': 'Input: \"World\" → Output: \"HelloWorld\"',
+    'test_case_2': 'Input: \"\" → Output: \"Hello\"',
+    'test_case_3': 'Input: \"Test\" → Output: \"HelloTest\"',
+    'test_case_4': 'Input: \"123\" → Output: \"Hello123\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'HelloWorld',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Hello',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'HelloTest',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Hello123',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Print Instead of Return**
+The function should return the sum but prints it instead.
+
+**Buggy Code**:
+```python
+def add(a, b):
+    print(a + b)
+```
+**Input Format**: Two integers.
+**Output Format**: An integer.
+**Example**:
+- Input: 2, 3
+- Output: 5',
+    'solution': 'def add(a: int, b: int) -> int:
+    return a + b',
+    'test_case_1': 'Input: 2, 3 → Output: 5',
+    'test_case_2': 'Input: 0, 0 → Output: 0',
+    'test_case_3': 'Input: -1, 1 → Output: 0',
+    'test_case_4': 'Input: 5, 5 → Output: 10',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '0',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '10',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Scope Error**
+The function tries to modify a global variable without declaring it.
+
+**Buggy Code**:
+```python
+x = 10
+def increment(val: int):
+    x = x + val
+increment(1)
+print(x)
+```
+**Expected Output**: 11',
+    'solution': 'x = 10
+def increment(val: int):
+    global x
+    x = x + val
+increment(1)
+print(x)',
+    'test_case_1': 'Input: 1 → Output: 11',
+    'test_case_2': 'Input: 2 → Output: 12',
+    'test_case_3': 'Input: -5 → Output: 5',
+    'test_case_4': 'Input: 0 → Output: 10',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '11
+None',
+    'Test Case 1 Status': 'FAILED: Expected \'11\', Got \'11
+None\'',
+    'Compiler Output 2': '11
+None',
+    'Test Case 2 Status': 'FAILED: Expected \'12\', Got \'11
+None\'',
+    'Compiler Output 3': '11
+None',
+    'Test Case 3 Status': 'FAILED: Expected \'5\', Got \'11
+None\'',
+    'Compiler Output 4': '11
+None',
+    'Test Case 4 Status': 'FAILED: Expected \'10\', Got \'11
+None\'',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Missing Return**
+The function computes but doesn’t return the result.
+
+**Buggy Code**:
+```python
+def multiply(a, b):
+    a * b
+```
+**Input Format**: Two integers.
+**Output Format**: An integer.
+**Example**:
+- Input: 3, 4
+- Output: 12',
+    'solution': 'def multiply(a: int, b: int) -> int:
+    return a * b',
+    'test_case_1': 'Input: 3, 4 → Output: 12',
+    'test_case_2': 'Input: 0, 5 → Output: 0',
+    'test_case_3': 'Input: -2, 3 → Output: -6',
+    'test_case_4': 'Input: 2, 2 → Output: 4',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '12',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-6',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '4',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Parameter**
+The function uses the wrong parameter in concatenation.
+
+**Buggy Code**:
+```python
+def concat(a, b):
+    return a + a
+```
+**Input Format**: Two strings.
+**Output Format**: A string.
+**Example**:
+- Input: \"Hi\", \"There\"
+- Output: \"HiThere\"',
+    'solution': 'def concat(a: str, b: str) -> str:
+    return a + b',
+    'test_case_1': 'Input: \"Hi\", \"There\" → Output: \"HiThere\"',
+    'test_case_2': 'Input: \"\", \"x\" → Output: \"x\"',
+    'test_case_3': 'Input: \"a\", \"b\" → Output: \"ab\"',
+    'test_case_4': 'Input: \"Test\", \"\" → Output: \"Test\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'HiThere',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'x',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'ab',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Test',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Function as Argument Error**
+The function incorrectly applies a function to a value.
+
+**Buggy Code**:
+```python
+def apply(f, x):
+    return f
+```
+**Input Format**: A function and an integer.
+**Output Format**: An integer.
+**Example**:
+- Input: lambda x: x + 1, 5
+- Output: 6',
+    'solution': 'def apply(f, x: int) -> int:
+    return f(x)',
+    'test_case_1': 'Input: lambda x: x + 1, 5 → Output: 6',
+    'test_case_2': 'Input: lambda x: x * 2, 3 → Output: 6',
+    'test_case_3': 'Input: lambda x: x + 1, 0 → Output: 1',
+    'test_case_4': 'Input: lambda x: x * 2, -1 → Output: -2',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '6',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '6',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '-2',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: No Parameter**
+The function lacks a required parameter.
+
+**Buggy Code**:
+```python
+def square():
+    return n * n
+```
+**Input Format**: An integer.
+**Output Format**: An integer.
+**Example**:
+- Input: 3
+- Output: 9',
+    'solution': 'def square(n: int) -> int:
+    return n * n',
+    'test_case_1': 'Input: 3 → Output: 9',
+    'test_case_2': 'Input: 0 → Output: 0',
+    'test_case_3': 'Input: -2 → Output: 4',
+    'test_case_4': 'Input: 5 → Output: 25',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '9',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '4',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '25',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Logic**
+The function returns the wrong greeting.
+
+**Buggy Code**:
+```python
+def greet(lang):
+    if lang == \"es\":
+        return \"Hello\"
+    return \"Hola\"
+```
+**Input Format**: A string.
+**Output Format**: A string.
+**Example**:
+- Input: \"es\"
+- Output: \"Hola\"',
+    'solution': 'def greet(lang: str) -> str:
+    if lang == \"es\":
+        return \"Hola\"
+    return \"Hello\"',
+    'test_case_1': 'Input: \"es\" → Output: \"Hola\"',
+    'test_case_2': 'Input: \"en\" → Output: \"Hello\"',
+    'test_case_3': 'Input: \"fr\" → Output: \"Hello\"',
+    'test_case_4': 'Input: \"\" → Output: \"Hello\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Hola',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Hello',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Hello',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Hello',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Early Return**
+The function returns too early, missing logic.
+
+**Buggy Code**:
+```python
+def max_of_two(a, b):
+    return a
+    if a > b:
+        return a
+    else:
+        return b
+```
+**Input Format**: Two integers.
+**Output Format**: An integer.
+**Example**:
+- Input: 3, 5
+- Output: 5',
+    'solution': 'def max_of_two(a: int, b: int) -> int:
+    if a > b:
+        return a
+    else:
+        return b',
+    'test_case_1': 'Input: 3, 5 → Output: 5',
+    'test_case_2': 'Input: 7, 2 → Output: 7',
+    'test_case_3': 'Input: -1, -5 → Output: -1',
+    'test_case_4': 'Input: 0, 0 → Output: 0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '7',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Output Type**
+The function returns a string instead of a boolean.
+
+**Buggy Code**:
+```python
+def is_positive(n):
+    if n > 0:
+        return \"True\"
+    return \"False\"
+```
+**Input Format**: An integer.
+**Output Format**: A boolean.
+**Example**:
+- Input: 5
+- Output: True',
+    'solution': 'def is_positive(n: int) -> bool:
+    if n > 0:
+        return True
+    return False',
+    'test_case_1': 'Input: 5 → Output: True',
+    'test_case_2': 'Input: 0 → Output: False',
+    'test_case_3': 'Input: -5 → Output: False',
+    'test_case_4': 'Input: 1 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Missing Global**
+The function incorrectly shadows a global variable.
+
+**Buggy Code**:
+```python
+prefix = \"Hi\"
+def add_prefix(s):
+    prefix = \"Hello\"
+    return prefix + s
+print(add_prefix(\"There\"))
+```
+**Expected Output**: \"HiThere\"',
+    'solution': 'prefix = \"Hi\"
+def add_prefix(s: str) -> str:
+    global prefix
+    return prefix + s
+print(add_prefix(\"There\"))',
+    'test_case_1': 'Input: \"There\" → Output: \"HiThere\"',
+    'test_case_2': 'Input: \"\" → Output: \"Hi\"',
+    'test_case_3': 'Input: \"Test\" → Output: \"HiTest\"',
+    'test_case_4': 'Input: \"123\" → Output: \"Hi123\"',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'HiThere
+HiThere',
+    'Test Case 1 Status': 'FAILED: Expected \'\"HiThere\"\', Got \'HiThere
+HiThere\'',
+    'Compiler Output 2': 'HiThere
+Hi',
+    'Test Case 2 Status': 'FAILED: Expected \'\"Hi\"\', Got \'HiThere
+Hi\'',
+    'Compiler Output 3': 'HiThere
+HiTest',
+    'Test Case 3 Status': 'FAILED: Expected \'\"HiTest\"\', Got \'HiThere
+HiTest\'',
+    'Compiler Output 4': 'HiThere
+Hi123',
+    'Test Case 4 Status': 'FAILED: Expected \'\"Hi123\"\', Got \'HiThere
+Hi123\'',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def add(a, b):
+    return a + b
+print(add(5, 3))
+```',
+    'solution': '8',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def greet():
+    print(\"Hello\")
+greet()
+```',
+    'solution': 'Hello',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def square(n):
+    return n * n
+print(square(3))
+```',
+    'solution': '9',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def max_of_two(a, b):
+    if a > b:
+        return a
+    return b
+print(max_of_two(2, 5))
+```',
+    'solution': '5',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def concat(a, b):
+    return a + b
+print(concat(\"Hi\", \"There\"))
+```',
+    'solution': 'HiThere',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def apply(f, x):
+    return f(x)
+print(apply(lambda x: x + 1, 5))
+```',
+    'solution': '6',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def no_return():
+    pass
+print(no_return())
+```',
+    'solution': 'nan',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 5
+def get_x():
+    return x
+print(get_x())
+```',
+    'solution': '5',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def double(f, x):
+    return f(f(x))
+def inc(n):
+    return n + 1
+print(double(inc, 2))
+```',
+    'solution': '4',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Functions',
+    'description': 'Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+def greet(lang):
+    if lang == \"es\":
+        return \"Hola\"
+    return \"Hello\"
+print(greet(\"en\"))
+```',
+    'solution': 'Hello',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+# Write to CSV
+output_file = 'Functions_20250524_112934.csv'
+print(f'Writing results to {output_file}...')
+
+# All columns to include in the CSV
+fieldnames = ['course_id', 'language', 'topic', 'description', 'question_type', 'question', 'solution', 'test_case_1', 'test_case_2', 'test_case_3', 'test_case_4', 'status', 'comments', 'Compiler Output 1', 'Test Case 1 Status', 'Compiler Output 2', 'Test Case 2 Status', 'Compiler Output 3', 'Test Case 3 Status', 'Compiler Output 4', 'Test Case 4 Status']
+
+with open(output_file, 'w', newline='', encoding='utf-8') as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+    writer.writeheader()
+    for question in questions:
+        # Create a row with only the desired fields
+        row = {field: question.get(field, '') for field in fieldnames}
+        writer.writerow(row)
+
+print(f'Successfully wrote 30 questions to Functions_20250524_112934.csv')

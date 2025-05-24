@@ -1,0 +1,433 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Check Positive or Negative**
+Write a function that determines if a number is positive, negative, or zero.
+
+**Input Format**: An integer.
+**Output Format**: A string (""Positive"", ""Negative"", or ""Zero"").
+**Constraints**: None.
+**Example**:
+- Input: 5
+- Output: Positive","def check_number(num: int) -> str:
+    if num > 0:
+        return ""Positive""
+    elif num < 0:
+        return ""Negative""
+    else:
+        return ""Zero""",Input: 5 → Output: Positive,Input: -3 → Output: Negative,Input: 0 → Output: Zero,Input: 10 → Output: Positive
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**String Length Classifier**
+Write a function that classifies a string as ""Short"" (length < 5), ""Medium"" (5 ≤ length < 10), or ""Long"" (length ≥ 10).
+
+**Input Format**: A string.
+**Output Format**: A string (""Short"", ""Medium"", or ""Long"").
+**Constraints**: String is non-empty.
+**Example**:
+- Input: ""hello""
+- Output: Medium","def classify_string(s: str) -> str:
+    length = len(s)
+    if length < 5:
+        return ""Short""
+    elif length < 10:
+        return ""Medium""
+    else:
+        return ""Long""","Input: ""hi"" → Output: Short","Input: ""hello"" → Output: Medium","Input: ""programming"" → Output: Long","Input: ""cat"" → Output: Short"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Is Vowel**
+Write a function that checks if a single character is a vowel (a, e, i, o, u).
+
+**Input Format**: A string of length 1, lowercase.
+**Output Format**: A boolean (True or False).
+**Constraints**: Input is a single lowercase letter.
+**Example**:
+- Input: ""a""
+- Output: True","def is_vowel(char: str) -> bool:
+    if char in ""aeiou"":
+        return True
+    else:
+        return False","Input: ""a"" → Output: True","Input: ""b"" → Output: False","Input: ""e"" → Output: True","Input: ""z"" → Output: False"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Even Number Sum**
+Write a function that sums two numbers only if both are even.
+
+**Input Format**: Two integers.
+**Output Format**: An integer (sum if both even, 0 otherwise).
+**Constraints**: None.
+**Example**:
+- Input: 4, 6
+- Output: 10","def sum_even_numbers(a: int, b: int) -> int:
+    if a % 2 == 0 and b % 2 == 0:
+        return a + b
+    else:
+        return 0","Input: 4, 6 → Output: 10","Input: 3, 4 → Output: 0","Input: 2, 8 → Output: 10","Input: 5, 7 → Output: 0"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Compare Strings**
+Write a function that compares two strings lexicographically and returns their order.
+
+**Input Format**: Two strings.
+**Output Format**: A string (""Equal"", ""First"", or ""Second"") indicating if they are equal or which comes first.
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: ""abc"", ""def""
+- Output: First","def compare_strings(s1: str, s2: str) -> str:
+    if s1 == s2:
+        return ""Equal""
+    elif s1 < s2:
+        return ""First""
+    else:
+        return ""Second""","Input: ""abc"", ""def"" → Output: First","Input: ""xyz"", ""xyz"" → Output: Equal","Input: ""def"", ""abc"" → Output: Second","Input: ""a"", ""b"" → Output: First"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Age Category**
+Write a function that categorizes an age as ""Child"" (< 13), ""Teen"" (13-17), or ""Adult"" (≥ 18).
+
+**Input Format**: An integer.
+**Output Format**: A string (""Child"", ""Teen"", or ""Adult"").
+**Constraints**: Age ≥ 0.
+**Example**:
+- Input: 15
+- Output: Teen","def age_category(age: int) -> str:
+    if age < 13:
+        return ""Child""
+    elif age <= 17:
+        return ""Teen""
+    else:
+        return ""Adult""",Input: 10 → Output: Child,Input: 15 → Output: Teen,Input: 18 → Output: Adult,Input: 0 → Output: Child
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Repeat String**
+Write a function that repeats a string n times if n is even, otherwise returns it once.
+
+**Input Format**: A string and an integer n.
+**Output Format**: A string.
+**Constraints**: n ≥ 0, string is non-empty.
+**Example**:
+- Input: ""hi"", 2
+- Output: hihi","def repeat_string(s: str, n: int) -> str:
+    if n % 2 == 0:
+        return s * n
+    else:
+        return s","Input: ""hi"", 2 → Output: hihi","Input: ""hi"", 3 → Output: hi","Input: ""a"", 0 → Output: ","Input: ""test"", 4 → Output: testtesttesttest"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Max of Three**
+Write a function that finds the maximum of three numbers.
+
+**Input Format**: Three integers.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 3, 5, 2
+- Output: 5","def max_of_three(a: int, b: int, c: int) -> int:
+    if a >= b and a >= c:
+        return a
+    elif b >= a and b >= c:
+        return b
+    else:
+        return c","Input: 3, 5, 2 → Output: 5","Input: 10, 10, 5 → Output: 10","Input: -1, -2, -3 → Output: -1","Input: 0, 5, 2 → Output: 5"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Check Divisibility**
+Write a function that checks if a number is divisible by both 2 and 3.
+
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Constraints**: None.
+**Example**:
+- Input: 6
+- Output: True","def is_divisible(num: int) -> bool:
+    if num % 2 == 0 and num % 3 == 0:
+        return True
+    else:
+        return False",Input: 6 → Output: True,Input: 4 → Output: False,Input: 12 → Output: True,Input: 0 → Output: True
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"**Concatenate If Equal**
+Write a function that concatenates two strings only if they are equal.
+
+**Input Format**: Two strings.
+**Output Format**: A string (concatenated if equal, empty otherwise).
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: ""abc"", ""abc""
+- Output: abcabc","def concat_if_equal(s1: str, s2: str) -> str:
+    if s1 == s2:
+        return s1 + s2
+    else:
+        return """"","Input: ""abc"", ""abc"" → Output: abcabc","Input: ""abc"", ""def"" → Output: ","Input: ""x"", ""x"" → Output: xx","Input: ""hi"", ""hello"" → Output: "
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Incorrect Sign Check**
+The following code intends to check if a number is positive but has errors.
+
+**Buggy Code**:
+```python
+def is_positive(num):
+    if num = 0:
+        return False
+    else:
+        return True
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 5
+- Output: True","def is_positive(num: int) -> bool:
+    if num > 0:
+        return True
+    else:
+        return False",Input: 5 → Output: True,Input: -5 → Output: False,Input: 0 → Output: False,Input: 10 → Output: True
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Wrong String Comparison**
+The following code should check if two strings are equal but is incorrect.
+
+**Buggy Code**:
+```python
+def are_equal(s1, s2):
+    if s1 = s2:
+        return True
+    else:
+        return False
+```
+**Input Format**: Two strings.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: ""hi"", ""hi""
+- Output: True","def are_equal(s1: str, s2: str) -> bool:
+    if s1 == s2:
+        return True
+    else:
+        return False","Input: ""hi"", ""hi"" → Output: True","Input: ""hi"", ""hello"" → Output: False","Input: ""a"", ""a"" → Output: True","Input: ""abc"", ""def"" → Output: False"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Faulty Even Check**
+The following code should check if a number is even but contains a mistake.
+
+**Buggy Code**:
+```python
+def is_even(num):
+    if num % 2 = 0:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 4
+- Output: True","def is_even(num: int) -> bool:
+    if num % 2 == 0:
+        return True
+    else:
+        return False",Input: 4 → Output: True,Input: 3 → Output: False,Input: 0 → Output: True,Input: -2 → Output: True
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Incorrect Length Check**
+The following code should return True if a string’s length is greater than 3 but is wrong.
+
+**Buggy Code**:
+```python
+def long_string(s):
+    if s > 3:
+        return True
+    else:
+        return False
+```
+**Input Format**: A string.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: ""abcd""
+- Output: True","def long_string(s: str) -> bool:
+    if len(s) > 3:
+        return True
+    else:
+        return False","Input: ""abcd"" → Output: True","Input: ""abc"" → Output: False","Input: ""a"" → Output: False","Input: ""abcde"" → Output: True"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Wrong Logical Operator**
+The following code should return True if a number is divisible by 2 or 3 but uses the wrong operator.
+
+**Buggy Code**:
+```python
+def divisible(num):
+    if num % 2 == 0 and num % 3 == 0:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 4
+- Output: True","def divisible(num: int) -> bool:
+    if num % 2 == 0 or num % 3 == 0:
+        return True
+    else:
+        return False",Input: 4 → Output: True,Input: 3 → Output: True,Input: 5 → Output: False,Input: 6 → Output: True
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Incorrect Concatenation**
+The following code should concatenate two strings if their lengths are equal but has an error.
+
+**Buggy Code**:
+```python
+def concat_equal_length(s1, s2):
+    if len(s1) = len(s2):
+        return s1 + s2
+    else:
+        return """"
+```
+**Input Format**: Two strings.
+**Output Format**: A string (concatenated if lengths equal, empty otherwise).
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: ""abc"", ""def""
+- Output: abcdef","def concat_equal_length(s1: str, s2: str) -> str:
+    if len(s1) == len(s2):
+        return s1 + s2
+    else:
+        return """"","Input: ""abc"", ""def"" → Output: abcdef","Input: ""hi"", ""hello"" → Output: ","Input: ""a"", ""b"" → Output: ab","Input: ""abcd"", ""efgh"" → Output: abcdefgh"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Wrong Range Check**
+The following code should check if a number is between 1 and 10 (exclusive) but is incorrect.
+
+**Buggy Code**:
+```python
+def in_range(num):
+    if num > 1 or num < 10:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 5
+- Output: True","def in_range(num: int) -> bool:
+    if num > 1 and num < 10:
+        return True
+    else:
+        return False",Input: 5 → Output: True,Input: 1 → Output: False,Input: 10 → Output: False,Input: 0 → Output: False
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Incorrect Max Check**
+The following code should return the larger of two numbers but has a logic error.
+
+**Buggy Code**:
+```python
+def find_max(a, b):
+    if a < b:
+        return a
+    else:
+        return b
+```
+**Input Format**: Two integers.
+**Output Format**: An integer.
+**Example**:
+- Input: 3, 5
+- Output: 5","def find_max(a: int, b: int) -> int:
+    if a > b:
+        return a
+    else:
+        return b","Input: 3, 5 → Output: 5","Input: 10, 2 → Output: 10","Input: -1, -5 → Output: -1","Input: 0, 0 → Output: 0"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Wrong Vowel Logic**
+The following code should check if a character is not a vowel but is incorrect.
+
+**Buggy Code**:
+```python
+def not_vowel(char):
+    if char == ""a"" or ""e"" or ""i"" or ""o"" or ""u"":
+        return False
+    else:
+        return True
+```
+**Input Format**: A string of length 1, lowercase.
+**Output Format**: A boolean (True or False).
+**Constraints**: Input is a single lowercase letter.
+**Example**:
+- Input: ""b""
+- Output: True","def not_vowel(char: str) -> bool:
+    if char in ""aeiou"":
+        return False
+    else:
+        return True","Input: ""b"" → Output: True","Input: ""a"" → Output: False","Input: ""e"" → Output: False","Input: ""z"" → Output: True"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"**Debug: Incorrect Age Check**
+The following code should classify age but has a logic error.
+
+**Buggy Code**:
+```python
+def check_age(age):
+    if age < 18:
+        return ""Adult""
+    else:
+        return ""Child""
+```
+**Input Format**: An integer.
+**Output Format**: A string (""Child"" or ""Adult"").
+**Constraints**: Age ≥ 0.
+**Example**:
+- Input: 20
+- Output: Adult","def check_age(age: int) -> str:
+    if age < 18:
+        return ""Child""
+    else:
+        return ""Adult""",Input: 20 → Output: Adult,Input: 15 → Output: Child,Input: 18 → Output: Adult,Input: 0 → Output: Child
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 5
+if x > 3:
+    print(""Yes"")
+else:
+    print(""No"")
+```",Yes,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""hello""
+if len(s) > 4:
+    print(s + s)
+else:
+    print(s)
+```",hellohello,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 10
+if x % 2 == 0 and x > 5:
+    print(""Good"")
+else:
+    print(""Bad"")
+```",Good,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+a = ""cat""
+b = ""dog""
+if a < b:
+    print(a)
+else:
+    print(b)
+```",cat,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 0
+if x > 0:
+    print(""Positive"")
+elif x < 0:
+    print(""Negative"")
+else:
+    print(""Zero"")
+```",Zero,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""hi""
+if s == ""hi"":
+    print(s * 3)
+else:
+    print(s)
+```",hihihi,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 7
+if not (x > 5):
+    print(""Small"")
+else:
+    print(""Large"")
+```",Large,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 3
+y = 4
+if x > y:
+    print(x)
+elif y > x:
+    print(y)
+else:
+    print(0)
+```",4,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+s = ""abcd""
+if len(s) < 5:
+    print(""Short"")
+elif len(s) < 10:
+    print(""Medium"")
+else:
+    print(""Long"")
+```",Short,,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"**What is the output of the following code?**
+```python
+x = 6
+if x % 2 == 0 or x % 3 == 0:
+    print(""Yes"")
+else:
+    print(""No"")
+```",Yes,,,,

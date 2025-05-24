@@ -1,0 +1,590 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Print Odd Numbers Up to N**
+Write a C program that reads an integer N and prints all odd numbers from 1 to N using a while loop.
+
+**Input Format**: An integer N
+**Output Format**: Odd numbers separated by spaces
+**Constraints**: 1 ≤ N ≤ 20
+**Example**:
+- Input: 10
+- Output: 1 3 5 7 9","#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        if (i % 2 == 1) {
+            printf(""%d "", i);
+        }
+        i++;
+    }
+    return 0;
+}",Input: 10 → Output: 1 3 5 7 9,Input: 5 → Output: 1 3 5,Input: 1 → Output: 1,Input: 6 → Output: 1 3 5
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Sum of Even Numbers**
+Write a C program that reads an integer N and prints the sum of all even numbers from 1 to N.
+
+**Input Format**: An integer N
+**Output Format**: An integer
+**Constraints**: 1 ≤ N ≤ 100
+**Example**:
+- Input: 6
+- Output: 12","#include <stdio.h>
+int main(void) {
+    int N, sum = 0, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        if (i % 2 == 0) {
+            sum += i;
+        }
+        i++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",Input: 6 → Output: 12,Input: 1 → Output: 0,Input: 10 → Output: 30,Input: 3 → Output: 2
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Count Up to N**
+Write a C program that reads an integer N and prints numbers from 1 to N using a while loop.
+
+**Input Format**: An integer N
+**Output Format**: Numbers separated by spaces
+**Constraints**: 1 ≤ N ≤ 15
+**Example**:
+- Input: 4
+- Output: 1 2 3 4","#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        printf(""%d "", i);
+        i++;
+    }
+    return 0;
+}",Input: 4 → Output: 1 2 3 4,Input: 1 → Output: 1,Input: 6 → Output: 1 2 3 4 5 6,Input: 2 → Output: 1 2
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Grade Checker**
+Write a C program that reads a grade (0-100) and prints ""High"" if the grade is 80 or above, ""Medium"" if 60-79, else ""Low"".
+
+**Input Format**: An integer
+**Output Format**: A string
+**Constraints**: 0 ≤ grade ≤ 100
+**Example**:
+- Input: 85
+- Output: High","#include <stdio.h>
+int main(void) {
+    int grade;
+    scanf(""%d"", &grade);
+    if (grade >= 80) {
+        printf(""High\n"");
+    } else if (grade >= 60) {
+        printf(""Medium\n"");
+    } else {
+        printf(""Low\n"");
+    }
+    return 0;
+}",Input: 85 → Output: High,Input: 65 → Output: Medium,Input: 50 → Output: Low,Input: 80 → Output: High
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Find Minimum of Two**
+Write a C program that reads two integers and prints the smaller one.
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -1000 ≤ a, b ≤ 1000
+**Example**:
+- Input: 5 3
+- Output: 3","#include <stdio.h>
+int main(void) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a < b) {
+        printf(""%d\n"", a);
+    } else {
+        printf(""%d\n"", b);
+    }
+    return 0;
+}",Input: 5 3 → Output: 3,Input: 2 2 → Output: 2,Input: -1 0 → Output: -1,Input: 10 5 → Output: 5
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Count Non-Negative Numbers**
+Write a C program that reads integers until -1 is entered and counts how many non-negative numbers (including 0) were entered.
+
+**Input Format**: A sequence of integers ending with -1
+**Output Format**: An integer
+**Constraints**: None
+**Example**:
+- Input: 0 2 3 -1
+- Output: 3","#include <stdio.h>
+int main(void) {
+    int num, count = 0;
+    while (1) {
+        scanf(""%d"", &num);
+        if (num == -1) {
+            break;
+        }
+        if (num >= 0) {
+            count++;
+        }
+    }
+    printf(""%d\n"", count);
+    return 0;
+}",Input: 0 2 3 -1 → Output: 3,Input: -1 → Output: 0,Input: 1 -2 3 -1 → Output: 2,Input: -2 -1 → Output: 0
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Multiply Until Limit**
+Write a C program that reads a positive integer N and multiplies it by 2 repeatedly until the result exceeds 100, then prints the result.
+
+**Input Format**: An integer N
+**Output Format**: An integer
+**Constraints**: 1 ≤ N ≤ 100
+**Example**:
+- Input: 5
+- Output: 160","#include <stdio.h>
+int main(void) {
+    int N;
+    scanf(""%d"", &N);
+    while (N <= 100) {
+        N *= 2;
+    }
+    printf(""%d\n"", N);
+    return 0;
+}",Input: 5 → Output: 160,Input: 50 → Output: 200,Input: 1 → Output: 128,Input: 100 → Output: 200
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Check Divisibility**
+Write a C program that reads two integers A and B and prints ""Yes"" if A is divisible by B, otherwise ""No"".
+
+**Input Format**: Two space-separated integers
+**Output Format**: ""Yes"" or ""No""
+**Constraints**: -1000 ≤ A ≤ 1000, 1 ≤ B ≤ 1000
+**Example**:
+- Input: 10 2
+- Output: Yes","#include <stdio.h>
+int main(void) {
+    int A, B;
+    scanf(""%d %d"", &A, &B);
+    if (A % B == 0) {
+        printf(""Yes\n"");
+    } else {
+        printf(""No\n"");
+    }
+    return 0;
+}",Input: 10 2 → Output: Yes,Input: 7 3 → Output: No,Input: 0 5 → Output: Yes,Input: 15 4 → Output: No
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Print Squares Up to N**
+Write a C program that reads an integer N and prints the squares of numbers from 1 to N.
+
+**Input Format**: An integer N
+**Output Format**: Numbers separated by spaces
+**Constraints**: 1 ≤ N ≤ 10
+**Example**:
+- Input: 3
+- Output: 1 4 9","#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        printf(""%d "", i * i);
+        i++;
+    }
+    return 0;
+}",Input: 3 → Output: 1 4 9,Input: 1 → Output: 1,Input: 5 → Output: 1 4 9 16 25,Input: 2 → Output: 1 4
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Complete Code,"**Accumulate Sum from Start to End**
+Write a C program that reads two integers, start and end, and calculates the sum of all integers from start to end using +=.
+
+**Input Format**: Two space-separated integers
+**Output Format**: An integer
+**Constraints**: -100 ≤ start ≤ end ≤ 100
+**Example**:
+- Input: 1 4
+- Output: 10","#include <stdio.h>
+int main(void) {
+    int start, end, sum = 0;
+    scanf(""%d %d"", &start, &end);
+    int i = start;
+    while (i <= end) {
+        sum += i;
+        i++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",Input: 1 4 → Output: 10,Input: -1 1 → Output: 0,Input: 0 0 → Output: 0,Input: 5 10 → Output: 45
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Infinite Loop**
+The following code should print numbers from 1 to N but has an infinite loop.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        printf(""%d "", i);
+    }
+    return 0;
+}
+**Input Format**: An integer N
+**Output Format**: Numbers from 1 to N
+**Example**:
+- Input: 3
+- Output: 1 2 3","#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        printf(""%d "", i);
+        i++;
+    }
+    return 0;
+}",Input: 3 → Output: 1 2 3,Input: 1 → Output: 1,Input: 5 → Output: 1 2 3 4 5,Input: 2 → Output: 1 2
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Wrong Comparison**
+This code should print ""Positive"" if the number is greater than 0, but it has a wrong comparison.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    if (num < 0) {
+        printf(""Positive\n"");
+    } else {
+        printf(""Non-Positive\n"");
+    }
+    return 0;
+}
+**Input Format**: An integer
+**Output Format**: ""Positive"" or ""Non-Positive""
+**Example**:
+- Input: 5
+- Output: Positive","#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    if (num > 0) {
+        printf(""Positive\n"");
+    } else {
+        printf(""Non-Positive\n"");
+    }
+    return 0;
+}",Input: 5 → Output: Positive,Input: 0 → Output: Non-Positive,Input: -3 → Output: Non-Positive,Input: 1 → Output: Positive
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Missing Update**
+This code should double a number until it exceeds 50 but misses an update.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    while (num <= 50) {
+        printf(""%d\n"", num);
+    }
+    return 0;
+}
+**Input Format**: An integer
+**Output Format**: An integer
+**Example**:
+- Input: 5
+- Output: 80","#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    while (num <= 50) {
+        num *= 2;
+    }
+    printf(""%d\n"", num);
+    return 0;
+}",Input: 5 → Output: 80,Input: 10 → Output: 80,Input: 25 → Output: 100,Input: 1 → Output: 64
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Wrong Condition**
+This code should count down from N to 1 but has a wrong condition.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int N;
+    scanf(""%d"", &N);
+    while (N <= 1) {
+        printf(""%d "", N);
+        N--;
+    }
+    return 0;
+}
+**Input Format**: An integer N
+**Output Format**: Numbers from N to 1
+**Example**:
+- Input: 5
+- Output: 5 4 3 2 1","#include <stdio.h>
+int main(void) {
+    int N;
+    scanf(""%d"", &N);
+    while (N >= 1) {
+        printf(""%d "", N);
+        N--;
+    }
+    return 0;
+}",Input: 5 → Output: 5 4 3 2 1,Input: 1 → Output: 1,Input: 3 → Output: 3 2 1,Input: 2 → Output: 2 1
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Assignment Error**
+This code should check if a number is zero but uses assignment instead of comparison.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    if (num = 0) {
+        printf(""Zero\n"");
+    } else {
+        printf(""Non-Zero\n"");
+    }
+    return 0;
+}
+**Input Format**: An integer
+**Output Format**: ""Zero"" or ""Non-Zero""
+**Example**:
+- Input: 0
+- Output: Zero","#include <stdio.h>
+int main(void) {
+    int num;
+    scanf(""%d"", &num);
+    if (num == 0) {
+        printf(""Zero\n"");
+    } else {
+        printf(""Non-Zero\n"");
+    }
+    return 0;
+}",Input: 0 → Output: Zero,Input: 5 → Output: Non-Zero,Input: -1 → Output: Non-Zero,Input: 10 → Output: Non-Zero
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Missing Break**
+This code should count numbers until -1 but continues after -1.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int num, count = 0;
+    while (1) {
+        scanf(""%d"", &num);
+        if (num == -1) {
+            printf(""%d\n"", count);
+        }
+        count++;
+    }
+    return 0;
+}
+**Input Format**: Sequence ending with -1
+**Output Format**: Count of numbers before -1
+**Example**:
+- Input: 1 2 -1
+- Output: 2","#include <stdio.h>
+int main(void) {
+    int num, count = 0;
+    while (1) {
+        scanf(""%d"", &num);
+        if (num == -1) {
+            break;
+        }
+        count++;
+    }
+    printf(""%d\n"", count);
+    return 0;
+}",Input: 1 2 -1 → Output: 2,Input: -1 → Output: 0,Input: 0 1 -1 → Output: 2,Input: 5 -1 → Output: 1
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Wrong Operator**
+This code should sum numbers but multiplies instead.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int N, sum = 0, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        sum *= i;
+        i++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}
+**Input Format**: An integer N
+**Output Format**: Sum of numbers from 1 to N
+**Example**:
+- Input: 3
+- Output: 6","#include <stdio.h>
+int main(void) {
+    int N, sum = 0, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        sum += i;
+        i++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",Input: 3 → Output: 6,Input: 1 → Output: 1,Input: 5 → Output: 15,Input: 0 → Output: 0
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Logic Error**
+This code should print ""Pass"" for grades >= 60 but has a logic error.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int grade;
+    scanf(""%d"", &grade);
+    if (grade > 60) {
+        printf(""Pass\n"");
+    } else {
+        printf(""Fail\n"");
+    }
+    return 0;
+}
+**Input Format**: An integer
+**Output Format**: ""Pass"" or ""Fail""
+**Example**:
+- Input: 60
+- Output: Pass","#include <stdio.h>
+int main(void) {
+    int grade;
+    scanf(""%d"", &grade);
+    if (grade >= 60) {
+        printf(""Pass\n"");
+    } else {
+        printf(""Fail\n"");
+    }
+    return 0;
+}",Input: 60 → Output: Pass,Input: 59 → Output: Fail,Input: 75 → Output: Pass,Input: 0 → Output: Fail
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Off-by-One**
+This code should print squares from 1 to N but starts at 0.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int N, i = 0;
+    scanf(""%d"", &N);
+    while (i < N) {
+        printf(""%d "", i * i);
+        i++;
+    }
+    return 0;
+}
+**Input Format**: An integer N
+**Output Format**: Squares from 1 to N
+**Example**:
+- Input: 3
+- Output: 1 4 9","#include <stdio.h>
+int main(void) {
+    int N, i = 1;
+    scanf(""%d"", &N);
+    while (i <= N) {
+        printf(""%d "", i * i);
+        i++;
+    }
+    return 0;
+}",Input: 3 → Output: 1 4 9,Input: 1 → Output: 1,Input: 4 → Output: 1 4 9 16,Input: 2 → Output: 1 4
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Debug and Correct,"**Debug: Wrong Initialization**
+This code should sum from start to end but initializes sum incorrectly.
+
+**Buggy Code**:
+#include <stdio.h>
+int main(void) {
+    int start, end, sum = 1;
+    scanf(""%d %d"", &start, &end);
+    while (start <= end) {
+        sum += start;
+        start++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}
+**Input Format**: Two integers
+**Output Format**: Sum from start to end
+**Example**:
+- Input: 1 3
+- Output: 6","#include <stdio.h>
+int main(void) {
+    int start, end, sum = 0;
+    scanf(""%d %d"", &start, &end);
+    while (start <= end) {
+        sum += start;
+        start++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",Input: 1 3 → Output: 6,Input: 2 2 → Output: 2,Input: 0 2 → Output: 3,Input: -1 1 → Output: 0
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int i = 0;
+    while (i < 4) {
+        printf(""%d "", i);
+        i++;
+    }
+    return 0;
+}",0 1 2 3,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 5;
+    if (x >= 5) {
+        printf(""Yes\n"");
+    } else {
+        printf(""No\n"");
+    }
+    return 0;
+}",Yes,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 10;
+    a += 5;
+    printf(""%d\n"", a);
+    return 0;
+}",15,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 7;
+    if (x % 2 == 0) {
+        printf(""Even\n"");
+    } else {
+        printf(""Odd\n"");
+    }
+    return 0;
+}",Odd,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int n = 3;
+    while (n > 0) {
+        printf(""%d "", n);
+        n--;
+    }
+    return 0;
+}",3 2 1,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 2;
+    x *= 3;
+    printf(""%d\n"", x);
+    return 0;
+}",6,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = -5;
+    if (a < 0) {
+        printf(""Negative\n"");
+    } else {
+        printf(""Non-Negative\n"");
+    }
+    return 0;
+}",Negative,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int sum = 0, i = 1;
+    while (i <= 3) {
+        sum += i;
+        i++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",6,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int x = 10;
+    x -= 4;
+    printf(""%d\n"", x);
+    return 0;
+}",6,,,,
+CSCI 112,C,Lecture 3: Structured Program Development,"Control Structures, Assignment Operators",Trace and Find Output,"**What is the output of the following code?**
+#include <stdio.h>
+int main(void) {
+    int a = 8;
+    if (a > 5) {
+        printf(""Greater\n"");
+    }
+    printf(""Done\n"");
+    return 0;
+}","Greater
+Done",,,,

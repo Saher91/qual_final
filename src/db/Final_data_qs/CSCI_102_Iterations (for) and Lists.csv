@@ -1,0 +1,389 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Sum of Odd Numbers**
+Write a function that calculates the sum of all odd numbers from 1 to N using a for loop.
+
+**Input Format**: An integer N.
+**Output Format**: An integer representing the sum of odd numbers.
+**Constraints**: N >= 1.
+**Example**:
+- Input: 5
+- Output: 9 (1 + 3 + 5)","def sum_odds(n: int) -> int:
+    total = 0
+    for i in range(1, n + 1, 2):
+        total += i
+    return total",Input: 5 → Output: 9,Input: 1 → Output: 1,Input: 7 → Output: 16,Input: 10 → Output: 25
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Remove Even Numbers**
+Write a function that takes a list and removes all even numbers from it in-place.
+
+**Input Format**: A list of integers.
+**Output Format**: The modified list.
+**Constraints**: None.
+**Example**:
+- Input: [1, 2, 3, 4, 5, 6]
+- Output: [1, 3, 5]","def remove_evens(lst: list) -> list:
+    for i in range(len(lst) - 1, -1, -1):
+        if lst[i] % 2 == 0:
+            lst.pop(i)
+    return lst","Input: [1, 2, 3, 4, 5, 6] → Output: [1, 3, 5]","Input: [2, 4, 6] → Output: []","Input: [1, 3, 5] → Output: [1, 3, 5]",Input: [] → Output: []
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Count Floats in List**
+Write a function that counts the number of float values in a list.
+
+**Input Format**: A list of mixed types.
+**Output Format**: An integer representing the count of floats.
+**Constraints**: None.
+**Example**:
+- Input: [1.3, 2.0, -1, ""5"", 6.43]
+- Output: 3","def count_floats(lst: list) -> int:
+    count = 0
+    for item in lst:
+        if isinstance(item, float):
+            count += 1
+    return count","Input: [1.3, 2.0, -1, ""5"", 6.43] → Output: 3","Input: [1, 2, 3] → Output: 0",Input: [1.0] → Output: 1,Input: [] → Output: 0
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Repeat List**
+Write a function that repeats a list n times using the repetition operator.
+
+**Input Format**: A list and an integer n.
+**Output Format**: A new list with the input list repeated n times.
+**Constraints**: n >= 0.
+**Example**:
+- Input: [1, 2], 3
+- Output: [1, 2, 1, 2, 1, 2]","def repeat_list(lst: list, n: int) -> list:
+    return lst * n","Input: [1, 2], 3 → Output: [1, 2, 1, 2, 1, 2]","Input: [3], 2 → Output: [3, 3]","Input: [], 5 → Output: []","Input: [1, 2], 0 → Output: []"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Divide by Two Count**
+Write a function that takes a number and returns how many times it can be divided by 2 to reach 1 or less using a for loop.
+
+**Input Format**: An integer n.
+**Output Format**: An integer representing the count.
+**Constraints**: n > 0.
+**Example**:
+- Input: 13
+- Output: 3 (13 → 6 → 3 → 1)","def divide_by_two_count(n: int) -> int:
+    count = 0
+    temp = n
+    for _ in range(n):
+        if temp <= 1:
+            break
+        temp = temp // 2
+        count += 1
+    return count",Input: 13 → Output: 3,Input: 8 → Output: 3,Input: 1 → Output: 0,Input: 4 → Output: 2
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Nested Loop Product**
+Write a function that takes two lists and returns a list of all possible products using nested loops.
+
+**Input Format**: Two lists of integers.
+**Output Format**: A list of integers.
+**Constraints**: None.
+**Example**:
+- Input: [1, 2], [3, 4]
+- Output: [3, 4, 6, 8]","def nested_products(lst1: list, lst2: list) -> list:
+    result = []
+    for x in lst1:
+        for y in lst2:
+            result.append(x * y)
+    return result","Input: [1, 2], [3, 4] → Output: [3, 4, 6, 8]","Input: [2], [1, 2] → Output: [2, 4]","Input: [], [5, 6] → Output: []","Input: [1, 3], [0] → Output: [0, 0]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Double List Elements**
+Write a function that doubles each element in a list in-place using a for loop.
+
+**Input Format**: A list of integers.
+**Output Format**: The modified list.
+**Constraints**: None.
+**Example**:
+- Input: [1, 2, 3]
+- Output: [2, 4, 6]","def double_list(lst: list) -> list:
+    for i in range(len(lst)):
+        lst[i] = lst[i] * 2
+    return lst","Input: [1, 2, 3] → Output: [2, 4, 6]",Input: [0] → Output: [0],"Input: [-1, 1] → Output: [-2, 2]",Input: [] → Output: []
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Filter Greater Than**
+Write a function that returns a new list containing elements greater than a given value using a for loop.
+
+**Input Format**: A list of integers and an integer threshold.
+**Output Format**: A list of integers.
+**Constraints**: None.
+**Example**:
+- Input: [9, 41, 12, 3, 74, 15], 20
+- Output: [41, 74]","def filter_greater(lst: list, threshold: int) -> list:
+    result = []
+    for num in lst:
+        if num > threshold:
+            result.append(num)
+    return result","Input: [9, 41, 12, 3, 74, 15], 20 → Output: [41, 74]","Input: [1, 2, 3], 5 → Output: []","Input: [10], 5 → Output: [10]","Input: [], 0 → Output: []"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Reverse String List**
+Write a function that reverses a list of strings in-place using a for loop and indexing.
+
+**Input Format**: A list of strings.
+**Output Format**: The modified list.
+**Constraints**: None.
+**Example**:
+- Input: [""a"", ""b"", ""c""]
+- Output: [""c"", ""b"", ""a""]","def reverse_strings(lst: list) -> list:
+    for i in range(len(lst) // 2):
+        lst[i], lst[len(lst) - 1 - i] = lst[len(lst) - 1 - i], lst[i]
+    return lst","Input: [""a"", ""b"", ""c""] → Output: [""c"", ""b"", ""a""]","Input: [""x""] → Output: [""x""]",Input: [] → Output: [],"Input: [""hi"", ""there""] → Output: [""there"", ""hi""]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Complete Code,"**Sum Nested List**
+Write a function that sums all integers in a nested list using nested for loops.
+
+**Input Format**: A list containing integers and lists of integers.
+**Output Format**: An integer.
+**Constraints**: Nested lists are one level deep.
+**Example**:
+- Input: [1, [2, 3], 4]
+- Output: 10","def sum_nested(lst: list) -> int:
+    total = 0
+    for item in lst:
+        if isinstance(item, list):
+            for sub_item in item:
+                total += sub_item
+        else:
+            total += item
+    return total","Input: [1, [2, 3], 4] → Output: 10","Input: [[1, 2], [3]] → Output: 6",Input: [5] → Output: 5,Input: [] → Output: 0
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Incorrect Sum**
+The following code should sum all elements in a list but has an error.
+
+**Buggy Code**:
+```python
+def sum_list(lst):
+    total = 0
+    for i in range(len(lst)):
+        total += i
+    return total
+```
+**Input Format**: A list of integers.
+**Output Format**: An integer sum.
+**Example**:
+- Input: [1, 2, 3]
+- Output: 6","def sum_list(lst: list) -> int:
+    total = 0
+    for num in lst:
+        total += num
+    return total","Input: [1, 2, 3] → Output: 6","Input: [0, 0] → Output: 0","Input: [-1, 1] → Output: 0",Input: [] → Output: 0
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Off-by-One Error**
+The following code should print list elements but has an off-by-one error.
+
+**Buggy Code**:
+```python
+def print_elements(lst):
+    for i in range(1, len(lst) + 1):
+        print(lst[i])
+```
+**Input Format**: A list.
+**Output Format**: Elements on new lines.
+**Example**:
+- Input: [10, 20, 30]
+- Output:
+10
+20
+30","def print_elements(lst: list) -> None:
+    for i in range(len(lst)):
+        print(lst[i])","Input: [10, 20, 30] → Output: 10
+20
+30",Input: [1] → Output: 1,Input: [] → Output: ,"Input: [""a"", ""b""] → Output: a
+b"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Incorrect Concatenation**
+The following code should concatenate two lists but is wrong.
+
+**Buggy Code**:
+```python
+def concat_lists(lst1, lst2):
+    return lst1.append(lst2)
+```
+**Input Format**: Two lists.
+**Output Format**: A single list.
+**Example**:
+- Input: [1, 2], [3, 4]
+- Output: [1, 2, 3, 4]","def concat_lists(lst1: list, lst2: list) -> list:
+    return lst1 + lst2","Input: [1, 2], [3, 4] → Output: [1, 2, 3, 4]","Input: [], [5] → Output: [5]","Input: [6], [] → Output: [6]","Input: [""a""], [""b""] → Output: [""a"", ""b""]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Wrong Nested Loop**
+The following code should print a pattern but has a logic error.
+
+**Buggy Code**:
+```python
+def print_pattern(n):
+    for i in range(n):
+        for j in range(i):
+            print(""*"", end="""")
+        print()
+```
+**Input Format**: An integer n.
+**Output Format**: A pattern of stars.
+**Example**:
+- Input: 3
+- Output:
+*
+**
+","def print_pattern(n: int) -> None:
+    for i in range(1, n + 1):
+        for j in range(i):
+            print(""*"", end="""")
+        print()","Input: 3 → Output: *
+**
+***",Input: 1 → Output: *,Input: 0 → Output: ,"Input: 2 → Output: *
+**"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Incorrect Slicing**
+The following code should return the last two elements but is wrong.
+
+**Buggy Code**:
+```python
+def last_two(lst):
+    return lst[-2:0]
+```
+**Input Format**: A list.
+**Output Format**: A list with the last two elements.
+**Example**:
+- Input: [1, 2, 3, 4]
+- Output: [3, 4]","def last_two(lst: list) -> list:
+    return lst[-2:]","Input: [1, 2, 3, 4] → Output: [3, 4]","Input: [1, 2] → Output: [1, 2]",Input: [5] → Output: [5],"Input: [0, 1, 2] → Output: [1, 2]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Wrong Append Logic**
+...
+**Buggy Code**:
+```python
+def squares(n):
+    lst = []
+    for i in range(n):
+        lst.append(i * i)
+    return lst
+```","def squares(n: int) -> list:
+    lst = []
+    for i in range(n):
+        lst.append(i * i)
+    return lst","Input: 3 → Output: [0, 1, 4]",Input: 1 → Output: [0],Input: 0 → Output: [],"Input: 4 → Output: [0, 1, 4, 9]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Incorrect Count**
+The following code should count occurrences but is wrong.
+
+**Buggy Code**:
+```python
+def count_item(lst, item):
+    count = 0
+    for i in lst:
+        if i == count:
+            count += 1
+    return count
+```
+**Input Format**: A list and an item.
+**Output Format**: An integer count.
+**Example**:
+- Input: [1, 2, 1, 3], 1
+- Output: 2","def count_item(lst: list, item) -> int:
+    count = 0
+    for i in lst:
+        if i == item:
+            count += 1
+    return count","Input: [1, 2, 1, 3], 1 → Output: 2","Input: [2, 2], 2 → Output: 2","Input: [1], 0 → Output: 0","Input: [], 5 → Output: 0"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Wrong Range**
+The following code should print numbers 1 to n but is incorrect.
+
+**Buggy Code**:
+```python
+def print_numbers(n):
+    for i in range(n):
+        print(i)
+```
+**Input Format**: An integer n.
+**Output Format**: Numbers 1 to n on new lines.
+**Example**:
+- Input: 3
+- Output:
+1
+2
+3","def print_numbers(n: int) -> None:
+    for i in range(1, n + 1):
+        print(i)","Input: 3 → Output: 1
+2
+3",Input: 1 → Output: 1,Input: 0 → Output: ,"Input: 2 → Output: 1
+2"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Incorrect Reverse**
+The following code should reverse a list but has an error.
+
+**Buggy Code**:
+```python
+def reverse_list(lst):
+    for i in range(len(lst)):
+        lst[i] = lst[len(lst) - i]
+    return lst
+```
+**Input Format**: A list.
+**Output Format**: The reversed list.
+**Example**:
+- Input: [1, 2, 3]
+- Output: [3, 2, 1]","def reverse_list(lst: list) -> list:
+    for i in range(len(lst) // 2):
+        lst[i], lst[len(lst) - 1 - i] = lst[len(lst) - 1 - i], lst[i]
+    return lst","Input: [1, 2, 3] → Output: [3, 2, 1]",Input: [1] → Output: [1],Input: [] → Output: [],"Input: [4, 5] → Output: [5, 4]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Debug and Correct,"**Debug: Wrong Pop Logic**
+The following code should remove the first element but is incorrect.
+
+**Buggy Code**:
+```python
+def remove_first(lst):
+    lst.pop(1)
+    return lst
+```
+**Input Format**: A list.
+**Output Format**: The list with the first element removed.
+**Example**:
+- Input: [1, 2, 3]
+- Output: [2, 3]","def remove_first(lst: list) -> list:
+    lst.pop(0)
+    return lst","Input: [1, 2, 3] → Output: [2, 3]",Input: [5] → Output: [],"Input: [0, 1] → Output: [1]","Input: [9, 8, 7] → Output: [8, 7]"
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3]
+for i in range(len(lst)):
+    lst[i] += 1
+print(lst)
+```","[2, 3, 4]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+for i in range(2):
+    for j in range(3):
+        print(i + j, end="" "")
+    print()
+```","0 1 2 
+1 2 3 ",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [0, 1, 2, 3, 4]
+print(lst[1:4:2])
+```","[1, 3]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2]
+lst = lst + [3]
+print(lst)
+```","[1, 2, 3]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3]
+lst.append(4)
+print(lst)
+```","[1, 2, 3, 4]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [3, 1, 2]
+lst.sort()
+print(lst)
+```","[1, 2, 3]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3]
+lst.insert(0, 0)
+print(lst)
+```","[0, 1, 2, 3]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3, 4]
+lst.pop(2)
+print(lst)
+```","[1, 2, 4]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2]
+lst2 = lst * 2
+print(lst2)
+```","[1, 2, 1, 2]",,,,
+CSCI 102,Python,Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",Trace and Find Output,"**What is the output of the following code?**
+```python
+lst = [1, 2, 3]
+for x in lst:
+    if x == 2:
+        break
+    print(x)
+```",1,,,,

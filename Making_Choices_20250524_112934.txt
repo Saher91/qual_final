@@ -1,0 +1,1144 @@
+import csv
+from math import pi, sqrt, sin, radians
+
+# List to hold all questions for topic: Making Choices
+questions = []
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Check Positive or Negative**
+Write a function that determines if a number is positive, negative, or zero.
+
+**Input Format**: An integer.
+**Output Format**: A string (\"Positive\", \"Negative\", or \"Zero\").
+**Constraints**: None.
+**Example**:
+- Input: 5
+- Output: Positive',
+    'solution': 'def check_number(num: int) -> str:
+    if num > 0:
+        return \"Positive\"
+    elif num < 0:
+        return \"Negative\"
+    else:
+        return \"Zero\"',
+    'test_case_1': 'Input: 5 → Output: Positive',
+    'test_case_2': 'Input: -3 → Output: Negative',
+    'test_case_3': 'Input: 0 → Output: Zero',
+    'test_case_4': 'Input: 10 → Output: Positive',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Positive',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Negative',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Zero',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Positive',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**String Length Classifier**
+Write a function that classifies a string as \"Short\" (length < 5), \"Medium\" (5 ≤ length < 10), or \"Long\" (length ≥ 10).
+
+**Input Format**: A string.
+**Output Format**: A string (\"Short\", \"Medium\", or \"Long\").
+**Constraints**: String is non-empty.
+**Example**:
+- Input: \"hello\"
+- Output: Medium',
+    'solution': 'def classify_string(s: str) -> str:
+    length = len(s)
+    if length < 5:
+        return \"Short\"
+    elif length < 10:
+        return \"Medium\"
+    else:
+        return \"Long\"',
+    'test_case_1': 'Input: \"hi\" → Output: Short',
+    'test_case_2': 'Input: \"hello\" → Output: Medium',
+    'test_case_3': 'Input: \"programming\" → Output: Long',
+    'test_case_4': 'Input: \"cat\" → Output: Short',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Short',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Medium',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Long',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Short',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Is Vowel**
+Write a function that checks if a single character is a vowel (a, e, i, o, u).
+
+**Input Format**: A string of length 1, lowercase.
+**Output Format**: A boolean (True or False).
+**Constraints**: Input is a single lowercase letter.
+**Example**:
+- Input: \"a\"
+- Output: True',
+    'solution': 'def is_vowel(char: str) -> bool:
+    if char in \"aeiou\":
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: \"a\" → Output: True',
+    'test_case_2': 'Input: \"b\" → Output: False',
+    'test_case_3': 'Input: \"e\" → Output: True',
+    'test_case_4': 'Input: \"z\" → Output: False',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'True',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'False',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Even Number Sum**
+Write a function that sums two numbers only if both are even.
+
+**Input Format**: Two integers.
+**Output Format**: An integer (sum if both even, 0 otherwise).
+**Constraints**: None.
+**Example**:
+- Input: 4, 6
+- Output: 10',
+    'solution': 'def sum_even_numbers(a: int, b: int) -> int:
+    if a % 2 == 0 and b % 2 == 0:
+        return a + b
+    else:
+        return 0',
+    'test_case_1': 'Input: 4, 6 → Output: 10',
+    'test_case_2': 'Input: 3, 4 → Output: 0',
+    'test_case_3': 'Input: 2, 8 → Output: 10',
+    'test_case_4': 'Input: 5, 7 → Output: 0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '10',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '0',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '10',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Compare Strings**
+Write a function that compares two strings lexicographically and returns their order.
+
+**Input Format**: Two strings.
+**Output Format**: A string (\"Equal\", \"First\", or \"Second\") indicating if they are equal or which comes first.
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: \"abc\", \"def\"
+- Output: First',
+    'solution': 'def compare_strings(s1: str, s2: str) -> str:
+    if s1 == s2:
+        return \"Equal\"
+    elif s1 < s2:
+        return \"First\"
+    else:
+        return \"Second\"',
+    'test_case_1': 'Input: \"abc\", \"def\" → Output: First',
+    'test_case_2': 'Input: \"xyz\", \"xyz\" → Output: Equal',
+    'test_case_3': 'Input: \"def\", \"abc\" → Output: Second',
+    'test_case_4': 'Input: \"a\", \"b\" → Output: First',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'First',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Equal',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Second',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'First',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Age Category**
+Write a function that categorizes an age as \"Child\" (< 13), \"Teen\" (13-17), or \"Adult\" (≥ 18).
+
+**Input Format**: An integer.
+**Output Format**: A string (\"Child\", \"Teen\", or \"Adult\").
+**Constraints**: Age ≥ 0.
+**Example**:
+- Input: 15
+- Output: Teen',
+    'solution': 'def age_category(age: int) -> str:
+    if age < 13:
+        return \"Child\"
+    elif age <= 17:
+        return \"Teen\"
+    else:
+        return \"Adult\"',
+    'test_case_1': 'Input: 10 → Output: Child',
+    'test_case_2': 'Input: 15 → Output: Teen',
+    'test_case_3': 'Input: 18 → Output: Adult',
+    'test_case_4': 'Input: 0 → Output: Child',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Child',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Teen',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Adult',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Child',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Repeat String**
+Write a function that repeats a string n times if n is even, otherwise returns it once.
+
+**Input Format**: A string and an integer n.
+**Output Format**: A string.
+**Constraints**: n ≥ 0, string is non-empty.
+**Example**:
+- Input: \"hi\", 2
+- Output: hihi',
+    'solution': 'def repeat_string(s: str, n: int) -> str:
+    if n % 2 == 0:
+        return s * n
+    else:
+        return s',
+    'test_case_1': 'Input: \"hi\", 2 → Output: hihi',
+    'test_case_2': 'Input: \"hi\", 3 → Output: hi',
+    'test_case_3': 'Input: \"a\", 0 → Output: ',
+    'test_case_4': 'Input: \"test\", 4 → Output: testtesttesttest',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'hihi',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'hi',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'No expected output to compare against',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'testtesttesttest',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Max of Three**
+Write a function that finds the maximum of three numbers.
+
+**Input Format**: Three integers.
+**Output Format**: An integer.
+**Constraints**: None.
+**Example**:
+- Input: 3, 5, 2
+- Output: 5',
+    'solution': 'def max_of_three(a: int, b: int, c: int) -> int:
+    if a >= b and a >= c:
+        return a
+    elif b >= a and b >= c:
+        return b
+    else:
+        return c',
+    'test_case_1': 'Input: 3, 5, 2 → Output: 5',
+    'test_case_2': 'Input: 10, 10, 5 → Output: 10',
+    'test_case_3': 'Input: -1, -2, -3 → Output: -1',
+    'test_case_4': 'Input: 0, 5, 2 → Output: 5',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '10',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '5',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Check Divisibility**
+Write a function that checks if a number is divisible by both 2 and 3.
+
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Constraints**: None.
+**Example**:
+- Input: 6
+- Output: True',
+    'solution': 'def is_divisible(num: int) -> bool:
+    if num % 2 == 0 and num % 3 == 0:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: 6 → Output: True',
+    'test_case_2': 'Input: 4 → Output: False',
+    'test_case_3': 'Input: 12 → Output: True',
+    'test_case_4': 'Input: 0 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'True',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Complete Code',
+    'question': '**Concatenate If Equal**
+Write a function that concatenates two strings only if they are equal.
+
+**Input Format**: Two strings.
+**Output Format**: A string (concatenated if equal, empty otherwise).
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: \"abc\", \"abc\"
+- Output: abcabc',
+    'solution': 'def concat_if_equal(s1: str, s2: str) -> str:
+    if s1 == s2:
+        return s1 + s2
+    else:
+        return \"\"',
+    'test_case_1': 'Input: \"abc\", \"abc\" → Output: abcabc',
+    'test_case_2': 'Input: \"abc\", \"def\" → Output: ',
+    'test_case_3': 'Input: \"x\", \"x\" → Output: xx',
+    'test_case_4': 'Input: \"hi\", \"hello\" → Output: ',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'abcabc',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'No expected output to compare against',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'xx',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'No expected output to compare against',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Sign Check**
+The following code intends to check if a number is positive but has errors.
+
+**Buggy Code**:
+```python
+def is_positive(num):
+    if num = 0:
+        return False
+    else:
+        return True
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 5
+- Output: True',
+    'solution': 'def is_positive(num: int) -> bool:
+    if num > 0:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: 5 → Output: True',
+    'test_case_2': 'Input: -5 → Output: False',
+    'test_case_3': 'Input: 0 → Output: False',
+    'test_case_4': 'Input: 10 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong String Comparison**
+The following code should check if two strings are equal but is incorrect.
+
+**Buggy Code**:
+```python
+def are_equal(s1, s2):
+    if s1 = s2:
+        return True
+    else:
+        return False
+```
+**Input Format**: Two strings.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: \"hi\", \"hi\"
+- Output: True',
+    'solution': 'def are_equal(s1: str, s2: str) -> bool:
+    if s1 == s2:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: \"hi\", \"hi\" → Output: True',
+    'test_case_2': 'Input: \"hi\", \"hello\" → Output: False',
+    'test_case_3': 'Input: \"a\", \"a\" → Output: True',
+    'test_case_4': 'Input: \"abc\", \"def\" → Output: False',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'True',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'False',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Faulty Even Check**
+The following code should check if a number is even but contains a mistake.
+
+**Buggy Code**:
+```python
+def is_even(num):
+    if num % 2 = 0:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 4
+- Output: True',
+    'solution': 'def is_even(num: int) -> bool:
+    if num % 2 == 0:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: 4 → Output: True',
+    'test_case_2': 'Input: 3 → Output: False',
+    'test_case_3': 'Input: 0 → Output: True',
+    'test_case_4': 'Input: -2 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'True',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Length Check**
+The following code should return True if a string’s length is greater than 3 but is wrong.
+
+**Buggy Code**:
+```python
+def long_string(s):
+    if s > 3:
+        return True
+    else:
+        return False
+```
+**Input Format**: A string.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: \"abcd\"
+- Output: True',
+    'solution': 'def long_string(s: str) -> bool:
+    if len(s) > 3:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: \"abcd\" → Output: True',
+    'test_case_2': 'Input: \"abc\" → Output: False',
+    'test_case_3': 'Input: \"a\" → Output: False',
+    'test_case_4': 'Input: \"abcde\" → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Logical Operator**
+The following code should return True if a number is divisible by 2 or 3 but uses the wrong operator.
+
+**Buggy Code**:
+```python
+def divisible(num):
+    if num % 2 == 0 and num % 3 == 0:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 4
+- Output: True',
+    'solution': 'def divisible(num: int) -> bool:
+    if num % 2 == 0 or num % 3 == 0:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: 4 → Output: True',
+    'test_case_2': 'Input: 3 → Output: True',
+    'test_case_3': 'Input: 5 → Output: False',
+    'test_case_4': 'Input: 6 → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'True',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Concatenation**
+The following code should concatenate two strings if their lengths are equal but has an error.
+
+**Buggy Code**:
+```python
+def concat_equal_length(s1, s2):
+    if len(s1) = len(s2):
+        return s1 + s2
+    else:
+        return \"\"
+```
+**Input Format**: Two strings.
+**Output Format**: A string (concatenated if lengths equal, empty otherwise).
+**Constraints**: Strings are non-empty.
+**Example**:
+- Input: \"abc\", \"def\"
+- Output: abcdef',
+    'solution': 'def concat_equal_length(s1: str, s2: str) -> str:
+    if len(s1) == len(s2):
+        return s1 + s2
+    else:
+        return \"\"',
+    'test_case_1': 'Input: \"abc\", \"def\" → Output: abcdef',
+    'test_case_2': 'Input: \"hi\", \"hello\" → Output: ',
+    'test_case_3': 'Input: \"a\", \"b\" → Output: ab',
+    'test_case_4': 'Input: \"abcd\", \"efgh\" → Output: abcdefgh',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'abcdef',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'No expected output to compare against',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'ab',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'abcdefgh',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Range Check**
+The following code should check if a number is between 1 and 10 (exclusive) but is incorrect.
+
+**Buggy Code**:
+```python
+def in_range(num):
+    if num > 1 or num < 10:
+        return True
+    else:
+        return False
+```
+**Input Format**: An integer.
+**Output Format**: A boolean (True or False).
+**Example**:
+- Input: 5
+- Output: True',
+    'solution': 'def in_range(num: int) -> bool:
+    if num > 1 and num < 10:
+        return True
+    else:
+        return False',
+    'test_case_1': 'Input: 5 → Output: True',
+    'test_case_2': 'Input: 1 → Output: False',
+    'test_case_3': 'Input: 10 → Output: False',
+    'test_case_4': 'Input: 0 → Output: False',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'False',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Max Check**
+The following code should return the larger of two numbers but has a logic error.
+
+**Buggy Code**:
+```python
+def find_max(a, b):
+    if a < b:
+        return a
+    else:
+        return b
+```
+**Input Format**: Two integers.
+**Output Format**: An integer.
+**Example**:
+- Input: 3, 5
+- Output: 5',
+    'solution': 'def find_max(a: int, b: int) -> int:
+    if a > b:
+        return a
+    else:
+        return b',
+    'test_case_1': 'Input: 3, 5 → Output: 5',
+    'test_case_2': 'Input: 10, 2 → Output: 10',
+    'test_case_3': 'Input: -1, -5 → Output: -1',
+    'test_case_4': 'Input: 0, 0 → Output: 0',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': '5',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': '10',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': '-1',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': '0',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Wrong Vowel Logic**
+The following code should check if a character is not a vowel but is incorrect.
+
+**Buggy Code**:
+```python
+def not_vowel(char):
+    if char == \"a\" or \"e\" or \"i\" or \"o\" or \"u\":
+        return False
+    else:
+        return True
+```
+**Input Format**: A string of length 1, lowercase.
+**Output Format**: A boolean (True or False).
+**Constraints**: Input is a single lowercase letter.
+**Example**:
+- Input: \"b\"
+- Output: True',
+    'solution': 'def not_vowel(char: str) -> bool:
+    if char in \"aeiou\":
+        return False
+    else:
+        return True',
+    'test_case_1': 'Input: \"b\" → Output: True',
+    'test_case_2': 'Input: \"a\" → Output: False',
+    'test_case_3': 'Input: \"e\" → Output: False',
+    'test_case_4': 'Input: \"z\" → Output: True',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'True',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'False',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'False',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'True',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Debug and Correct',
+    'question': '**Debug: Incorrect Age Check**
+The following code should classify age but has a logic error.
+
+**Buggy Code**:
+```python
+def check_age(age):
+    if age < 18:
+        return \"Adult\"
+    else:
+        return \"Child\"
+```
+**Input Format**: An integer.
+**Output Format**: A string (\"Child\" or \"Adult\").
+**Constraints**: Age ≥ 0.
+**Example**:
+- Input: 20
+- Output: Adult',
+    'solution': 'def check_age(age: int) -> str:
+    if age < 18:
+        return \"Child\"
+    else:
+        return \"Adult\"',
+    'test_case_1': 'Input: 20 → Output: Adult',
+    'test_case_2': 'Input: 15 → Output: Child',
+    'test_case_3': 'Input: 18 → Output: Adult',
+    'test_case_4': 'Input: 0 → Output: Child',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Adult',
+    'Test Case 1 Status': 'PASSED',
+    'Compiler Output 2': 'Child',
+    'Test Case 2 Status': 'PASSED',
+    'Compiler Output 3': 'Adult',
+    'Test Case 3 Status': 'PASSED',
+    'Compiler Output 4': 'Child',
+    'Test Case 4 Status': 'PASSED',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 5
+if x > 3:
+    print(\"Yes\")
+else:
+    print(\"No\")
+```',
+    'solution': 'Yes',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"hello\"
+if len(s) > 4:
+    print(s + s)
+else:
+    print(s)
+```',
+    'solution': 'hellohello',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 10
+if x % 2 == 0 and x > 5:
+    print(\"Good\")
+else:
+    print(\"Bad\")
+```',
+    'solution': 'Good',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+a = \"cat\"
+b = \"dog\"
+if a < b:
+    print(a)
+else:
+    print(b)
+```',
+    'solution': 'cat',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 0
+if x > 0:
+    print(\"Positive\")
+elif x < 0:
+    print(\"Negative\")
+else:
+    print(\"Zero\")
+```',
+    'solution': 'Zero',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"hi\"
+if s == \"hi\":
+    print(s * 3)
+else:
+    print(s)
+```',
+    'solution': 'hihihi',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 7
+if not (x > 5):
+    print(\"Small\")
+else:
+    print(\"Large\")
+```',
+    'solution': 'Large',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 3
+y = 4
+if x > y:
+    print(x)
+elif y > x:
+    print(y)
+else:
+    print(0)
+```',
+    'solution': '4',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+s = \"abcd\"
+if len(s) < 5:
+    print(\"Short\")
+elif len(s) < 10:
+    print(\"Medium\")
+else:
+    print(\"Long\")
+```',
+    'solution': 'Short',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+questions.append({
+    'course_id': 'CSCI 102',
+    'language': 'Python',
+    'topic': 'Making Choices',
+    'description': 'Conditional Execution (string operations, Boolean, logical, branching, sorting)',
+    'question_type': 'Trace and Find Output',
+    'question': '**What is the output of the following code?**
+```python
+x = 6
+if x % 2 == 0 or x % 3 == 0:
+    print(\"Yes\")
+else:
+    print(\"No\")
+```',
+    'solution': 'Yes',
+    'test_case_1': 'nan',
+    'test_case_2': 'nan',
+    'test_case_3': 'nan',
+    'test_case_4': 'nan',
+    'status': 'Not Reviewed',
+    'comments': None,
+    'Compiler Output 1': 'Not applicable for this question type',
+    'Test Case 1 Status': 'N/A',
+    'Compiler Output 2': 'Not applicable for this question type',
+    'Test Case 2 Status': 'N/A',
+    'Compiler Output 3': 'Not applicable for this question type',
+    'Test Case 3 Status': 'N/A',
+    'Compiler Output 4': 'Not applicable for this question type',
+    'Test Case 4 Status': 'N/A',
+})
+
+# Write to CSV
+output_file = 'Making_Choices_20250524_112934.csv'
+print(f'Writing results to {output_file}...')
+
+# All columns to include in the CSV
+fieldnames = ['course_id', 'language', 'topic', 'description', 'question_type', 'question', 'solution', 'test_case_1', 'test_case_2', 'test_case_3', 'test_case_4', 'status', 'comments', 'Compiler Output 1', 'Test Case 1 Status', 'Compiler Output 2', 'Test Case 2 Status', 'Compiler Output 3', 'Test Case 3 Status', 'Compiler Output 4', 'Test Case 4 Status']
+
+with open(output_file, 'w', newline='', encoding='utf-8') as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+    writer.writeheader()
+    for question in questions:
+        # Create a row with only the desired fields
+        row = {field: question.get(field, '') for field in fieldnames}
+        writer.writerow(row)
+
+print(f'Successfully wrote 30 questions to Making_Choices_20250524_112934.csv')

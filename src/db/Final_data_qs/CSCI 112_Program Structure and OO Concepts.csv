@@ -1,0 +1,800 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Define a Time Class
+Description: Implement a `Time` class with private members for hour (0-23), minute (0-59), and second (0-59). Include a constructor that takes three integers and sets the members, validating the inputs (set to 0 if invalid). Provide public methods to set and get each member.
+Input Format: Three integers: hour, minute, second
+Output Format: None (modifies object state)
+Constraints: 0 ≤ hour ≤ 23, 0 ≤ minute ≤ 59, 0 ≤ second ≤ 59
+Example: Input: 12, 30, 45 → Creates a Time object with hour=12, minute=30, second=45","#include <iostream>
+
+class Time {
+private:
+    int hour;
+    int minute;
+    int second;
+public:
+    Time(int h, int m, int s) {
+        setHour(h);
+        setMinute(m);
+        setSecond(s);
+    }
+    void setHour(int h) {
+        hour = (h >= 0 && h <= 23) ? h : 0;
+    }
+    void setMinute(int m) {
+        minute = (m >= 0 && m <= 59) ? m : 0;
+    }
+    void setSecond(int s) {
+        second = (s >= 0 && s <= 59) ? s : 0;
+    }
+    int getHour() const { return hour; }
+    int getMinute() const { return minute; }
+    int getSecond() const { return second; }
+};
+
+int main() {
+    Time t(12, 30, 45);
+    std::cout << t.getHour() << "" "" << t.getMinute() << "" "" << t.getSecond() << std::endl;
+    return 0;
+}","Input: 12, 30, 45 → Output: 12 30 45","Input: 25, 60, 60 → Output: 0 0 0","Input: 0, 0, 0 → Output: 0 0 0","Input: 23, 59, 59 → Output: 23 59 59"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Rectangle Class with Constructors
+Description: Create a `Rectangle` class with private members for length and width. Include a default constructor that sets both to 1.0 and a parameterized constructor that takes two floats. Add public methods to calculate area and perimeter.
+Input Format: Two floats for parameterized constructor (length, width)
+Output Format: None (modifies object state)
+Constraints: length > 0, width > 0
+Example: Input: 3.0, 4.0 → Creates a Rectangle with length=3.0, width=4.0; area=12.0, perimeter=14.0","#include <iostream>
+
+class Rectangle {
+private:
+    float length;
+    float width;
+public:
+    Rectangle() : length(1.0), width(1.0) {}
+    Rectangle(float l, float w) : length(l > 0 ? l : 1.0), width(w > 0 ? w : 1.0) {}
+    float getArea() const { return length * width; }
+    float getPerimeter() const { return 2 * (length + width); }
+};
+
+int main() {
+    Rectangle r(3.0, 4.0);
+    std::cout << r.getArea() << "" "" << r.getPerimeter() << std::endl;
+    return 0;
+}",Default constructor → Output: 1.0 4.0,"Input: 3.0, 4.0 → Output: 12.0 14.0","Input: 5.5, 2.5 → Output: 13.75 16.0","Input: -1.0, 0.0 → Output: 1.0 4.0"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Car Class with Destructor
+Description: Implement a `Car` class with a private member for the model name (a dynamically allocated string). Include a constructor that takes a string and copies it, and a destructor to free the memory. Add a method to display the model.
+Input Format: A string for the model name
+Output Format: The model name
+Constraints: Model name is a valid string
+Example: Input: ""Toyota"" → Output: Toyota","#include <iostream>
+#include <cstring>
+
+class Car {
+private:
+    char* model;
+public:
+    Car(const char* m) {
+        model = new char[strlen(m) + 1];
+        strcpy(model, m);
+    }
+    ~Car() {
+        delete[] model;
+    }
+    void display() const {
+        std::cout << model << std::endl;
+    }
+};
+
+int main() {
+    Car c(""Toyota"");
+    c.display();
+    return 0;
+}","Input: ""Toyota"" → Output: Toyota","Input: ""BMW"" → Output: BMW","Input: ""Tesla"" → Output: Tesla","Input: ""Ford"" → Output: Ford"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Student Class with Default Arguments
+Description: Create a `Student` class with private members for name and GPA. Use a constructor that takes a string for name and an optional float for GPA (default 0.0). Add a method to display the student's information.
+Input Format: A string and an optional float (name, GPA)
+Output Format: Name and GPA as ""name GPA""
+Constraints: Name is a valid string, GPA >= 0.0
+Example: Input: ""Alice"", 3.5 → Output: Alice 3.5; Input: ""Bob"" → Output: Bob 0.0","#include <iostream>
+#include <string>
+
+class Student {
+private:
+    std::string name;
+    float gpa;
+public:
+    Student(std::string n, float g = 0.0) : name(n), gpa(g >= 0.0 ? g : 0.0) {}
+    void display() const {
+        std::cout << name << "" "" << gpa << std::endl;
+    }
+};
+
+int main() {
+    Student s(""Alice"", 3.5);
+    s.display();
+    return 0;
+}","Input: ""Alice"", 3.5 → Output: Alice 3.5","Input: ""Bob"" → Output: Bob 0.0","Input: ""Charlie"", 4.0 → Output: Charlie 4.0","Input: ""David"", -1.0 → Output: David 0.0"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Point Class
+Description: Define a `Point` class with private members for x and y coordinates. Include a constructor that takes two integers and methods to get and set the coordinates.
+Input Format: Two integers: x, y
+Output Format: Coordinates as ""x y""
+Constraints: None
+Example: Input: 3, 4 → Output: 3 4","#include <iostream>
+
+class Point {
+private:
+    int x;
+    int y;
+public:
+    Point(int a, int b) : x(a), y(b) {}
+    int getX() const { return x; }
+    int getY() const { return y; }
+    void setX(int a) { x = a; }
+    void setY(int b) { y = b; }
+};
+
+int main() {
+    Point p(3, 4);
+    std::cout << p.getX() << "" "" << p.getY() << std::endl;
+    return 0;
+}","Input: 3, 4 → Output: 3 4","Input: 0, 0 → Output: 0 0","Input: -1, 5 → Output: -1 5","Input: 10, -10 → Output: 10 -10"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Circle Class
+Description: Create a `Circle` class with private members for radius and center point. Use composition with the `Point` class. Include a constructor that takes a float for radius and two integers for the center coordinates.
+Input Format: Float radius, int x, int y
+Output Format: Radius and center as ""radius x y""
+Constraints: radius > 0
+Example: Input: 5.0, 0, 0 → Output: 5.0 0 0","#include <iostream>
+
+class Point {
+private:
+    int x;
+    int y;
+public:
+    Point(int a, int b) : x(a), y(b) {}
+    int getX() const { return x; }
+    int getY() const { return y; }
+};
+
+class Circle {
+private:
+    float radius;
+    Point center;
+public:
+    Circle(float r, int a, int b) : radius(r > 0 ? r : 1.0), center(a, b) {}
+    float getRadius() const { return radius; }
+    Point getCenter() const { return center; }
+};
+
+int main() {
+    Circle c(5.0, 0, 0);
+    std::cout << c.getRadius() << "" "" << c.getCenter().getX() << "" "" << c.getCenter().getY() << std::endl;
+    return 0;
+}","Input: 5.0, 0, 0 → Output: 5.0 0 0","Input: 2.5, 1, 1 → Output: 2.5 1 1","Input: 0.0, -1, -1 → Output: 1.0 -1 -1","Input: 10.0, 5, 5 → Output: 10.0 5 5"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Employee Class
+Description: Implement an `Employee` class with private members for name and salary. Include a constructor that takes a string and a float, and a method to give a raise by a percentage.
+Input Format: String name, float salary, float percent
+Output Format: Salary after raise
+Constraints: salary >= 0, percent >= 0
+Example: Input: ""John"", 50000.0, 10 → Output: 55000.0","#include <iostream>
+#include <string>
+
+class Employee {
+private:
+    std::string name;
+    float salary;
+public:
+    Employee(std::string n, float s) : name(n), salary(s >= 0 ? s : 0) {}
+    void giveRaise(float percent) {
+        if (percent >= 0) salary += salary * (percent / 100.0);
+    }
+    float getSalary() const { return salary; }
+};
+
+int main() {
+    Employee e(""John"", 50000.0);
+    e.giveRaise(10);
+    std::cout << e.getSalary() << std::endl;
+    return 0;
+}","Input: ""John"", 50000.0, 10 → Output: 55000.0","Input: ""Jane"", 60000.0, 5 → Output: 63000.0","Input: ""Doe"", -1000.0, 10 → Output: 0.0","Input: ""Smith"", 100000.0, 0 → Output: 100000.0"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Date Class
+Description: Create a `Date` class with private members for day, month, and year. Include a constructor that takes three integers and validates them (day between 1 and 30, month between 1 and 12). Provide a method to display the date.
+Input Format: Three integers: day, month, year
+Output Format: Date as ""day/month/year""
+Constraints: 1 ≤ day ≤ 30, 1 ≤ month ≤ 12, year > 0
+Example: Input: 15, 6, 2023 → Output: 15/6/2023","#include <iostream>
+
+class Date {
+private:
+    int day;
+    int month;
+    int year;
+public:
+    Date(int d, int m, int y) {
+        setDay(d);
+        setMonth(m);
+        setYear(y);
+    }
+    void setDay(int d) {
+        day = (d >= 1 && d <= 30) ? d : 1;
+    }
+    void setMonth(int m) {
+        month = (m >= 1 && m <= 12) ? m : 1;
+    }
+    void setYear(int y) {
+        year = (y > 0) ? y : 2000;
+    }
+    void display() const {
+        std::cout << day << ""/"" << month << ""/"" << year << std::endl;
+    }
+};
+
+int main() {
+    Date d(15, 6, 2023);
+    d.display();
+    return 0;
+}","Input: 15, 6, 2023 → Output: 15/6/2023","Input: 0, 13, 0 → Output: 1/1/2000","Input: 30, 12, 2024 → Output: 30/12/2024","Input: 1, 1, 2025 → Output: 1/1/2025"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Book Class
+Description: Define a `Book` class with private members for title, author, and publication year. Include a constructor that takes three parameters and a method to display the book's information.
+Input Format: String title, string author, int year
+Output Format: Information as ""title author year""
+Constraints: year > 0
+Example: Input: ""1984"", ""Orwell"", 1949 → Output: 1984 Orwell 1949","#include <iostream>
+#include <string>
+
+class Book {
+private:
+    std::string title;
+    std::string author;
+    int year;
+public:
+    Book(std::string t, std::string a, int y) : title(t), author(a), year(y > 0 ? y : 2000) {}
+    void display() const {
+        std::cout << title << "" "" << author << "" "" << year << std::endl;
+    }
+};
+
+int main() {
+    Book b(""1984"", ""Orwell"", 1949);
+    b.display();
+    return 0;
+}","Input: ""1984"", ""Orwell"", 1949 → Output: 1984 Orwell 1949","Input: ""To Kill a Mockingbird"", ""Lee"", 1960 → Output: To Kill a Mockingbird Lee 1960","Input: ""The Great Gatsby"", ""Fitzgerald"", 0 → Output: The Great Gatsby Fitzgerald 2000","Input: ""Pride and Prejudice"", ""Austen"", 1813 → Output: Pride and Prejudice Austen 1813"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Complete Code,"Title: Counter Class with Destructor
+Description: Implement a `Counter` class that tracks the number of instances created using a static member. Include a constructor to increment the count, a destructor to decrement it, and a method to get the count.
+Input Format: Integer n (number of instances to create)
+Output Format: The count after operations
+Constraints: n >= 0
+Example: Input: 3 → Output: 3","#include <iostream>
+
+class Counter {
+private:
+    static int count;
+public:
+    Counter() { count++; }
+    ~Counter() { count--; }
+    static int getCount() { return count; }
+};
+int Counter::count = 0;
+
+int main() {
+    Counter c1, c2, c3;
+    std::cout << Counter::getCount() << std::endl;
+    return 0;
+}",Input: 1 → Output: 1,Input: 3 → Output: 3,Input: 2 → Output: 2,Input: 0 → Output: 0
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Person` class has a constructor that doesn't initialize all members, leading to undefined behavior. Fix the code.
+Buggy Code:
+#include <iostream>
+#include <string>
+
+class Person {
+private:
+    std::string name;
+    int age;
+public:
+    Person(std::string n) : name(n) {}
+    void display() const {
+        std::cout << name << "" "" << age << std::endl;
+    }
+};
+
+int main() {
+    Person p(""Alice"");
+    p.display();
+    return 0;
+}
+Input Format: String name
+Output Format: Name and age as ""name age""
+Example: Input: ""Alice"" → Output: Alice 0","#include <iostream>
+#include <string>
+
+class Person {
+private:
+    std::string name;
+    int age;
+public:
+    Person(std::string n) : name(n), age(0) {}
+    void display() const {
+        std::cout << name << "" "" << age << std::endl;
+    }
+};
+
+int main() {
+    Person p(""Alice"");
+    p.display();
+    return 0;
+}","Input: ""Alice"" → Output: Alice 0","Input: ""Bob"" → Output: Bob 0","Input: ""Charlie"" → Output: Charlie 0","Input: ""David"" → Output: David 0"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `BankAccount` class attempts to access private members directly in `main`, which is not allowed. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class BankAccount {
+private:
+    double balance;
+public:
+    BankAccount(double b) : balance(b) {}
+    double getBalance() const { return balance; }
+};
+
+int main() {
+    BankAccount account(100.0);
+    std::cout << account.balance << std::endl;
+    return 0;
+}
+Input Format: Double balance
+Output Format: The balance
+Example: Input: 100.0 → Output: 100.0","#include <iostream>
+
+class BankAccount {
+private:
+    double balance;
+public:
+    BankAccount(double b) : balance(b) {}
+    double getBalance() const { return balance; }
+};
+
+int main() {
+    BankAccount account(100.0);
+    std::cout << account.getBalance() << std::endl;
+    return 0;
+}",Input: 100.0 → Output: 100.0,Input: 50.5 → Output: 50.5,Input: 0.0 → Output: 0.0,Input: 200.75 → Output: 200.75
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `StringHolder` class allocates memory but doesn't free it in the destructor. Fix the code.
+Buggy Code:
+#include <iostream>
+#include <cstring>
+
+class StringHolder {
+private:
+    char* str;
+public:
+    StringHolder(const char* s) {
+        str = new char[strlen(s) + 1];
+        strcpy(str, s);
+    }
+    void display() const { std::cout << str << std::endl; }
+};
+
+int main() {
+    StringHolder sh(""Hello"");
+    sh.display();
+    return 0;
+}
+Input Format: String s
+Output Format: The string
+Example: Input: ""Hello"" → Output: Hello","#include <iostream>
+#include <cstring>
+
+class StringHolder {
+private:
+    char* str;
+public:
+    StringHolder(const char* s) {
+        str = new char[strlen(s) + 1];
+        strcpy(str, s);
+    }
+    ~StringHolder() {
+        delete[] str;
+    }
+    void display() const { std::cout << str << std::endl; }
+};
+
+int main() {
+    StringHolder sh(""Hello"");
+    sh.display();
+    return 0;
+}","Input: ""Hello"" → Output: Hello","Input: ""World"" → Output: World","Input: ""C++"" → Output: C++","Input: ""Test"" → Output: Test"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Temperature` class has a constructor with default arguments used incorrectly, leading to ambiguity. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Temperature {
+private:
+    float value;
+public:
+    Temperature(float v = 0.0, bool isCelsius = true) : value(v) {}
+    float getValue() const { return value; }
+};
+
+int main() {
+    Temperature t(100);
+    std::cout << t.getValue() << std::endl;
+    return 0;
+}
+Input Format: Float value, bool isCelsius
+Output Format: The value
+Example: Input: 100, true → Output: 100","#include <iostream>
+
+class Temperature {
+private:
+    float value;
+    bool isCelsius;
+public:
+    Temperature(float v, bool c = true) : value(v), isCelsius(c) {}
+    float getValue() const { return value; }
+};
+
+int main() {
+    Temperature t(100, true);
+    std::cout << t.getValue() << std::endl;
+    return 0;
+}","Input: 100, true → Output: 100","Input: 32, false → Output: 32","Input: 0, true → Output: 0","Input: -10, false → Output: -10"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Shape` class has a constructor overloading error causing ambiguity. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Shape {
+public:
+    Shape(int a) { std::cout << a << std::endl; }
+    Shape(float b) { std::cout << b << std::endl; }
+};
+
+int main() {
+    Shape s(5);
+    return 0;
+}
+Input Format: Integer or float
+Output Format: The value
+Example: Input: 5 → Output: 5","#include <iostream>
+
+class Shape {
+public:
+    Shape(int a) { std::cout << a << std::endl; }
+    Shape(float b) { std::cout << b << std::endl; }
+};
+
+int main() {
+    Shape s(static_cast<int>(5));
+    return 0;
+}",Input: 5 (int) → Output: 5,Input: 5.0f → Output: 5,Input: 0 (int) → Output: 0,Input: 3.14f → Output: 3.14
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Logger` class has a member function that tries to access a static member incorrectly. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Logger {
+private:
+    static int count;
+public:
+    void log() {
+        std::cout << count << std::endl;
+    }
+};
+int Logger::count = 0;
+
+int main() {
+    Logger l;
+    l.log();
+    return 0;
+}
+Input Format: None
+Output Format: The count
+Example: Output: 0","#include <iostream>
+
+class Logger {
+private:
+    static int count;
+public:
+    void log() {
+        std::cout << Logger::count << std::endl;
+    }
+};
+int Logger::count = 0;
+
+int main() {
+    Logger l;
+    l.log();
+    return 0;
+}",Output: 0,Output: 0,Output: 0,Output: 0
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Immutable` class has a method that should be const but isn't. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Immutable {
+private:
+    int value;
+public:
+    Immutable(int v) : value(v) {}
+    int getValue() { return value; }
+};
+
+int main() {
+    const Immutable im(10);
+    std::cout << im.getValue() << std::endl;
+    return 0;
+}
+Input Format: Integer value
+Output Format: The value
+Example: Input: 10 → Output: 10","#include <iostream>
+
+class Immutable {
+private:
+    int value;
+public:
+    Immutable(int v) : value(v) {}
+    int getValue() const { return value; }
+};
+
+int main() {
+    const Immutable im(10);
+    std::cout << im.getValue() << std::endl;
+    return 0;
+}",Input: 10 → Output: 10,Input: 5 → Output: 5,Input: -1 → Output: -1,Input: 100 → Output: 100
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Resource` class returns a reference to a local variable. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Resource {
+public:
+    int& getValue() {
+        int val = 42;
+        return val;
+    }
+};
+
+int main() {
+    Resource r;
+    int& v = r.getValue();
+    std::cout << v << std::endl;
+    return 0;
+}
+Input Format: None
+Output Format: The value
+Example: Output: 42","#include <iostream>
+
+class Resource {
+private:
+    int val;
+public:
+    Resource() : val(42) {}
+    int& getValue() { return val; }
+};
+
+int main() {
+    Resource r;
+    int& v = r.getValue();
+    std::cout << v << std::endl;
+    return 0;
+}",Output: 42,Output: 42,Output: 42,Output: 42
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Counter` class uses a static member incorrectly without initialization. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Counter {
+public:
+    static int count;
+    Counter() { count++; }
+};
+
+int main() {
+    Counter c1, c2;
+    std::cout << Counter::count << std::endl;
+    return 0;
+}
+Input Format: None
+Output Format: The count
+Example: Output: 2","#include <iostream>
+
+class Counter {
+public:
+    static int count;
+    Counter() { count++; }
+};
+int Counter::count = 0;
+
+int main() {
+    Counter c1, c2;
+    std::cout << Counter::count << std::endl;
+    return 0;
+}",Output: 2,Output: 2,Output: 2,Output: 2
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Debug and Correct,"Description: The following `Timer` class has a destructor that doesn't properly clean up resources. Fix the code.
+Buggy Code:
+#include <iostream>
+
+class Timer {
+private:
+    int* data;
+public:
+    Timer() { data = new int[10]; }
+    ~Timer() {}
+};
+
+int main() {
+    Timer t;
+    return 0;
+}
+Input Format: None
+Output Format: None
+Example: No output, but should free memory","#include <iostream>
+
+class Timer {
+private:
+    int* data;
+public:
+    Timer() { data = new int[10]; }
+    ~Timer() { delete[] data; }
+};
+
+int main() {
+    Timer t;
+    return 0;
+}","No output, memory freed","No output, memory freed","No output, memory freed","No output, memory freed"
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class MyClass {
+public:
+    MyClass() { std::cout << ""Constructor called"" << std::endl; }
+    ~MyClass() { std::cout << ""Destructor called"" << std::endl; }
+};
+
+int main() {
+    MyClass obj;
+    return 0;
+}
+Prompt: What is the output of the following code?","Constructor called
+Destructor called",None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class Box {
+public:
+    Box() { std::cout << ""Default constructor"" << std::endl; }
+};
+
+int main() {
+    Box b;
+    return 0;
+}
+Prompt: What is the output of the following code?",Default constructor,None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class Data {
+private:
+    int value;
+public:
+    Data(int v) : value(v) {}
+    int getValue() const { return value; }
+};
+
+int main() {
+    Data d(10);
+    std::cout << d.getValue() << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",10,None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class StaticCounter {
+private:
+    static int count;
+public:
+    StaticCounter() { count++; }
+    static int getCount() { return count; }
+};
+int StaticCounter::count = 0;
+
+int main() {
+    StaticCounter sc1, sc2;
+    std::cout << StaticCounter::getCount() << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",2,None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class Logger {
+public:
+    Logger() { std::cout << ""Logger created"" << std::endl; }
+    ~Logger() { std::cout << ""Logger destroyed"" << std::endl; }
+};
+Logger globalLogger;
+
+int main() {
+    Logger localLogger;
+    return 0;
+}
+Prompt: What is the output of the following code?","Logger created
+Logger created
+Logger destroyed
+Logger destroyed",None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class ValueHolder {
+private:
+    int value;
+public:
+    ValueHolder(int v = 0) : value(v) { std::cout << ""Value: "" << value << std::endl; }
+};
+
+int main() {
+    ValueHolder v1;
+    ValueHolder v2(5);
+    return 0;
+}
+Prompt: What is the output of the following code?","Value: 0
+Value: 5",None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class Printer {
+public:
+    void print() const { std::cout << ""Printing"" << std::endl; }
+};
+
+int main() {
+    const Printer p;
+    p.print();
+    return 0;
+}
+Prompt: What is the output of the following code?",Printing,None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class Demo {
+public:
+    Demo() { std::cout << ""Demo constructor"" << std::endl; }
+    ~Demo() { std::cout << ""Demo destructor"" << std::endl; }
+};
+
+void func() {
+    Demo d;
+}
+
+int main() {
+    func();
+    return 0;
+}
+Prompt: What is the output of the following code?","Demo constructor
+Demo destructor",None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class AccessDemo {
+private:
+    int privateVar;
+public:
+    AccessDemo(int v) : privateVar(v) {}
+    int getPrivateVar() const { return privateVar; }
+};
+
+int main() {
+    AccessDemo ad(42);
+    std::cout << ad.getPrivateVar() << std::endl;
+    return 0;
+}
+Prompt: What is the output of the following code?",42,None,None,None,None
+CSCI 112,C++,Lecture 13: C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",Trace and Find Output,"Code Snippet:
+#include <iostream>
+
+class DefaultArgDemo {
+public:
+    DefaultArgDemo(int a = 1, int b = 2) { std::cout << a << "" "" << b << std::endl; }
+};
+
+int main() {
+    DefaultArgDemo d1;
+    DefaultArgDemo d2(3);
+    DefaultArgDemo d3(4, 5);
+    return 0;
+}
+Prompt: What is the output of the following code?","1 2
+3 2
+4 5",None,None,None,None

@@ -1,0 +1,6638 @@
+[
+  {
+    "id": 391,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "\"olleh\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"olleh\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "\"a\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"a\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Python\"",
+        "expected": "\"nohtyP\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"nohtyP\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\", \"l\"",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\", \"p\"",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\", \"a\"",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"aaa\", \"a\"",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"abc\"",
+        "expected": "\"bcd\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"bcd\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"xyz\"",
+        "expected": "\"yza\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"yza\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "\"b\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"b\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"2 + 3\"",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"10 - 4\"",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"3 * 4\"",
+        "expected": "12",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"8 / 2\"",
+        "expected": "4.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 395,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"WORLD\"",
+        "expected": "\"World\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"World\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "\"A\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"A\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 396,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "\"ell\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"ell\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\"",
+        "expected": "\"ytho\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"ytho\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"ab\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"testcase\"",
+        "expected": "\"estcas\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"estcas\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\", 2",
+        "expected": "\"hhll\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hhll\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", 3",
+        "expected": "\"aaa\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"aaa\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\", 0",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"test\", 1",
+        "expected": "\"tt\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"tt\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 398,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"Hello\"",
+        "expected": "\"hELLO\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hELLO\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"WORLD\"",
+        "expected": "\"world\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"world\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a1B\"",
+        "expected": "\"A1b\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"A1b\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"apple\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Hello\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Egg\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"3.14\"",
+        "expected": "3.14",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3.14"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"0.0\"",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"-5.2\"",
+        "expected": "-5.2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-5.2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"10\"",
+        "expected": "10.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "\"olleh\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"olleh\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "\"a\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"a\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Python\"",
+        "expected": "\"nohtyP\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"nohtyP\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\", \"world\"",
+        "expected": "\"hello-world\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hello-world\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"b\"",
+        "expected": "\"a-b\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"a-b\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\", \"code\"",
+        "expected": "\"python-code\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"python-code\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\", \"test\"",
+        "expected": "\"-test\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"-test\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\"",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "\"HELLO\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"HELLO\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"World\"",
+        "expected": "\"WORLD\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"WORLD\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a1b\"",
+        "expected": "\"A1B\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"A1B\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\", \"h\"",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"hello\", \"l\"",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abc\", \"d\"",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\", \"a\"",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"aaa\"",
+        "expected": "\"bbb\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"bbb\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abc\"",
+        "expected": "\"bbc\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"bbc\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"xyz\"",
+        "expected": "\"xyz\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"xyz\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"  hello  \"",
+        "expected": "\"hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "\"a\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"a\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"   \"",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\" hello world \"",
+        "expected": "\"hello world\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hello world\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"2 + 3\"",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"10 - 4\"",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"3 * 2\"",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"8 / 4\"",
+        "expected": "2.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "104",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "104"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "97",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "97"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Z\"",
+        "expected": "90",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "90"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"python\"",
+        "expected": "112",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "112"
+        }
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hi\", 3",
+        "expected": "\"hihihi\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"hihihi\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", 0",
+        "expected": "\"\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"xyz\", 2",
+        "expected": "\"xyzxyz\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"xyzxyz\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"test\", 1",
+        "expected": "\"test\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"test\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 411,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 412,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 413,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 414,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 415,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 416,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 417,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 418,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 419,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 420,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 421,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3, 4]",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 3, 5]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2, 4, 6]",
+        "expected": "12",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12"
+        }
+      }
+    ]
+  },
+  {
+    "id": 422,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "(1, 2, 3)",
+        "expected": "(3, 2, 1)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(3, 2, 1)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "()",
+        "expected": "()",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "()"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(1,)",
+        "expected": "(1,)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1,)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(4, 5, 6, 7)",
+        "expected": "(7, 6, 5, 4)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(7, 6, 5, 4)"
+        }
+      }
+    ]
+  },
+  {
+    "id": 423,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1, \"b\": 2}, \"a\"",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1, \"b\": 2}, \"c\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{}, \"a\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"x\": 10}, \"x\"",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 424,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{1, 2, 3}, {2, 3, 4}",
+        "expected": "{2, 3}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{2, 3}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1, 2}, {3, 4}",
+        "expected": "set()",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "set()"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "set(), {1, 2}",
+        "expected": "set()",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "set()"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1, 2, 3}, {1, 2, 3}",
+        "expected": "{1, 2, 3}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{1, 2, 3}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 425,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\", \"c\", \"d\"], 1, 3",
+        "expected": "[\"b\", \"c\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"b\", \"c\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3], 0, 1",
+        "expected": "[1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[5, 6, 7, 8], 2, 4",
+        "expected": "[7, 8]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[7, 8]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"x\"], 0, 1",
+        "expected": "[\"x\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"x\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 426,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{}, \"name\", \"Alice\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"age\": 25}, \"name\", \"Bob\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1}, \"b\", 2",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"x\": 10}, \"x\", 20",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 427,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 2, 3]",
+        "expected": "[1, 2, 3]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2, 3]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 1, 1]",
+        "expected": "[1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\", \"a\"]",
+        "expected": "[\"a\", \"b\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"a\", \"b\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 428,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "(1, 2), (3, 4)",
+        "expected": "(1, 2, 3, 4)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1, 2, 3, 4)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(), (1,)",
+        "expected": "(1,)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1,)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(1, 2, 3), ()",
+        "expected": "(1, 2, 3)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1, 2, 3)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(\"a\",), (\"b\", \"c\")",
+        "expected": "(\"a\", \"b\", \"c\")",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(\"a\", \"b\", \"c\")"
+        }
+      }
+    ]
+  },
+  {
+    "id": 429,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{1, 2, 3}, {2, 3, 4}",
+        "expected": "{1}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{1}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1, 2}, {3, 4}",
+        "expected": "{1, 2}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{1, 2}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "set(), {1, 2}",
+        "expected": "set()",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "set()"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1, 2, 3}, {1, 2, 3}",
+        "expected": "set()",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "set()"
+        }
+      }
+    ]
+  },
+  {
+    "id": 430,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 2, 3]",
+        "expected": "{1: 1, 2: 2, 3: 1}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{1: 1, 2: 2, 3: 1}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "{}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"a\"]",
+        "expected": "{\"a\": 2}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{\"a\": 2}"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 1, 1]",
+        "expected": "{1: 3}",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "{1: 3}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 431,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "(1, 2), 3",
+        "expected": "(1, 2, 3)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1, 2, 3)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(), 1",
+        "expected": "(1,)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1,)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(4, 5), 6",
+        "expected": "(4, 5, 6)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(4, 5, 6)"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(1,), 2",
+        "expected": "(1, 2)",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "(1, 2)"
+        }
+      }
+    ]
+  },
+  {
+    "id": 432,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1, \"b\": 2}, \"a\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1, \"b\": 2}, \"c\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{}, \"a\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"x\": 10}, \"x\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 433,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], 3",
+        "expected": "[1, 2, 3]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2, 3]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], 1",
+        "expected": "[1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\"], \"b\"",
+        "expected": "[\"a\", \"b\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"a\", \"b\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3], 4",
+        "expected": "[1, 2, 3, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2, 3, 4]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 434,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{1, 2}, 3",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "set(), 1",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1, 2}, 2",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\"}, \"b\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 435,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1}, \"b\", 2",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{}, \"x\", 10",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"name\": \"Alice\"}, \"age\", 25",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1}, \"a\", 2",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 436,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3], 2",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2], 3",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], 1",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\"], \"a\"",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 437,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{1, 2, 3}",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "set()",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"a\", \"b\"}",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1}",
+        "expected": "None",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "None"
+        }
+      }
+    ]
+  },
+  {
+    "id": 438,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "(1, 2, 3), 2",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(1, 2, 3), 4",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(), 1",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "(\"a\", \"b\"), \"b\"",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": 439,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "{\"a\": 1, \"b\": 2}",
+        "expected": "[\"a\", \"b\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"a\", \"b\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{}",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{\"x\": 10}",
+        "expected": "[\"x\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"x\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "{1: \"a\", 2: \"b\"}",
+        "expected": "[1, 2]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[5]",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2, 4, 6]",
+        "expected": "12",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12"
+        }
+      }
+    ]
+  },
+  {
+    "id": 441,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 442,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 443,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 444,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 445,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 446,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 447,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 448,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 449,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 450,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 451,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 4",
+        "expected": "7",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "7"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, 5",
+        "expected": "4",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10, -10",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 452,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "2, 3",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4, -4",
+        "expected": "-16",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-16"
+        }
+      }
+    ]
+  },
+  {
+    "id": 453,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"es\"",
+        "expected": "\"Hola\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hola\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"fr\"",
+        "expected": "\"Bonjour\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Bonjour\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"en\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"xx\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 454,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "7"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 455,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"Hello\", \"World\"",
+        "expected": "\"HelloWorld\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"HelloWorld\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\", \"test\"",
+        "expected": "\"test\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"test\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"\"",
+        "expected": "\"a\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"a\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"py\", \"thon\"",
+        "expected": "\"python\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"python\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 456,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "16",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "16"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-3",
+        "expected": "9",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "9"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": 457,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "lambda x: x + 1, 5",
+        "expected": "7",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "7"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x * 2, 3",
+        "expected": "12",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x + 1, 0",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x * 2, -1",
+        "expected": "4",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": 458,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-5",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 459,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "-5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-3",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "-10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 460,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"World\"",
+        "expected": "\"HelloWorld\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"HelloWorld\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Test\"",
+        "expected": "\"HelloTest\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"HelloTest\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"123\"",
+        "expected": "\"Hello123\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello123\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 461,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "2, 3",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, 1",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 5",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 462,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "PASSED",
+        "input": "1",
+        "expected": "11",
+        "actual": "11",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "12",
+        "actual": "11",
+        "error": "",
+        "difference": {
+          "Your Output": "11",
+          "Expected Output": "12"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-5",
+        "expected": "5",
+        "actual": "11",
+        "error": "",
+        "difference": {
+          "Your Output": "11",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "10",
+        "actual": "11",
+        "error": "",
+        "difference": {
+          "Your Output": "11",
+          "Expected Output": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 463,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 4",
+        "expected": "12",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2, 2",
+        "expected": "4",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": 464,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"Hi\", \"There\"",
+        "expected": "\"HiThere\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"HiThere\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\", \"x\"",
+        "expected": "\"x\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"x\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"b\"",
+        "expected": "\"ab\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"ab\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Test\", \"\"",
+        "expected": "\"Test\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Test\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 465,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "lambda x: x + 1, 5",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x * 2, 3",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x + 1, 0",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "lambda x: x * 2, -1",
+        "expected": "-2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 466,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "9",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "9"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2",
+        "expected": "4",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "25",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "25"
+        }
+      }
+    ]
+  },
+  {
+    "id": 467,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"es\"",
+        "expected": "\"Hola\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hola\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"en\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"fr\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"Hello\"",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "\"Hello\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 468,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "7"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 469,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-5",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 470,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"There\"",
+        "expected": "\"HiThere\"",
+        "actual": "HiThere",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere",
+          "Expected Output": "\"HiThere\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"\"",
+        "expected": "\"Hi\"",
+        "actual": "HiThere",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere",
+          "Expected Output": "\"Hi\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"Test\"",
+        "expected": "\"HiTest\"",
+        "actual": "HiThere",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere",
+          "Expected Output": "\"HiTest\""
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"123\"",
+        "expected": "\"Hi123\"",
+        "actual": "HiThere",
+        "error": "",
+        "difference": {
+          "Your Output": "HiThere",
+          "Expected Output": "\"Hi123\""
+        }
+      }
+    ]
+  },
+  {
+    "id": 471,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 472,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 473,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 474,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 475,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 476,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 477,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 478,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 479,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 480,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 481,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "9",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "9"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "7",
+        "expected": "16",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "16"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "25",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "25"
+        }
+      }
+    ]
+  },
+  {
+    "id": 482,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3, 4, 5, 6]",
+        "expected": "[1, 3, 5]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 3, 5]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2, 4, 6]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 3, 5]",
+        "expected": "[1, 3, 5]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 3, 5]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 483,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1.3, 2.0, -1, \"5\", 6.43]",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1.0]",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 484,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], 3",
+        "expected": "[1, 2, 1, 2, 1, 2]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2, 1, 2, 1, 2]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[3], 2",
+        "expected": "[3, 3]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[3, 3]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], 5",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2], 0",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 485,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "13",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "8",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 486,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], [3, 4]",
+        "expected": "[3, 4, 6, 8]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[3, 4, 6, 8]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2], [1, 2]",
+        "expected": "[2, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[2, 4]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], [5, 6]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 3], [0]",
+        "expected": "[0, 0]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[0, 0]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 487,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[2, 4, 6]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[2, 4, 6]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[0]",
+        "expected": "[0]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[0]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[-1, 1]",
+        "expected": "[-2, 2]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[-2, 2]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 488,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[9, 41, 12, 3, 74, 15], 20",
+        "expected": "[41, 74]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[41, 74]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3], 5",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[10], 5",
+        "expected": "[10]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[10]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], 0",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 489,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\", \"c\"]",
+        "expected": "[\"c\", \"b\", \"a\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"c\", \"b\", \"a\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"x\"]",
+        "expected": "[\"x\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"x\"]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"hi\", \"there\"]",
+        "expected": "[\"there\", \"hi\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"there\", \"hi\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 490,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, [2, 3], 4]",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[[1, 2], [3]]",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[5]",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 491,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "6"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[0, 0]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[-1, 1]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 492,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[10, 20, 30]",
+        "expected": "10\n20\n30",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10\n20\n30"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1]",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "[]",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\", \"b\"]",
+        "expected": "a\nb",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "a\nb"
+        }
+      }
+    ]
+  },
+  {
+    "id": 493,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2], [3, 4]",
+        "expected": "[1, 2, 3, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2, 3, 4]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], [5]",
+        "expected": "[5]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[5]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[6], []",
+        "expected": "[6]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[6]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[\"a\"], [\"b\"]",
+        "expected": "[\"a\", \"b\"]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[\"a\", \"b\"]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 494,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "*\n**\n***",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "*\n**\n***"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "*",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "*"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "*\n**",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "*\n**"
+        }
+      }
+    ]
+  },
+  {
+    "id": 495,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3, 4]",
+        "expected": "[3, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[3, 4]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1, 2]",
+        "expected": "[1, 2]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[5]",
+        "expected": "[5]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[5]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[0, 1, 2]",
+        "expected": "[1, 2]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1, 2]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 496,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "[0, 1, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[0, 1, 4]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "[0]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[0]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "[0, 1, 4, 9]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[0, 1, 4, 9]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 497,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 1, 3], 1",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[2, 2], 2",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1], 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[], 5",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 498,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "1\n2\n3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1\n2\n3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "0",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "2",
+        "expected": "1\n2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1\n2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 499,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[3, 2, 1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[3, 2, 1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[1]",
+        "expected": "[1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[4, 5]",
+        "expected": "[5, 4]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[5, 4]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 500,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "[1, 2, 3]",
+        "expected": "[2, 3]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[2, 3]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[5]",
+        "expected": "[]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[0, 1]",
+        "expected": "[1]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[1]"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "[9, 8, 7]",
+        "expected": "[8, 7]",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "[8, 7]"
+        }
+      }
+    ]
+  },
+  {
+    "id": 501,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 502,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 503,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 504,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 505,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 506,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 507,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 508,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 509,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 510,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 511,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "Positive",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Positive"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-3",
+        "expected": "Negative",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Negative"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "Zero",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Zero"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "Positive",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Positive"
+        }
+      }
+    ]
+  },
+  {
+    "id": 512,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hi\"",
+        "expected": "Short",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Short"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"hello\"",
+        "expected": "Medium",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Medium"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"programming\"",
+        "expected": "Long",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Long"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"cat\"",
+        "expected": "Short",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Short"
+        }
+      }
+    ]
+  },
+  {
+    "id": 513,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"b\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"e\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"z\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      }
+    ]
+  },
+  {
+    "id": 514,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4, 6",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3, 4",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2, 8",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 7",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 515,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"abc\", \"def\"",
+        "expected": "First",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "First"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"xyz\", \"xyz\"",
+        "expected": "Equal",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Equal"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"def\", \"abc\"",
+        "expected": "Second",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Second"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"b\"",
+        "expected": "First",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "First"
+        }
+      }
+    ]
+  },
+  {
+    "id": 516,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "Child",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Child"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "15",
+        "expected": "Teen",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Teen"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "18",
+        "expected": "Adult",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Adult"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "Child",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Child"
+        }
+      }
+    ]
+  },
+  {
+    "id": 517,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hi\", 2",
+        "expected": "hihi",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "hihi"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"hi\", 3",
+        "expected": "hi",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "hi"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "\"a\", 0",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "\"test\", 4",
+        "expected": "testtesttesttest",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "testtesttesttest"
+        }
+      }
+    ]
+  },
+  {
+    "id": 518,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 5, 2",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10, 10, 5",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, -2, -3",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 5, 2",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": 519,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "6",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "12",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 520,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"abc\", \"abc\"",
+        "expected": "abcabc",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "abcabc"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "\"abc\", \"def\"",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "\"x\", \"x\"",
+        "expected": "xx",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "xx"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "\"hi\", \"hello\"",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      }
+    ]
+  },
+  {
+    "id": 521,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-5",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 522,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"hi\", \"hi\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"hi\", \"hello\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"a\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abc\", \"def\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      }
+    ]
+  },
+  {
+    "id": 523,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 524,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"abcd\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abc\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abcde\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 525,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "6",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 526,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"abc\", \"def\"",
+        "expected": "abcdef",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "abcdef"
+        }
+      },
+      {
+        "status": "PASSED",
+        "input": "\"hi\", \"hello\"",
+        "expected": "",
+        "actual": "No expected output to compare against",
+        "error": "",
+        "difference": {}
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\", \"b\"",
+        "expected": "ab",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "ab"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"abcd\", \"efgh\"",
+        "expected": "abcdefgh",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "abcdefgh"
+        }
+      }
+    ]
+  },
+  {
+    "id": 527,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      }
+    ]
+  },
+  {
+    "id": 528,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10, 2",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 529,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "\"b\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"a\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"e\"",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "\"z\"",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 530,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "20",
+        "expected": "Adult",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Adult"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "15",
+        "expected": "Child",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Child"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "18",
+        "expected": "Adult",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Adult"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "Child",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "Child"
+        }
+      }
+    ]
+  },
+  {
+    "id": 531,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 532,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 533,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 534,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 535,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 536,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 537,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 538,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 539,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 540,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 541,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1.0",
+        "expected": "3.14159",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3.14159"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2.0",
+        "expected": "12.56636",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "12.56636"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3.5",
+        "expected": "38.48451",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "38.48451"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5.0",
+        "expected": "78.53981",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "78.53981"
+        }
+      }
+    ]
+  },
+  {
+    "id": 542,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "0.0",
+        "expected": "32.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "32.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "100.0",
+        "expected": "212.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "212.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-40.0",
+        "expected": "-40.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-40.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "37.0",
+        "expected": "98.6",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "98.6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 543,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1000.0, 5.0, 2.0",
+        "expected": "100.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "100.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "500.0, 3.5, 1.0",
+        "expected": "17.5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "17.5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2000.0, 4.0, 3.0",
+        "expected": "240.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "240.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1500.0, 2.5, 2.5",
+        "expected": "93.75",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "93.75"
+        }
+      }
+    ]
+  },
+  {
+    "id": 544,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "2, 3",
+        "expected": "8",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "8"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 0",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3, 2",
+        "expected": "9",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "9"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10, 1",
+        "expected": "10",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": 545,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1.0, 2.0, 3.0",
+        "expected": "2.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0.0, 0.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1.0, 1.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4.5, 5.5, 6.5",
+        "expected": "5.5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": 546,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "70.0, 1.75",
+        "expected": "22.85714",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "22.85714"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "50.0, 1.60",
+        "expected": "19.53125",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "19.53125"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "85.0, 1.80",
+        "expected": "26.23457",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "26.23457"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "100.0, 2.00",
+        "expected": "25.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "25.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 547,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1.0, -3.0, 2.0",
+        "expected": "2.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2.0, -4.0, -6.0",
+        "expected": "3.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1.0, -4.0, 4.0",
+        "expected": "2.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3.0, 6.0, -9.0",
+        "expected": "1.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 548,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "0.0, 0.0, 3.0, 4.0",
+        "expected": "5.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1.0, 2.0, 1.0, 2.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1.0, -1.0, 1.0, 1.0",
+        "expected": "2.82843",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.82843"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5.0, 12.0, 8.0, 15.0",
+        "expected": "4.24264",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4.24264"
+        }
+      }
+    ]
+  },
+  {
+    "id": 549,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1.0",
+        "expected": "4.18879",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4.18879"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "2.0",
+        "expected": "33.51029",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "33.51029"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3.0",
+        "expected": "113.09724",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "113.09724"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5.0",
+        "expected": "523.59878",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "523.59878"
+        }
+      }
+    ]
+  },
+  {
+    "id": 550,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3661",
+        "expected": "1, 1, 1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1, 1, 1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "0, 0, 0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0, 0, 0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "59",
+        "expected": "0, 0, 59",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0, 0, 59"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3600",
+        "expected": "1, 0, 0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1, 0, 0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 551,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4.0, 5.0",
+        "expected": "20.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "20.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "3.5, 2.0",
+        "expected": "7.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "7.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10.0, 10.0",
+        "expected": "100.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "100.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 552,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "32.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "212.0",
+        "expected": "100.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "100.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-40.0",
+        "expected": "-40.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-40.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "98.6",
+        "expected": "37.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "37.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 553,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "4",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5",
+        "expected": "False",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "False"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2",
+        "expected": "True",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "True"
+        }
+      }
+    ]
+  },
+  {
+    "id": 554,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "10, 3",
+        "expected": "3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 2",
+        "expected": "2",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 1",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-10, 3",
+        "expected": "-4",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "-4"
+        }
+      }
+    ]
+  },
+  {
+    "id": 555,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3.0, 4.0",
+        "expected": "5.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5.0, 12.0",
+        "expected": "13.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "13.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "8.0, 15.0",
+        "expected": "17.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "17.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 556,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1, 2",
+        "expected": "2, 1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2, 1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 5",
+        "expected": "5, 5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5, 5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-3, 4",
+        "expected": "4, -3",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "4, -3"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0",
+        "expected": "0, 0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0, 0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 557,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "2, 3, 4",
+        "expected": "20",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "20"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0, 0, 0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "1, -1, 5",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "5, 5, 2",
+        "expected": "20",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "20"
+        }
+      }
+    ]
+  },
+  {
+    "id": 558,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "3\n5",
+        "expected": "8",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "8"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0\n0",
+        "expected": "0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-2\n3",
+        "expected": "1",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "10\n20",
+        "expected": "30",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "30"
+        }
+      }
+    ]
+  },
+  {
+    "id": 559,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "1.0, 2.0, 3.0",
+        "expected": "2.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "2.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0.0, 0.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "-1.0, 1.0, 0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "4.5, 5.5, 6.5",
+        "expected": "5.5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "5.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": 560,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "status": "FAILED",
+        "input": "30.0",
+        "expected": "0.5",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.5"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "0.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "90.0",
+        "expected": "1.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "1.0"
+        }
+      },
+      {
+        "status": "FAILED",
+        "input": "180.0",
+        "expected": "0.0",
+        "actual": "",
+        "error": "",
+        "difference": {
+          "Your Output": "",
+          "Expected Output": "0.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": 561,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 562,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 563,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 564,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 565,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 566,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 567,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 568,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 569,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 570,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

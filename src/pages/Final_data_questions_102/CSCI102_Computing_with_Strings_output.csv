@@ -1,0 +1,154 @@
+Course ID,Language,Description,Question Type,Question,Solution
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes two strings as input from the user and prints them concatenated with a space between. Example: Input: ""Hello"", ""World""; Output: ""Hello World""","s1 = input(""Enter first string: "")
+s2 = input(""Enter second string: "")
+print(s1 + "" "" + s2)"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string and an integer N as input and prints the string repeated N times. Example: Input: ""Hi"", 3; Output: ""HiHiHi""","s = input(""Enter a string: "")
+N = int(input(""Enter a number: ""))
+print(s * N)"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string and an index as input and prints the character at that index. Example: Input: ""Python"", 2; Output: ""t""
+Note: Indexing starts at 0.","s = input(""Enter a string: "")
+i = int(input(""Enter an index: ""))
+print(s[i])"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string and prints its length. Example: Input: ""Hello""; Output: 5","s = input(""Enter a string: "")
+print(len(s))"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string and two indices (start, end) and prints the substring from start to end-1. Example: Input: ""Hello"", 1, 4; Output: ""ell""
+Note: The end index is excluded.","s = input(""Enter a string: "")
+start = int(input(""Enter start index: ""))
+end = int(input(""Enter end index: ""))
+print(s[start:end])"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a name as input and prints a greeting with escape characters. Example: Input: ""Bob""; Output: ""Hello ""Bob"", how are you?""","name = input(""Enter your name: "")
+print(""Hello \"""" + name + ""\"", how are you?"")"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a price as input and prints it formatted with a dollar sign. Example: Input: 5; Output: ""price = 5 $""
+Note: Use comma-separated printing.","price = input(""Enter price: "")
+print(""price ="", price, ""$"")"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a character as input and prints its ASCII code using ord(). Example: Input: ""a""; Output: 97","char = input(""Enter a character: "")
+print(ord(char))"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string and prints it in uppercase. Example: Input: ""hello""; Output: ""HELLO""","s = input(""Enter a string: "")
+print(s.upper())"
+CSCI 102,Python,Computing with Strings,Complete Code Task,"Write a program that takes a string expression and evaluates it using eval(). Example: Input: ""2 + 3""; Output: 5
+Note: Assume the input is a valid expression.","expr = input(""Enter an expression: "")
+print(eval(expr))"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code should print the first character of ""Hello"" but has an error. Fix it.
+```python
+s = ""Hello""
+print(s[1])
+```","s = ""Hello""
+print(s[0])"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code tries to modify a string directly and fails. Fix it to replace the first character with 'P'. 
+```python
+s = ""Hello""
+s[0] = ""P""
+print(s)
+```
+Note: Strings are immutable.","s = ""Hello""
+s = ""P"" + s[1:]
+print(s)"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code has a syntax error when finding the length of a string. Fix it.
+```python
+s = ""Python""
+print(len s)
+```","s = ""Python""
+print(len(s))"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code should slice ""Computer"" to print ""put"" but uses wrong indices. Fix it.
+```python
+s = ""Computer""
+print(s[2:5])
+```","s = ""Computer""
+print(s[3:6])"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code fails to concatenate a string and integer. Fix it.
+```python
+age = 20
+print(""I am "" + age + "" years old."")
+```","age = 20
+print(""I am "" + str(age) + "" years old."")"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code uses eval() but crashes on invalid input. Add error handling.
+```python
+expr = input(""Enter an expression: "")
+print(eval(expr))
+```","expr = input(""Enter an expression: "")
+try:
+    print(eval(expr))
+except:
+    print(""Invalid expression"")"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code incorrectly uses quotes in a print statement. Fix it.
+```python
+print(""She said, ""Hi"""")
+```","print(""She said, \""Hi\"""")"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code uses ord() incorrectly with a multi-character string. Fix it.
+```python
+s = ""ab""
+print(ord(s))
+```","s = ""a""
+print(ord(s))"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code has a formatting error with % operator. Fix it.
+```python
+name = ""Bob""
+print(""Hello %s"" % name, ""!"")
+```","name = ""Bob""
+print(""Hello %s!"" % name)"
+CSCI 102,Python,Computing with Strings,Debug and Correct Task,"The following code uses find() but checks the result incorrectly. Fix it to correctly detect 'na' in ""banana"".
+```python
+s = ""banana""
+pos = s.find(""na"")
+if pos == 0:
+    print(""Found"")
+else:
+    print(""Not found"")
+```","s = ""banana""
+pos = s.find(""na"")
+if pos != -1:
+    print(""Found"")
+else:
+    print(""Not found"")"
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""Hello""
+print(s[0])
+```","The output is ""H"". Explanation: s[0] accesses the first character of ""Hello"", which is ""H"" (indexing starts at 0)."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""Python""
+print(len(s))
+```","The output is 6. Explanation: len(s) returns the number of characters in ""Python"", which is 6."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""hi""
+print(s * 3)
+```","The output is ""hihihi"". Explanation: The * operator repeats ""hi"" 3 times, concatenating it to ""hihihi""."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""Hello""
+print(s[1:4])
+```","The output is ""ell"". Explanation: s[1:4] slices from index 1 to 3 (end index 4 is excluded), giving ""ell"" from ""Hello""."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+print(""Hello\nWorld"")
+```","The output is:
+Hello
+World
+Explanation: \n is an escape character for a newline, so ""Hello"" and ""World"" print on separate lines."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""banana""
+print(s.find(""na""))
+```","The output is 2. Explanation: find(""na"") returns the index of the first occurrence of ""na"" in ""banana"", which is at position 2 (0-based indexing)."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+s = ""Hello""
+print(s.upper())
+```","The output is ""HELLO"". Explanation: upper() converts all characters in ""Hello"" to uppercase, resulting in ""HELLO""."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+x = 5
+print(""Value = %d"" % x)
+```","The output is ""Value = 5"". Explanation: %d formats the integer 5 into the string, replacing the placeholder to produce ""Value = 5""."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+char = ""A""
+print(ord(char))
+```","The output is 65. Explanation: ord(""A"") returns the ASCII code of ""A"", which is 65."
+CSCI 102,Python,Computing with Strings,Trace and Find Output Task,"What is the output of this code?
+```python
+expr = ""3 * 2""
+print(eval(expr))
+```","The output is 6. Explanation: eval(""3 * 2"") evaluates the string as a Python expression, computing 3 * 2 = 6."

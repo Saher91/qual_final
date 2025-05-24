@@ -1,0 +1,408 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes two integers and returns the larger one. If they are equal, return either.
+
+Input Format: Two integers a and b
+Output Format: An integer representing the larger of a and b
+
+Example:
+Input: 2 3
+Output: 3","def larger_of_two(a, b):
+    if a > b:
+        return a
+    else:
+        return b",Input: 4 5 → Output: 5,Input: 0 0 → Output: 0,Input: -2 7 → Output: 7,Input: 3 -3 → Output: 3
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes a string and returns True if its length is greater than 5, False otherwise.
+
+Input Format: A string s
+Output Format: A boolean value
+
+Example:
+Input: ""hello""
+Output: False","def is_long_string(s):
+    if len(s) > 5:
+        return True
+    else:
+        return False","Input: ""Python"" → Output: True","Input: ""Hi"" → Output: False","Input: ""12345"" → Output: False","Input: ""123456"" → Output: True"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes a float and returns its absolute value.
+
+Input Format: A float number
+Output Format: A float representing the absolute value
+
+Example:
+Input: -3.5
+Output: 3.5","def absolute_value(num):
+    if num < 0:
+        return -num
+    else:
+        return num",Input: 4.0 → Output: 4.0,Input: -2.5 → Output: 2.5,Input: 0.0 → Output: 0.0,Input: -0.0 → Output: 0.0
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes an integer and returns ""Positive"" if it's positive, ""Negative"" if it's negative, and ""Zero"" if it's zero.
+
+Input Format: An integer num
+Output Format: A string indicating the sign
+
+Example:
+Input: 5
+Output: ""Positive""","def sign_of_number(num):
+    if num > 0:
+        return ""Positive""
+    elif num < 0:
+        return ""Negative""
+    else:
+        return ""Zero""","Input: 3 → Output: ""Positive""","Input: -2 → Output: ""Negative""","Input: 0 → Output: ""Zero""","Input: 100 → Output: ""Positive"""
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes two floats and returns the one closer to zero.
+
+Input Format: Two floats a and b
+Output Format: A float that is closer to zero; if equal distance, return b
+
+Example:
+Input: 2.5 -1.5
+Output: -1.5","def closer_to_zero(a, b):
+    if abs(a) < abs(b):
+        return a
+    else:
+        return b",Input: 3.0 2.0 → Output: 2.0,Input: -1.0 1.0 → Output: 1.0,Input: 0.0 5.0 → Output: 0.0,Input: -2.5 -3.5 → Output: -2.5
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes a string and returns True if it contains the letter 'a' (case sensitive).
+
+Input Format: A string s
+Output Format: A boolean value
+
+Example:
+Input: ""hello""
+Output: False","def contains_a(s):
+    if 'a' in s:
+        return True
+    else:
+        return False","Input: ""apple"" → Output: True","Input: ""banana"" → Output: True","Input: ""Cherry"" → Output: False","Input: ""A"" → Output: False"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes three integers and returns the median value.
+
+Input Format: Three integers a, b, c
+Output Format: An integer representing the median
+
+Example:
+Input: 1 3 2
+Output: 2","def median_of_three(a, b, c):
+    if a > b:
+        if b > c:
+            return b
+        elif a > c:
+            return c
+        else:
+            return a
+    else:
+        if a > c:
+            return a
+        elif b > c:
+            return c
+        else:
+            return b",Input: 5 3 4 → Output: 4,Input: 1 1 1 → Output: 1,Input: 2 2 1 → Output: 2,Input: 10 20 15 → Output: 15
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes a character (a string of length 1) and returns True if it's a digit (0-9).
+
+Input Format: A string ch of length 1
+Output Format: A boolean value
+
+Example:
+Input: ""5""
+Output: True","def is_digit(ch):
+    if ch >= '0' and ch <= '9':
+        return True
+    else:
+        return False","Input: ""3"" → Output: True","Input: ""a"" → Output: False","Input: ""9"" → Output: True","Input: "" "" → Output: False"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes two strings and returns the longer one. If they are equal in length, return the first one.
+
+Input Format: Two strings s1 and s2
+Output Format: A string
+
+Example:
+Input: ""hello"" ""world""
+Output: ""hello""","def longer_string(s1, s2):
+    if len(s1) >= len(s2):
+        return s1
+    else:
+        return s2","Input: ""cat"" ""dog"" → Output: ""cat""","Input: ""python"" ""java"" → Output: ""python""","Input: ""a"" ""ab"" → Output: ""ab""","Input: """" ""hello"" → Output: ""hello"""
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Complete Code,"Write a function that takes an integer representing a month (1-12) and returns the number of days in that month. Assume February has 28 days.
+
+Input Format: An integer month (1-12)
+Output Format: An integer representing the number of days
+
+Example:
+Input: 2
+Output: 28","def days_in_month(month):
+    if month == 2:
+        return 28
+    elif month == 4 or month == 6 or month == 9 or month == 11:
+        return 30
+    else:
+        return 31",Input: 1 → Output: 31,Input: 2 → Output: 28,Input: 4 → Output: 30,Input: 12 → Output: 31
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return ""Positive"" if the number is positive, but it incorrectly returns ""Positive"" for zero as well. Fix the function.
+
+Buggy Code:
+def check_positive(num):
+    if num >= 0:
+        return ""Positive""
+
+Input Format: An integer num
+Output Format: A string ""Positive"" if num is positive, otherwise None
+
+Example:
+Input: 5
+Output: ""Positive""","def check_positive(num):
+    if num > 0:
+        return ""Positive""","Input: 3 → Output: ""Positive""",Input: 0 → Output: None,Input: -2 → Output: None,"Input: 100 → Output: ""Positive"""
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the string has more than 5 characters, but it returns True when the string has 5 or fewer characters. Fix the function.
+
+Buggy Code:
+def is_long_string(s):
+    if len(s) <= 5:
+        return True
+    else:
+        return False
+
+Input Format: A string s
+Output Format: A boolean value
+
+Example:
+Input: ""hello""
+Output: False","def is_long_string(s):
+    if len(s) > 5:
+        return True
+    else:
+        return False","Input: ""Python"" → Output: True","Input: ""Hi"" → Output: False","Input: ""12345"" → Output: False","Input: ""123456"" → Output: True"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the number is even, but it returns True for odd numbers. Fix the function.
+
+Buggy Code:
+def is_even(num):
+    if num % 2 != 0:
+        return True
+    else:
+        return False
+
+Input Format: An integer num
+Output Format: A boolean value
+
+Example:
+Input: 4
+Output: True","def is_even(num):
+    if num % 2 == 0:
+        return True
+    else:
+        return False",Input: 2 → Output: True,Input: 3 → Output: False,Input: 0 → Output: True,Input: -4 → Output: True
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return the larger of two numbers, but it returns the smaller one. Fix the function.
+
+Buggy Code:
+def larger_of_two(a, b):
+    if a < b:
+        return a
+    else:
+        return b
+
+Input Format: Two integers a and b
+Output Format: An integer representing the larger one
+
+Example:
+Input: 2 3
+Output: 3","def larger_of_two(a, b):
+    if a > b:
+        return a
+    else:
+        return b",Input: 4 5 → Output: 5,Input: 0 0 → Output: 0,Input: -2 7 → Output: 7,Input: 3 -3 → Output: 3
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the character is 'a' or 'A', but it uses 'and' instead of 'or'. Fix the function.
+
+Buggy Code:
+def is_a(ch):
+    if ch == 'a' and ch == 'A':
+        return True
+    else:
+        return False
+
+Input Format: A string ch of length 1
+Output Format: A boolean value
+
+Example:
+Input: ""a""
+Output: True","def is_a(ch):
+    if ch == 'a' or ch == 'A':
+        return True
+    else:
+        return False","Input: ""a"" → Output: True","Input: ""A"" → Output: True","Input: ""b"" → Output: False","Input: "" "" → Output: False"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the number is between 0 and 10 (inclusive), but it uses incorrect logical operators. Fix the function.
+
+Buggy Code:
+def is_between_0_and_10(num):
+    if num > 0 or num < 10:
+        return True
+    else:
+        return False
+
+Input Format: An integer num
+Output Format: A boolean value
+
+Example:
+Input: 5
+Output: True","def is_between_0_and_10(num):
+    if num >= 0 and num <= 10:
+        return True
+    else:
+        return False",Input: 0 → Output: True,Input: 10 → Output: True,Input: -1 → Output: False,Input: 11 → Output: False
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return ""Hot"" if temperature is above 30, ""Cold"" if below 10, and ""Mild"" otherwise, but it has overlapping conditions. Fix the function.
+
+Buggy Code:
+def temperature_category(temp):
+    if temp > 30:
+        return ""Hot""
+    if temp < 10:
+        return ""Cold""
+    else:
+        return ""Mild""
+
+Input Format: A float temp
+Output Format: A string indicating the category
+
+Example:
+Input: 25.0
+Output: ""Mild""","def temperature_category(temp):
+    if temp > 30:
+        return ""Hot""
+    elif temp < 10:
+        return ""Cold""
+    else:
+        return ""Mild""","Input: 35.0 → Output: ""Hot""","Input: 5.0 → Output: ""Cold""","Input: 15.0 → Output: ""Mild""","Input: 30.0 → Output: ""Mild"""
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the string starts with 'http://', but it checks for 'https://'. Fix the function.
+
+Buggy Code:
+def is_http_url(s):
+    if s.startswith('https://'):
+        return True
+    else:
+        return False
+
+Input Format: A string s
+Output Format: A boolean value
+
+Example:
+Input: ""http://example.com""
+Output: True","def is_http_url(s):
+    if s.startswith('http://'):
+        return True
+    else:
+        return False","Input: ""http://example.com"" → Output: True","Input: ""https://example.com"" → Output: False","Input: ""ftp://example.com"" → Output: False","Input: ""http://example.com/page"" → Output: True"
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return the absolute value of a number, but it returns the negative value for positive inputs. Fix the function.
+
+Buggy Code:
+def absolute_value(num):
+    if num < 0:
+        return num
+    else:
+        return -num
+
+Input Format: A float num
+Output Format: A float representing the absolute value
+
+Example:
+Input: -3.5
+Output: 3.5","def absolute_value(num):
+    if num < 0:
+        return -num
+    else:
+        return num",Input: 4.0 → Output: 4.0,Input: -2.5 → Output: 2.5,Input: 0.0 → Output: 0.0,Input: -0.0 → Output: 0.0
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Debug and Correct,"The following function is supposed to return True if the year is a century year (divisible by 100), but it checks for divisibility by 4. Fix the function.
+
+Buggy Code:
+def is_century_year(year):
+    if year % 4 == 0:
+        return True
+    else:
+        return False
+
+Input Format: An integer year
+Output Format: A boolean value
+
+Example:
+Input: 2000
+Output: True","def is_century_year(year):
+    if year % 100 == 0:
+        return True
+    else:
+        return False",Input: 1900 → Output: True,Input: 2001 → Output: False,Input: 2100 → Output: True,Input: 2020 → Output: False
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+x = 10
+if x > 5:
+    print(""Hello"")","""Hello""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+num = 7
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","""Odd""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+age = 20
+if age < 13:
+    print(""Child"")
+elif age < 18:
+    print(""Teenager"")
+else:
+    print(""Adult"")","""Adult""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+x = 5
+y = 10
+if x > 0:
+    if y > 0:
+        print(""Both positive"")
+    else:
+        print(""Y is not positive"")
+else:
+    print(""X is not positive"")","""Both positive""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+a = 3
+b = 4
+c = 5
+if a + b > c and a + c > b and b + c > a:
+    print(""Can form a triangle"")
+else:
+    print(""Cannot form a triangle"")","""Can form a triangle""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+s = ""hello""
+if len(s) > 3:
+    print(""Long string"")
+else:
+    print(""Short string"")","""Long string""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+import math
+n = 9
+if math.sqrt(n) == int(math.sqrt(n)):
+    print(""Perfect square"")
+else:
+    print(""Not a perfect square"")","""Perfect square""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+num_str = ""10""
+num = int(num_str)
+if num > 5:
+    print(""Greater than 5"")
+else:
+    print(""5 or less"")","""Greater than 5""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+is_sunny = True
+is_warm = False
+if is_sunny and is_warm:
+    print(""Perfect day"")
+elif is_sunny:
+    print(""Sunny but not warm"")
+else:
+    print(""Not sunny"")","""Sunny but not warm""",,,,
+CSCI 102,Python,Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",Trace and Find Output,"What is the output of the following code?
+
+x = 0
+if x > 0:
+    print(""Positive"")
+elif x < 0:
+    print(""Negative"")
+else:
+    print(""Zero"")","""Zero""",,,,

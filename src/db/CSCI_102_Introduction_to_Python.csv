@@ -1,0 +1,355 @@
+Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Arithmetic Operators,"Write a function add(a, b) that returns the sum of two integers.",Complete Code,"Write a function add(a, b) that returns the sum of two integers.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing their sum.
+
+Example:
+Input: 2 3
+Output: 5","def add(a, b):
+    return a + b",Input: 4 5 → Output: 9,Input: 0 0 → Output: 0,Input: -2 7 → Output: 5,Input: 3 -3 → Output: 0
+CSCI 102,Python,Arithmetic Operators,"Write a function multiply(a, b) that returns the product of two floats.",Complete Code,"Write a function multiply(a, b) that returns the product of two floating-point numbers.
+
+Input Format:
+Two floats a and b separated by space.
+
+Output Format:
+A float representing their product.
+
+Example:
+Input: 2.5 4.0
+Output: 10.0","def multiply(a, b):
+    return a * b",Input: 1.5 2.0 → Output: 3.0,Input: 0.0 5.5 → Output: 0.0,Input: -2.0 3.5 → Output: -7.0,Input: -1.5 -2.0 → Output: 3.0
+CSCI 102,Python,Arithmetic Operators,"Write a function power(a, b) that returns a raised to the power of b.",Complete Code,"Write a function power(a, b) that returns a raised to the power of b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing a**b.
+
+Example:
+Input: 2 3
+Output: 8","def power(a, b):
+    return a ** b",Input: 2 5 → Output: 32,Input: 3 0 → Output: 1,Input: 5 1 → Output: 5,Input: 10 2 → Output: 100
+CSCI 102,Python,Arithmetic Operators,"Write a function remainder(a, b) that returns the remainder of a divided by b.",Complete Code,"Write a function remainder(a, b) that returns the remainder of a divided by b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing a % b.
+
+Example:
+Input: 10 3
+Output: 1","def remainder(a, b):
+    return a % b",Input: 5 2 → Output: 1,Input: 4 2 → Output: 0,Input: 7 5 → Output: 2,Input: 0 4 → Output: 0
+CSCI 102,Python,Math Library,Write a function circle_area(radius) that returns the area of a circle.,Complete Code,"Write a function circle_area(radius) that returns the area of a circle.
+
+Input Format:
+A floating-point number radius.
+
+Output Format:
+A float representing the area (pi * radius**2).
+
+Example:
+Input: 2.0
+Output: 12.566370614359172","from math import pi
+
+def circle_area(radius):
+    return pi * radius ** 2",Input: 1.0 → Output: 3.141592653589793,Input: 0.0 → Output: 0.0,Input: 3.5 → Output: 38.48451000647496,Input: 2.2 → Output: 15.205308443374602
+CSCI 102,Python,Math Library,"Write a function hypotenuse(a, b) that returns the length of the hypotenuse.",Complete Code,"Write a function hypotenuse(a, b) that returns the hypotenuse of a right triangle.
+
+Input Format:
+Two floats a and b separated by space.
+
+Output Format:
+A float representing sqrt(a**2 + b**2).
+
+Example:
+Input: 3.0 4.0
+Output: 5.0","from math import sqrt
+
+def hypotenuse(a, b):
+    return sqrt(a ** 2 + b ** 2)",Input: 5.0 12.0 → Output: 13.0,Input: 0.0 0.0 → Output: 0.0,Input: 1.0 1.0 → Output: 1.4142135623730951,Input: 2.5 2.5 → Output: 3.5355339059327378
+CSCI 102,Python,Casting,"Write a function cast_and_add(s1, s2) that casts input strings to integers and returns their sum.",Complete Code,"Write a function cast_and_add(s1, s2) that casts two string inputs to integers and returns their sum.
+
+Input Format:
+Two strings s1 and s2 representing integers, separated by space.
+
+Output Format:
+An integer representing their sum.
+
+Example:
+Input: ""5"" ""7""
+Output: 12","def cast_and_add(s1, s2):
+    return int(s1) + int(s2)","Input: ""10"" ""20"" → Output: 30","Input: ""-5"" ""5"" → Output: 0","Input: ""0"" ""0"" → Output: 0","Input: ""100"" ""-100"" → Output: 0"
+CSCI 102,Python,Math Library,"Write a function ceil_division(a, b) that returns the ceiling of a/b.",Complete Code,"Write a function ceil_division(a, b) that returns the ceiling of a divided by b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing ceil(a / b).
+
+Example:
+Input: 5 2
+Output: 3","from math import ceil
+
+def ceil_division(a, b):
+    return ceil(a / b)",Input: 5 2 → Output: 3,Input: 4 2 → Output: 2,Input: -5 2 → Output: -2,Input: 1 3 → Output: 1
+CSCI 102,Python,Math Library,"Write a function floor_division(a, b) that returns the floor of a/b.",Complete Code,"Write a function floor_division(a, b) that returns the floor of a divided by b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing floor(a / b).
+
+Example:
+Input: 5 2
+Output: 2","from math import floor
+
+def floor_division(a, b):
+    return floor(a / b)",Input: 5 2 → Output: 2,Input: 4 2 → Output: 2,Input: -5 2 → Output: -3,Input: 1 3 → Output: 0
+CSCI 102,Python,Rebinding,Write a function increment_value(x) that returns x rebinding incremented by 1.,Complete Code,"Write a function increment_value(x) that increments x by 1 using rebinding.
+
+Input Format:
+An integer x.
+
+Output Format:
+An integer representing x + 1.
+
+Example:
+Input: 4
+Output: 5","def increment_value(x):
+    x = x + 1
+    return x",Input: 4 → Output: 5,Input: 0 → Output: 1,Input: -1 → Output: 0,Input: 100 → Output: 101
+CSCI 102,Python,Arithmetic Operators,Debug the function intended to add two integers but it uses the wrong operator.,Debug and Correct,"Buggy Code:
+def add(a, b):
+    return a - b
+
+The function is intended to return the sum of two integers.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing their sum.
+
+Example:
+Input: 6 2
+Output: 8","def add(a, b):
+    return a + b",Input: 4 5 → Output: 9,Input: 0 0 → Output: 0,Input: -2 7 → Output: 5,Input: 3 -3 → Output: 0
+CSCI 102,Python,Casting,Debug the function that reads two inputs but fails to cast them to integers.,Debug and Correct,"Buggy Code:
+def sum_inputs():
+    a = input()
+    b = input()
+    return a + b
+
+The function is intended to read two integers and return their sum.
+
+Input Format:
+Two integers entered by the user, each on a separate line.
+
+Output Format:
+An integer representing their sum.
+
+Example:
+Input:
+3
+4
+Output: 7","def sum_inputs():
+    a = int(input())
+    b = int(input())
+    return a + b",Input: 2 3 → Output: 5,Input: 0 0 → Output: 0,Input: -5 5 → Output: 0,Input: 10 -2 → Output: 8
+CSCI 102,Python,Arithmetic Operators,Debug the power function which uses multiplication instead of exponentiation.,Debug and Correct,"Buggy Code:
+def power(a, b):
+    return a * b
+
+The function is intended to compute a**b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing a**b.
+
+Example:
+Input: 2 3
+Output: 8","def power(a, b):
+    return a ** b",Input: 2 5 → Output: 32,Input: 3 0 → Output: 1,Input: 5 1 → Output: 5,Input: 10 2 → Output: 100
+CSCI 102,Python,Math Library,Debug the circle_area function which uses an incorrect operator for exponentiation.,Debug and Correct,"Buggy Code:
+import math
+
+def circle_area(radius):
+    return math.pi * radius ^ 2
+
+The function is intended to compute pi * radius**2.
+
+Input Format:
+A float radius.
+
+Output Format:
+A float representing the area.
+
+Example:
+Input: 2.0
+Output: 12.566370614359172","import math
+
+def circle_area(radius):
+    return math.pi * radius ** 2",Input: 2.0 → Output: 12.566370614359172,Input: 0.0 → Output: 0.0,Input: 1.5 → Output: 7.0685834705770345,Input: 3.0 → Output: 28.274333882308138
+CSCI 102,Python,Math Library,Debug the floor_division function which fails to apply floor.,Debug and Correct,"Buggy Code:
+from math import floor
+
+def floor_division(a, b):
+    return a / b
+
+The function is intended to return floor(a / b).
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing floor(a / b).
+
+Example:
+Input: 5 2
+Output: 2","from math import floor
+
+def floor_division(a, b):
+    return floor(a / b)",Input: 5 2 → Output: 2,Input: 4 2 → Output: 2,Input: -5 2 → Output: -3,Input: 1 3 → Output: 0
+CSCI 102,Python,Math Library,Debug the ceil_division function which uses integer division instead of ceil.,Debug and Correct,"Buggy Code:
+from math import ceil
+
+def ceil_division(a, b):
+    return a // b
+
+The function is intended to return ceil(a / b).
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing ceil(a / b).
+
+Example:
+Input: 5 2
+Output: 3","from math import ceil
+
+def ceil_division(a, b):
+    return ceil(a / b)",Input: 5 2 → Output: 3,Input: 4 2 → Output: 2,Input: -5 2 → Output: -2,Input: 1 3 → Output: 1
+CSCI 102,Python,Rebinding,Debug the increment function which fails to rebind the variable.,Debug and Correct,"Buggy Code:
+def increment(x):
+    x + 1
+    return x
+
+The function is intended to return x + 1.
+
+Input Format:
+An integer x.
+
+Output Format:
+An integer representing x + 1.
+
+Example:
+Input: 4
+Output: 5","def increment(x):
+    x = x + 1
+    return x",Input: 4 → Output: 5,Input: 0 → Output: 1,Input: -1 → Output: 0,Input: 100 → Output: 101
+CSCI 102,Python,Arithmetic Operators,Debug the remainder function which uses integer division instead of modulo.,Debug and Correct,"Buggy Code:
+def remainder(a, b):
+    return a // b
+
+The function is intended to return a % b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing a % b.
+
+Example:
+Input: 7 5
+Output: 2","def remainder(a, b):
+    return a % b",Input: 5 2 → Output: 1,Input: 4 2 → Output: 0,Input: 7 5 → Output: 2,Input: 0 4 → Output: 0
+CSCI 102,Python,Math Library,Debug the ceil_division function which is missing the import.,Debug and Correct,"Buggy Code:
+def ceil_division(a, b):
+    return ceil(a / b)
+
+The function is intended to return ceil(a / b).
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing ceil(a / b).
+
+Example:
+Input: 5 2
+Output: 3","from math import ceil
+
+def ceil_division(a, b):
+    return ceil(a / b)",Input: 5 2 → Output: 3,Input: 4 2 → Output: 2,Input: -5 2 → Output: -2,Input: 1 3 → Output: 1
+CSCI 102,Python,Arithmetic Operators,Debug the subtract function which uses addition instead of subtraction.,Debug and Correct,"Buggy Code:
+def subtract(a, b):
+    return a + b
+
+The function is intended to return a - b.
+
+Input Format:
+Two integers a and b separated by space.
+
+Output Format:
+An integer representing a - b.
+
+Example:
+Input: 5 2
+Output: 3","def subtract(a, b):
+    return a - b",Input: 5 2 → Output: 3,Input: 3 5 → Output: -2,Input: 0 4 → Output: -4,Input: -3 -2 → Output: -1
+CSCI 102,Python,Rebinding,Trace and find the output of the following code.,Trace and Find Output,"x = 5
+x = x + 3
+print(x)
+
+What is the output of the above code?",8,,,,
+CSCI 102,Python,Arithmetic Operators,Trace and find the output of the following code.,Trace and Find Output,"a = 10
+b = 3
+print(a / b)
+
+What is the output of the above code?",3.3333333333333335,,,,
+CSCI 102,Python,Casting,Trace and find the output of the following code.,Trace and Find Output,"print(int(3.7) + float(2))
+
+What is the output of the above code?",5.0,,,,
+CSCI 102,Python,Math Library,Trace and find the output of the following code.,Trace and Find Output,"import math
+print(math.floor(2.8))
+
+What is the output of the above code?",2,,,,
+CSCI 102,Python,Math Library,Trace and find the output of the following code.,Trace and Find Output,"import math
+print(math.ceil(2.2))
+
+What is the output of the above code?",3,,,,
+CSCI 102,Python,Arithmetic Operators,Trace and find the output considering operator precedence.,Trace and Find Output,"print(2 ** 3 ** 2)
+
+What is the output of the above code?",512,,,,
+CSCI 102,Python,Rebinding,Trace and find the output of the following rebinding operations.,Trace and Find Output,"x = 2
+x = x * 3
+x = x - 1
+print(x)
+
+What is the output of the above code?",5,,,,
+CSCI 102,Python,Arithmetic Operators,Trace the chained remainder operations and find the output.,Trace and Find Output,"print(15 % 4 % 2)
+
+What is the output of the above code?",1,,,,
+CSCI 102,Python,Math Library,Trace and find the output of the square root function.,Trace and Find Output,"from math import sqrt
+print(sqrt(16))
+
+What is the output of the above code?",4.0,,,,
+CSCI 102,Python,Casting,Trace the rebinding and casting operations and find the output.,Trace and Find Output,"x = 7
+x = x / 2
+x = int(x)
+print(x)
+
+What is the output of the above code?",3,,,,

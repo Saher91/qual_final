@@ -1,0 +1,4536 @@
+"Class","Language","Topic","Description","Complete Code Task","Complete Code Solution","Debug and Correct Task","Debug and Correct Solution","Trace and Find Output Task","Trace and Find Output Solution"
+"CSCI 102","Python","Introduction to Python","Variables, Expressions and Statements. (Scalar Variables, Arithmetic, CASTing, re-bind, Math)","# Task: Write a program to calculate the circumference of a circle with radius 4 using the math library.
+# Equation: Circumference = 2 * π * radius
+# Note: Requires math module for π
+# Output Example: The circumference is: 25.132741228718345","import math
+radius = 4
+circumference = 2 * math.pi * radius
+print(""The circumference is:"", circumference)","# Task: Identify and correct the error in the following Python code that tries to print a variable before defining it:
+# Incorrect code:
+print(total)  # NameError: name 'total' is not defined
+total = 100","# Corrected code:
+total = 100
+print(total)
+# Output: 100","# Task: Determine what the following code will print when it swaps two variables.
+a = 3
+b = 4
+a = a + b
+b = a - b
+a = a - b
+print(a, b)","# Trace: a=3+4=7, b=7-4=3, a=7-3=4
+# Output: 4 3"
+"CSCI 102","Python","Introduction to Python","Variables, Expressions and Statements. (Scalar Variables, Arithmetic, CASTing, re-bind, Math)","# Task: Write a program to calculate the area of a rectangle with length 5 and width 3.
+# Equation: Area = length * width
+# Output Example: The area is: 15","length = 5
+width = 3
+area = length * width
+print(""The area is:"", area)","# Task: Identify and correct the error in the following Python code that attempts to calculate the area of a rectangle:
+# Incorrect code:
+length = 5
+width = ""3""
+area = length * width
+print(area)
+# Error: TypeError (cannot multiply int and str)","# Corrected code:
+length = 5
+width = 3
+area = length * width
+print(area)
+# Output: 15","# Task: Determine what the following code will print when it performs integer division and modulo operations.
+x = 7
+y = 2
+result = x // y + x % y
+print(result)","# Trace: x // y = 7 // 2 = 3, x % y = 7 % 2 = 1, 3 + 1 = 4
+# Output: 4"
+"CSCI 102","Python","Introduction to Python","Variables, Expressions and Statements (Scalar Variables, Arithmetic, CASTing, re-bind, Math)","# Task: Write a program to calculate the area of a triangle with base 8 and height 5 using the math library.
+# Equation: Area = 0.5 * base * height
+# Output Example: Area: 20.0","base = 8
+height = 5
+area = 0.5 * base * height
+print(""Area:"", area)","# Task: Identify and correct the error in the following Python code that uses an undefined variable:
+# Incorrect code:
+print(value)  # NameError: name 'value' is not defined
+value = 10","# Corrected code:
+value = 10
+print(value)
+# Output: 10","# Task: Determine what the following code will print when performing division and casting.
+a = 9
+b = 2
+result = a / b
+print(int(result))","# Trace: a / b = 9 / 2 = 4.5, int(4.5) = 4
+# Output: 4"
+"CSCI 102","Python","Introduction to Python","Variables, Expressions and Statements (Scalar Variables, Arithmetic, CASTing, re-bind, Math)","# Task: Write a program to calculate the perimeter of a square with side length 6.
+# Equation: Perimeter = 4 * side
+# Output Example: Perimeter: 24","side = 6
+perimeter = 4 * side
+print(""Perimeter:"", perimeter)","# Task: Identify and correct the error in the following Python code that attempts to calculate a sum:
+# Incorrect code:
+a = 4
+b = '5'
+sum = a + b  # TypeError: unsupported operand type(s)","# Corrected code:
+a = 4
+b = 5
+sum = a + b
+print(sum)
+# Output: 9","# Task: Determine what the following code will print when performing arithmetic operations.
+x = 8
+y = 3
+result = x - y * 2
+print(result)","# Trace: y * 2 = 3 * 2 = 6, x - 6 = 8 - 6 = 2
+# Output: 2"
+"CSCI 102","Python","Making Choices","Conditional Execution (string operations, Boolean, logical, branching, sorting)","# Task: Write a program to determine if a year 2024 is a leap year.
+# Equation: Leap year if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+# Output Example: Leap year","year = 2024
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print(""Leap year"")
+else:
+    print(""Not a leap year"")","# Task: Identify and correct the error in the following Python code that uses incorrect logical operator:
+# Incorrect code:
+x = 15
+if x > 10 or x < 20:  # Redundant condition
+    print(""Valid"")","# Corrected code:
+x = 15
+if x > 10:
+    print(""Valid"")
+# Output: Valid","# Task: Determine what the following code will print based on multiple conditions.
+score = 85
+if score >= 90:
+    print(""A"")
+elif score >= 80:
+    print(""B"")
+else:
+    print(""C"")","# Trace: score=85, 85>=80 is true, prints ""B""
+# Output: B"
+"CSCI 102","Python","Making Choices","Conditional Execution (string operations, Boolean, logical, branching, sorting)","# Task: Write a program to check if a number 7 is divisible by 3 and print the result.
+# Output Example: Not divisible","num = 7
+if num % 3 == 0:
+    print(""Divisible"")
+else:
+    print(""Not divisible"")","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+if 4 < 6
+    print(""True"")  # SyntaxError: invalid syntax","# Corrected code:
+if 4 < 6:
+    print(""True"")
+# Output: True","# Task: Determine what the following code will print based on a comparison.
+x = 12
+if x >= 10:
+    print(""Large"")
+else:
+    print(""Small"")","# Trace: x=12, 12>=10 is true, prints ""Large""
+# Output: Large"
+"CSCI 102","Python","Making Choices","Conditional Execution (string operations, Boolean, logical, branching, sorting)","# Task: Write a program to find the maximum of three numbers (5, 7, 3).
+# Output Example: Max is b: 7","a = 5
+b = 7
+c = 3
+if a >= b and a >= c:
+    print(""Max is a:"", a)
+elif b >= a and b >= c:
+    print(""Max is b:"", b)
+else:
+    print(""Max is c:"", c)","# Task: Identify and correct the error in the following Python code that uses the wrong comparison operator:
+# Incorrect code:
+age = 20
+if age = 20:  # SyntaxError: assignment instead of comparison
+    print(""Twenty"")","# Corrected code:
+age = 20
+if age == 20:
+    print(""Twenty"")
+# Output: Twenty","# Task: Determine what the following code will print based on temperature ranges.
+temp = 25
+if temp > 30:
+    print(""Hot"")
+elif temp > 20:
+    print(""Warm"")
+else:
+    print(""Cool"")","# Trace: temp=25, 25>20 is true, prints ""Warm""
+# Output: Warm"
+"CSCI 102","Python","Making Choices","Conditional Execution (string operations, Boolean, logical, branching, sorting)","# Task: Write a program that takes an integer input and prints whether it is even or odd.
+# Input Example: Enter a number: 4
+# Output Example: Even","num = int(input(""Enter a number: ""))
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+if 5 > 3
+    print(""Yes"")  # SyntaxError: invalid syntax","# Corrected code:
+if 5 > 3:
+    print(""Yes"")
+# Output: Yes","# Task: Determine what the following code will print based on a conditional check.
+x = 10
+if x > 5:
+    print(""Greater"")
+elif x < 5:
+    print(""Smaller"")
+else:
+    print(""Equal"")","# Trace: x=10, 10>5 is true, prints ""Greater""
+# Output: Greater"
+"CSCI 102","Python","Iterations (for) and Lists","Iterations (for, nested loops, List Operations, List Methods)","# Task: Write a program using nested loops to print a 2x3 grid of '#' symbols.
+# Output Example:
+# ###
+# ###","for i in range(2):
+    for j in range(3):
+        print(""#"", end="""")
+    print()","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+for i in range(3)
+    print(i)  # SyntaxError: missing colon","# Corrected code:
+for i in range(3):
+    print(i)
+# Output:
+# 0
+# 1
+# 2","# Task: Determine what the following nested loops will print.
+for i in range(2):
+    for j in range(2):
+        print(i + j, end="" "")
+    print()","# Trace: i=0: (0+0=0, 0+1=1), i=1: (1+0=1, 1+1=2)
+# Output:
+# 0 1
+# 1 2"
+"CSCI 102","Python","Iterations (for) and Lists","Iterations (for, nested loops, List Operations, List Methods)","# Task: Write a program to print the cubes of numbers from 1 to 4.
+# Output Example:
+# 1
+# 8
+# 27
+# 64","for i in range(1, 5):
+    print(i**3)","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+nums = [1, 2, 3]
+for n in nums:
+print(n)  # IndentationError","# Corrected code:
+nums = [1, 2, 3]
+for n in nums:
+    print(n)
+# Output:
+# 1
+# 2
+# 3","# Task: Determine what the following code will print when counting elements in a list.
+l = [10, 20, 30]
+count = 0
+for i in l:
+    count += 1
+print(count)","# Trace: count increments for each element: 0+1+1+1=3
+# Output: 3"
+"CSCI 102","Python","Iterations (for) and Lists","Iterations (for, nested loops, List Operations, List Methods)","# Task: Write a program using nested loops to print a pattern of two asterisks on three lines.
+# Output Example:
+# **
+# **
+# **","for i in range(3):
+    for j in range(2):
+        print(""*"", end="""")
+    print()","# Task: Identify and correct the indentation error in the following Python code:
+# Incorrect code:
+for i in range(5):
+print(i)  # IndentationError","# Corrected code:
+for i in range(5):
+    print(i)
+# Output:
+# 0
+# 1
+# 2
+# 3
+# 4","# Task: Determine what the following nested loops will print when pairing list elements.
+list1 = [1, 2, 3]
+list2 = [4, 5]
+for x in list1:
+    for y in list2:
+        print(x, y)","# Trace: Pairs (1,4), (1,5), (2,4), (2,5), (3,4), (3,5)
+# Output:
+# 1 4
+# 1 5
+# 2 4
+# 2 5
+# 3 4
+# 3 5"
+"CSCI 102","Python","Iterations (for) and Lists","Iterations (for, nested loops, List Operations, List Methods)","# Task: Write a program to print the squares of numbers from 1 to 5.
+# Output Example:
+# 1
+# 4
+# 9
+# 16
+# 25","for i in range(1, 6):
+    print(i**2)","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+numbers = [1, 2, 3]
+for num in numbers
+    print(num)  # SyntaxError: invalid syntax","# Corrected code:
+numbers = [1, 2, 3]
+for num in numbers:
+    print(num)
+# Output:
+# 1
+# 2
+# 3","# Task: Determine what the following code will print when summing numbers in a range.
+sum = 0
+for i in range(1, 4):
+    sum += i
+print(sum)","# Trace: sum=0+1+2+3=6
+# Output: 6"
+"CSCI 102","Python","Computing with Strings","String Input, casting, Evaluating Strings, String Library","# Task: Write a program to take a name as input and print it in uppercase.
+# Input Example: Enter your name: Alice
+# Output Example: ALICE","name = input(""Enter your name: "")
+print(name.upper())","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+text = ""hello""
+print text.upper  # SyntaxError: missing parentheses","# Corrected code:
+text = ""hello""
+print(text.upper())
+# Output: HELLO","# Task: Determine what the following code will print when accessing string characters.
+text = ""Python""
+result = text[1] + text[-1]
+print(result)","# Trace: text[1] = 'y', text[-1] = 'n', 'y' + 'n' = 'yn'
+# Output: yn"
+"CSCI 102","Python","Computing with Strings","String Input, casting, Evaluating Strings, String Library","# Task: Write a program to check if the string ""123"" is numeric and print a confirmation.
+# Output Example: Numeric","value = ""123""
+if value.isnumeric():
+    print(""Numeric"")","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+s = 123
+print(s.strip())  # AttributeError: int has no attribute 'strip'","# Corrected code:
+s = ""123""
+print(s.strip())
+# Output: 123","# Task: Determine what the following code will print when slicing a string.
+s = ""Hello""
+print(s[2:4])","# Trace: s[2:4] = characters from index 2 to 3 = 'll'
+# Output: ll"
+"CSCI 102","Python","Computing with Strings","String Input, casting, Evaluating Strings, String Library","# Task: Write a program to convert the string 'python' to title case and print it.
+# Output Example: Python","s = 'python'
+print(s.title())","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+s = 'test'
+print(s.lower)  # AttributeError: missing parentheses","# Corrected code:
+s = 'test'
+print(s.lower())
+# Output: test","# Task: Determine what the following code will print when concatenating string slices.
+s = 'hello'
+result = s[:2] + s[-2:]
+print(result)","# Trace: s[:2] = 'he', s[-2:] = 'lo', 'he' + 'lo' = 'helo'
+# Output: helo"
+"CSCI 102","Python","Computing with Strings","String Input, casting, Evaluating Strings, String Library","# Task: Write a program to check if 'abc123' contains only alphanumeric characters.
+# Output Example: Alphanumeric","s = 'abc123'
+if s.isalnum():
+    print(""Alphanumeric"")","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+n = 123
+print(n.replace('1', '2'))  # AttributeError: int has no attribute 'replace'","# Corrected code:
+n = '123'
+print(n.replace('1', '2'))
+# Output: 223","# Task: Determine what the following code will print when counting characters.
+s = 'banana'
+print(s.count('a'))","# Trace: Counts occurrences of 'a': 1+1+1=3
+# Output: 3"
+"CSCI 102","Python","Functions","Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS","# Task: Write a program to apply a square function to 3 using a higher-order function.
+# Output Example: 9","def apply(func, x):
+    return func(x)
+def square(x):
+    return x * x
+print(apply(square, 3))","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+def greet():
+    print ""Hi""  # SyntaxError in Python 3","# Corrected code:
+def greet():
+    print(""Hi"")
+greet()
+# Output: Hi","# Task: Determine what the following code will print when using a function with a global variable.
+x = 5
+def add_one(x):
+    return x + 1
+print(add_one(x) - x)","# Trace: add_one(5) = 6, 6 - 5 = 1
+# Output: 1"
+"CSCI 102","Python","Functions","Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS","# Task: Write a function to calculate the square of 6 and print the result.
+# Output Example: 36","def square(n):
+    return n * n
+print(square(6))","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+def sub(a, b):
+return a - b  # IndentationError","# Corrected code:
+def sub(a, b):
+    return a - b
+print(sub(5, 2))
+# Output: 3","# Task: Determine what the following code will print with nested functions.
+def triple(n):
+    return n * 3
+print(triple(triple(2)))","# Trace: triple(2) = 6, triple(6) = 18
+# Output: 18"
+"CSCI 102","Python","Functions","Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS","# Task: Write a program to apply a cube function to 2 using a higher-order function.
+# Output Example: 8","def apply(func, x):
+    return func(x)
+def cube(x):
+    return x ** 3
+print(apply(cube, 2))","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+def say():
+    print 'Hello'  # SyntaxError in Python 3","# Corrected code:
+def say():
+    print('Hello')
+say()
+# Output: Hello","# Task: Determine what the following code will print with a local variable.
+def inc(x):
+    x += 1
+    return x
+y = 4
+print(inc(y))","# Trace: inc(4) returns 4 + 1 = 5
+# Output: 5"
+"CSCI 102","Python","Functions","Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS","# Task: Write a function to multiply two numbers (4 and 5) and print the result.
+# Output Example: 20","def multiply(x, y):
+    return x * y
+print(multiply(4, 5))","# Task: Identify and correct the indentation error in the following Python code:
+# Incorrect code:
+def add(a, b):
+return a + b  # IndentationError","# Corrected code:
+def add(a, b):
+    return a + b
+print(add(2, 3))
+# Output: 5","# Task: Determine what the following code will print when nesting function calls.
+def double(n):
+    return n * 2
+print(double(double(3)))","# Trace: double(3) = 6, double(6) = 12
+# Output: 12"
+"CSCI 102","Python","File Processing","Opening a file, Reading from a file, Writing to a file, Closing a file, Reading from Web","# Task: Write a program to read and print the first line from data.txt containing 'Start'.
+# Output Example: Start","with open('data.txt', 'r') as f:
+    line = f.readline().strip()
+    print(line)","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+f = open('test.txt')  # ValueError: missing mode","# Corrected code:
+f = open('test.txt', 'r')
+print(f.read())
+f.close()
+# Output: (depends on test.txt content)","# Task: Determine what the following code will print after writing and reading.
+f = open('values.txt', 'w')
+f.write('50\n60')
+f.close()
+f = open('values.txt', 'r')
+print(f.read())","# Trace: Writes '50\n60', reads entire content
+# Output:
+# 50
+# 60"
+"CSCI 102","Python","File Processing","Opening a file, Reading from a file, Writing to a file, Closing a file, Reading from Web","# Task: Write a program to write 'Python' to a file named output.txt.
+# Output Example: File output.txt contains: Python","with open('output.txt', 'w') as f:
+    f.write('Python')","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+f = open('data.txt', 'w')
+f.write 'Test'  # SyntaxError: missing parentheses","# Corrected code:
+f = open('data.txt', 'w')
+f.write('Test')
+f.close()
+# Output: File data.txt contains: Test","# Task: Determine what the following code will do when writing to a file.
+with open('log.txt', 'w') as f:
+    f.write('A\nB')","# Trace: Writes 'A\nB' to log.txt
+# Output: File log.txt contains:
+# A
+# B"
+"CSCI 102","Python","File Processing","Opening a file, Reading from a file, Writing to a file, Closing a file, Reading from Web","# Task: Write a program to read and print the contents of test.txt.
+# Input Example: File test.txt contains: Hello World!
+# Output Example: Hello World!","with open(""test.txt"", ""r"") as f:
+    content = f.read()
+    print(content)","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+f = open(""test.txt"")  # ValueError: missing mode","# Corrected code:
+f = open(""test.txt"", ""r"")
+print(f.read())
+f.close()
+# Output: (depends on test.txt content)","# Task: Determine what the following code will print after writing and reading a file.
+f = open(""nums.txt"", ""w"")
+f.write(""10\n20"")
+f.close()
+f = open(""nums.txt"", ""r"")
+print(f.readline())","# Trace: Writes ""10\n20"", reads first line ""10""
+# Output: 10"
+"CSCI 102","Python","File Processing","Opening a file, Reading from a file, Writing to a file, Closing a file, Reading from Web","# Task: Write a program to write ""Hello World!"" to a file named test.txt.
+# Output Example: File test.txt contains: Hello World!","with open(""test.txt"", ""w"") as f:
+    f.write(""Hello World!"")","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+f = open(""test.txt"", ""w"")
+f.write ""Text""  # SyntaxError: missing parentheses","# Corrected code:
+f = open(""test.txt"", ""w"")
+f.write(""Text"")
+f.close()
+# Output: File test.txt contains: Text","# Task: Determine what the following code will do when writing to a file.
+with open(""data.txt"", ""w"") as f:
+    f.write(""1\n2"")","# Trace: Writes ""1\n2"" to data.txt
+# Output: File data.txt contains:
+# 1
+# 2"
+"CSCI 102","Python","Data Collections","Lists, Tuples, Dictionary, Set","# Task: Write a program to create a dictionary with keys 'x' and 'y' and print the value of 'y'.
+# Output Example: 20","d = {'x': 10, 'y': 20}
+print(d['y'])","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+t = (1, [2, 3])  # TypeError: cannot modify tuple","# Corrected code:
+t = (1, (2, 3))
+print(t)
+# Output: (1, (2, 3))","# Task: Determine what the following code will print when accessing a list element.
+l = [5, 10, 15]
+print(l[2])","# Trace: l[2] = third element = 15
+# Output: 15"
+"CSCI 102","Python","Data Collections","Lists, Tuples, Dictionary, Set","# Task: Write a program to add 4 to a set {1, 2, 3} and print the result.
+# Output Example: {1, 2, 3, 4}","s = {1, 2, 3}
+s.add(4)
+print(s)","# Task: Identify and correct the syntax error in the following Python code:
+# Incorrect code:
+d = {1: 2, 1: 3  # SyntaxError: missing closing parenthesis","# Corrected code:
+d = {1: 2, 2: 3}
+print(d)
+# Output: {1: 2, 2: 3}","# Task: Determine what the following code will print when appending to a list.
+l = [1, 2]
+l.append(3)
+print(l[-1])","# Trace: l.append(3) adds 3, l[-1] = last element = 3
+# Output: 3"
+"CSCI 102","Python","Data Collections","Lists, Tuples, Dictionary, Set","# Task: Write a program to remove 2 from a set {1, 2, 3} and print the result.
+# Output Example: {1, 3}","s = {1, 2, 3}
+s.remove(2)
+print(s)","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+d = {'a': 1, 'a': 2}  # Duplicate key","# Corrected code:
+d = {'a': 1, 'b': 2}
+print(d)
+# Output: {'a': 1, 'b': 2}","# Task: Determine what the following code will print when modifying a list.
+l = [1, 2]
+l[0] = 3
+print(l[0])","# Trace: l[0] = 3, prints first element
+# Output: 3"
+"CSCI 102","Python","Data Collections","Lists, Tuples, Dictionary, Set","# Task: Write a program to create a dictionary with keys 'a' and 'b' and print the value of 'a'.
+# Output Example: 1","d = {""a"": 1, ""b"": 2}
+print(d[""a""])","# Task: Identify and correct the error in the following Python code:
+# Incorrect code:
+s = {1, 2, [3]}  # TypeError: unhashable type: 'list'","# Corrected code:
+s = {1, 2, 3}
+print(s)
+# Output: {1, 2, 3}","# Task: Determine what the following code will print when accessing a tuple element.
+t = (1, 2, 3)
+print(t[1])","# Trace: t[1] = second element = 2
+# Output: 2"
+"CSCI 112","C","Lecture 2: Introduction to C Programming","Arithmetic, Equality and Relational Operators","// Task: Write a C program to compute the remainder of 10 divided by 3.
+// Output Example: 1","#include <stdio.h>
+int main() {
+  int x = 10, y = 3;
+  printf(""%d"", x % y);
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C code:
+// Incorrect code:
+int x = 7;
+printf(""%d"", x)  // Missing semicolon
+// Error: Expected semicolon","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 7;
+  printf(""%d"", x);
+  return 0;
+}
+// Output: 7","// Task: Determine what the following C code will print when using an equality operator.
+#include <stdio.h>
+int main() {
+  int x = 5;
+  printf(""%d"", x != 5);
+  return 0;
+}","// Trace: x=5, x != 5 is false (0 in C)
+// Output: 0"
+"CSCI 112","C","Lecture 2: Introduction to C Programming","Arithmetic, Equality and Relational Operators","// Task: Write a C program to multiply two integers, 6 and 4, and print the result.
+// Output Example: 24","#include <stdio.h>
+int main() {
+  int x = 6, y = 4;
+  printf(""%d"", x * y);
+  return 0;
+}","// Task: Identify and correct the missing header in the following C code:
+// Incorrect code:
+int main() { printf(""%d"", 3); }  // Missing stdio.h
+// Error: Implicit declaration of printf","// Corrected code:
+#include <stdio.h>
+int main() {
+  printf(""%d"", 3);
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C code will print when using a relational operator.
+#include <stdio.h>
+int main() {
+  int a = 9;
+  printf(""%d"", a < 10);
+  return 0;
+}","// Trace: a=9, a < 10 is true (1 in C)
+// Output: 1"
+"CSCI 112","C","Lecture 2: Introduction to C Programming","Arithmetic , Equality and Relational Operators","// Task: Write a C program to print the sum of two integers, 5 and 3.
+// Output Example: 8","#include <stdio.h>
+int main() {
+  int a = 5, b = 3;
+  printf(""%d"", a + b);
+  return 0;
+}","// Task: Identify and correct the missing semicolon in the following C code:
+// Incorrect code:
+int a = 5
+printf(""%d"", a)  // Missing semicolon
+// Error: SyntaxError (missing semicolon)","// Corrected code:
+#include <stdio.h>
+int main() {
+  int a = 5;
+  printf(""%d"", a);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when comparing a value.
+#include <stdio.h>
+int main() {
+  int x = 10;
+  printf(""%d"", x > 5);
+  return 0;
+}","// Trace: x=10, x > 5 evaluates to true (1 in C)
+// Output: 1"
+"CSCI 112","C","Lecture 2: Introduction to C Programming","Arithmetic , Equality and Relational Operators","// Task: Write a C program to print the integer division of 7 by 2.
+// Output Example: 3","#include <stdio.h>
+int main() {
+  int x = 7, y = 2;
+  printf(""%d"", x / y);
+  return 0;
+}","// Task: Identify and correct the missing declaration in the following C code:
+// Incorrect code:
+x = 5;  // Missing declaration
+// Error: Undeclared identifier 'x'","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 5;
+  printf(""%d"", x);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when checking equality.
+#include <stdio.h>
+int main() {
+  int a = 8;
+  printf(""%d"", a == 8);
+  return 0;
+}","// Trace: a=8, a == 8 evaluates to true (1 in C)
+// Output: 1"
+"CSCI 112","C","Lecture 3: Structured Program Development","Control Structures, Assignment Operators","// Task: Write a C program to increment 5 by 3 and print the result.
+// Output Example: 8","#include <stdio.h>
+int main() {
+  int x = 5;
+  x += 3;
+  printf(""%d"", x);
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C code:
+// Incorrect code:
+int x = 6
+x++  // Missing semicolon
+// Error: Expected semicolon","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 6;
+  x++;
+  printf(""%d"", x);
+  return 0;
+}
+// Output: 7","// Task: Determine what the following C code will print based on a condition.
+#include <stdio.h>
+int main() {
+  int x = 0;
+  if (x == 0) printf(""Zero"");
+  return 0;
+}","// Trace: x=0, x == 0 is true, prints ""Zero""
+// Output: Zero"
+"CSCI 112","C","Lecture 3: Structured Program Development","Control Structures , Assignment Operators","// Task: Write a C program to check if 5 is positive and print ""Positive"" if true.
+// Output Example: Positive","#include <stdio.h>
+int main() {
+  int x = 5;
+  if (x > 0) printf(""Positive"");
+  return 0;
+}","// Task: Identify and correct the missing braces in the following C code:
+// Incorrect code:
+if (5 > 3)  // Missing braces
+printf(""Yes"");
+// Error: Potential logic error without braces","// Corrected code:
+#include <stdio.h>
+int main() {
+  if (5 > 3) {
+    printf(""Yes"");
+  }
+  return 0;
+}
+// Output: Yes","// Task: Determine what the following C code will print after modifying a variable.
+#include <stdio.h>
+int main() {
+  int a = 3;
+  a += 2;
+  printf(""%d"", a);
+  return 0;
+}","// Trace: a=3, a += 2 makes a=5
+// Output: 5"
+"CSCI 112","C","Lecture 3: Structured Program Development","Control Structures , Assignment Operators","// Task: Write a C program to subtract 4 from 10 and print the result.
+// Output Example: 6","#include <stdio.h>
+int main() {
+  int i = 10;
+  i -= 4;
+  printf(""%d"", i);
+  return 0;
+}","// Task: Identify and correct the missing semicolon in the following C code:
+// Incorrect code:
+int x = 5
+if x > 0 printf(""Yes"")  // Missing semicolon
+// Error: SyntaxError (missing semicolon)","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 5;
+  if (x > 0) printf(""Yes"");
+  return 0;
+}
+// Output: Yes","// Task: Determine what the following C code will print based on a condition.
+#include <stdio.h>
+int main() {
+  int x = 2;
+  if (x < 3) printf(""Small"");
+  return 0;
+}","// Trace: x=2, x < 3 is true, prints ""Small""
+// Output: Small"
+"CSCI 112","C","Lecture 3: Structured Program Development","Control Structures, Assignment Operators","// Task: Write a C program to check if -2 is negative and print ""Negative"".
+// Output Example: Negative","#include <stdio.h>
+int main() {
+  int x = -2;
+  if (x < 0) printf(""Negative"");
+  return 0;
+}","// Task: Identify and correct the logical error in the following C code:
+// Incorrect code:
+if (3 < 2) printf(""Yes"");  // Wrong condition
+// Error: Condition always false","// Corrected code:
+#include <stdio.h>
+int main() {
+  if (3 > 2) printf(""Yes"");
+  return 0;
+}
+// Output: Yes","// Task: Determine what the following C code will print after an assignment.
+#include <stdio.h>
+int main() {
+  int x = 4;
+  x *= 2;
+  printf(""%d"", x);
+  return 0;
+}","// Trace: x=4, x *= 2 makes x=8
+// Output: 8"
+"CSCI 112","C","Lecture 4: C Program Control","Repetition (for, while), Logical Operators","// Task: Write a C program to check if either 4 or -1 is positive and print a message.
+// Output Example: At least one positive","#include <stdio.h>
+int main() {
+  int a = 4, b = -1;
+  if (a > 0 || b > 0) printf(""At least one positive"");
+  return 0;
+}","// Task: Identify and correct the logical error in the following C code:
+// Incorrect code:
+if (5 > 3 && 5 < 3) printf(""True"");  // Impossible condition
+// Error: Condition always false","// Corrected code:
+#include <stdio.h>
+int main() {
+  if (5 > 3) printf(""True"");
+  return 0;
+}
+// Output: True","// Task: Determine what the following C code will print using a while loop.
+#include <stdio.h>
+int main() {
+  int x = 3;
+  while (x > 0) {
+    printf(""%d"", x);
+    x--;
+  }
+  return 0;
+}","// Trace: x=3, prints 3, x=2, prints 2, x=1, prints 1
+// Output: 321"
+"CSCI 112","C","Lecture 4: C Program Control","Repetition (for, while), Logical Operators","// Task: Write a C program to print numbers from 1 to 4 using a while loop.
+// Output Example: 1234","#include <stdio.h>
+int main() {
+  int i = 1;
+  while (i <= 4) {
+    printf(""%d"", i);
+    i++;
+  }
+  return 0;
+}","// Task: Identify and correct the infinite loop in the following C code:
+// Incorrect code:
+int i = 0; while (i < 5) printf(""%d"", i);  // Missing increment
+// Error: Infinite loop","// Corrected code:
+#include <stdio.h>
+int main() {
+  int i = 0;
+  while (i < 5) {
+    printf(""%d"", i);
+    i++;
+  }
+  return 0;
+}
+// Output: 01234","// Task: Determine what the following C code will print using a for loop.
+#include <stdio.h>
+int main() {
+  for (int i = 0; i < 3; i++) printf(""%d"", i);
+  return 0;
+}","// Trace: i=0, prints 0, i=1, prints 1, i=2, prints 2
+// Output: 012"
+"CSCI 112","C","Lecture 4: C Program Control","Repetition (for, while), Logical Operators","// Task: Write a C program to check if 5 and 3 are both positive and print a message.
+// Output Example: Both positive","#include <stdio.h>
+int main() {
+  int a = 5, b = 3;
+  if (a > 0 && b > 0) printf(""Both positive"");
+  return 0;
+}","// Task: Identify and correct the infinite loop in the following C code:
+// Incorrect code:
+while (1) printf(""Loop"");  // Infinite loop
+// Error: Infinite loop","// Corrected code:
+#include <stdio.h>
+int main() {
+  int i = 0;
+  while (i < 1) {
+    printf(""Loop"");
+    i++;
+  }
+  return 0;
+}
+// Output: Loop","// Task: Determine what the following C code will print using a for loop.
+#include <stdio.h>
+int main() {
+  for (int i = 1; i <= 3; i++) printf(""%d"", i);
+  return 0;
+}","// Trace: i=1, prints 1, i=2, prints 2, i=3, prints 3
+// Output: 123"
+"CSCI 112","C","Lecture 4: C Program Control","Repetition (for, while), Logical Operators","// Task: Write a C program to print numbers from 0 to 2 using a for loop.
+// Output Example: 0 1 2","#include <stdio.h>
+int main() {
+  for (int i = 0; i < 3; i++) printf(""%d "", i);
+  return 0;
+}","// Task: Identify and correct the missing declaration in the following C code:
+// Incorrect code:
+for (i = 0; i < 3; i++)  // Missing declaration
+printf(""%d"", i);
+// Error: Undeclared identifier 'i'","// Corrected code:
+#include <stdio.h>
+int main() {
+  for (int i = 0; i < 3; i++) printf(""%d"", i);
+  return 0;
+}
+// Output: 012","// Task: Determine what the following C code will print using a while loop.
+#include <stdio.h>
+int main() {
+  int i = 0;
+  while (i < 2) {
+    printf(""%d"", i);
+    i++;
+  }
+  return 0;
+}","// Trace: i=0, prints 0, i=1, prints 1, i=2, loop ends
+// Output: 01"
+"CSCI 112","C","Lecture 5: Functions","Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion","// Task: Write a C program to compute the cube root of 8 with two decimal places.
+// Equation: Result = ∛x
+// Note: Requires math.h and -lm flag
+// Output Example: 2.00","#include <math.h>
+#include <stdio.h>
+int main() {
+  printf(""%.2f"", cbrt(8));
+  return 0;
+}","// Task: Identify and correct the missing header in the following C code:
+// Incorrect code:
+int main() { pow(2, 3); }  // Missing math.h
+// Error: Undefined reference to pow","// Corrected code:
+#include <math.h>
+#include <stdio.h>
+int main() {
+  printf(""%.0f"", pow(2, 3));
+  return 0;
+}
+// Note: Compile with -lm flag
+// Output: 8","// Task: Determine what the following C code will print when decrementing.
+#include <stdio.h>
+int dec(int x) {
+  return x - 1;
+}
+int main() {
+  int x = 6;
+  printf(""%d"", dec(x));
+  return 0;
+}","// Trace: dec(6) returns 6 - 1 = 5
+// Output: 5"
+"CSCI 112","C","Lecture 5: Functions","Math Library Functions , functions (call by value, call by reference) , storage (static, external), Recursion","// Task: Write a C function to add 2 and 3 and print the result.
+// Output Example: 5","#include <stdio.h>
+int add(int a, int b) {
+  return a + b;
+}
+int main() {
+  printf(""%d"", add(2, 3));
+  return 0;
+}","// Task: Identify and correct the missing parameter types in the following C code:
+// Incorrect code:
+int add(a, b) { return a + b; }  // Missing types
+// Error: Parameter types not specified","// Corrected code:
+#include <stdio.h>
+int add(int a, int b) {
+  return a + b;
+}
+int main() {
+  printf(""%d"", add(1, 2));
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C code will print when squaring a number.
+#include <stdio.h>
+int square(int x) {
+  return x * x;
+}
+int main() {
+  printf(""%d"", square(4));
+  return 0;
+}","// Trace: square(4) returns 4 * 4 = 16
+// Output: 16"
+"CSCI 112","C","Lecture 5: Functions","Math Library Functions , functions (call by value, call by reference) , storage (static, external), Recursion","// Task: Write a C program to compute and print the square root of 16 with two decimal places.
+// Equation: Result = √x
+// Note: Requires math.h and -lm flag for compilation
+// Output Example: 4.00","#include <math.h>
+#include <stdio.h>
+int main() {
+  printf(""%.2f"", sqrt(16));
+  return 0;
+}","// Task: Identify and correct the missing include in the following C code:
+// Incorrect code:
+int main() { sqrt(4); }  // Missing include
+// Error: Undefined reference to sqrt","// Corrected code:
+#include <math.h>
+#include <stdio.h>
+int main() {
+  printf(""%.2f"", sqrt(4));
+  return 0;
+}
+// Note: Compile with -lm flag
+// Output: 2.00","// Task: Determine what the following C code will print when incrementing a value.
+#include <stdio.h>
+int inc(int x) {
+  return x + 1;
+}
+int main() {
+  int a = 5;
+  printf(""%d"", inc(a));
+  return 0;
+}","// Trace: inc(5) returns 5 + 1 = 6
+// Output: 6"
+"CSCI 112","C","Lecture 5: Functions","Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion","// Task: Write a C function to subtract 7 from 10 and print the result.
+// Output Example: 3","#include <stdio.h>
+int subtract(int a, int b) {
+  return a - b;
+}
+int main() {
+  printf(""%d"", subtract(10, 7));
+  return 0;
+}","// Task: Identify and correct the missing return type in the following C code:
+// Incorrect code:
+add(int a, int b) { return a + b; }  // Missing return type
+// Error: Function lacks return type","// Corrected code:
+#include <stdio.h>
+int add(int a, int b) {
+  return a + b;
+}
+int main() {
+  printf(""%d"", add(2, 3));
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when cubing a number.
+#include <stdio.h>
+int cube(int x) {
+  return x * x * x;
+}
+int main() {
+  printf(""%d"", cube(2));
+  return 0;
+}","// Trace: cube(2) = 2 * 2 * 2 = 8
+// Output: 8"
+"CSCI 112","C","Lecture 6: Arrays","Passing Arrays to Functions, sorting arrays","// Task: Write a C program to swap the first and last elements of an array {5, 2, 3} and print the first element.
+// Output Example: 3","#include <stdio.h>
+int main() {
+  int arr[] = {5, 2, 3};
+  int temp = arr[0];
+  arr[0] = arr[2];
+  arr[2] = temp;
+  printf(""%d"", arr[0]);
+  return 0;
+}","// Task: Identify and correct the initialization error in the following C code:
+// Incorrect code:
+int arr[] = 1;  // Invalid initialization
+// Error: Array initializer must be a list","// Corrected code:
+#include <stdio.h>
+int main() {
+  int arr[] = {1};
+  printf(""%d"", arr[0]);
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C code will print after modifying an array.
+#include <stdio.h>
+void inc_first(int arr[]) {
+  arr[0] += 1;
+}
+int main() {
+  int arr[] = {3, 4};
+  inc_first(arr);
+  printf(""%d"", arr[0]);
+  return 0;
+}","// Trace: arr[0]=3, inc_first makes arr[0]=4
+// Output: 4"
+"CSCI 112","C","Lecture 6: Arrays","Passing Arrays to Functions, sorting arrays","// Task: Write a C program to sort the first two elements of an array {3, 1, 2} and print the first element.
+// Equation: If arr[i] > arr[i+1], swap arr[i] and arr[i+1]
+// Output Example: 1","#include <stdio.h>
+int main() {
+  int arr[3] = {3, 1, 2};
+  for (int i = 0; i < 2; i++) {
+    if (arr[i] > arr[i+1]) {
+      int temp = arr[i];
+      arr[i] = arr[i+1];
+      arr[i+1] = temp;
+    }
+  }
+  printf(""%d"", arr[0]);
+  return 0;
+}","// Task: Identify and correct the missing array declaration in the following C code:
+// Incorrect code:
+arr[0] = 5;  // No declaration
+// Error: Undeclared identifier 'arr'","// Corrected code:
+#include <stdio.h>
+int main() {
+  int arr[1];
+  arr[0] = 5;
+  printf(""%d"", arr[0]);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print after modifying an array via a function.
+#include <stdio.h>
+void double_first(int arr[]) {
+  arr[0] *= 2;
+}
+int main() {
+  int a[] = {2, 3};
+  double_first(a);
+  printf(""%d"", a[0]);
+  return 0;
+}","// Trace: a[0]=2, double_first multiplies a[0] by 2, a[0]=4
+// Output: 4"
+"CSCI 112","C","Lecture 6: Arrays","Passing Arrays to Functions, sorting arrays","// Task: Write a C program to sum the elements of an array {2, 4, 6} using a function.
+// Output Example: 12","#include <stdio.h>
+int sum_array(int arr[], int n) {
+  int sum = 0;
+  for (int i = 0; i < n; i++) sum += arr[i];
+  return sum;
+}
+int main() {
+  int arr[] = {2, 4, 6};
+  printf(""%d"", sum_array(arr, 3));
+  return 0;
+}","// Task: Identify and correct the array bounds error in the following C code:
+// Incorrect code:
+int arr[2] = {1, 2}; arr[2] = 3;  // Out of bounds
+// Error: Array index out of bounds","// Corrected code:
+#include <stdio.h>
+int main() {
+  int arr[3] = {1, 2, 0};
+  arr[2] = 3;
+  printf(""%d"", arr[2]);
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C code will print when accessing an array.
+#include <stdio.h>
+int main() {
+  int arr[] = {10, 20, 30};
+  printf(""%d"", arr[0]);
+  return 0;
+}","// Trace: arr[0] = first element = 10
+// Output: 10"
+"CSCI 112","C","Lecture 6: Arrays","Passing Arrays to Functions, sorting arrays","// Task: Write a C program to print the elements of an array {1, 2, 3} using a function.
+// Output Example: 1 2 3","#include <stdio.h>
+void print_array(int arr[], int n) {
+  for (int i = 0; i < n; i++) printf(""%d "", arr[i]);
+}
+int main() {
+  int arr[] = {1, 2, 3};
+  print_array(arr, 3);
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C code:
+// Incorrect code:
+int arr[3] = 1, 2, 3;  // SyntaxError
+// Error: Invalid array initialization syntax","// Corrected code:
+#include <stdio.h>
+int main() {
+  int arr[3] = {1, 2, 3};
+  printf(""%d"", arr[0]);
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C code will print when accessing an array element.
+#include <stdio.h>
+int main() {
+  int arr[] = {5, 6, 7};
+  printf(""%d"", arr[1]);
+  return 0;
+}","// Trace: arr[1] accesses second element, which is 6
+// Output: 6"
+"CSCI 112","C","Lecture 7: Pointers","Pointer Operators &, *, calling by reference, constant, Pointer Expressions and Pointer Arithmetic, relationship Between Pointers and Arrays","// Task: Write a C program to print the value of a variable using a pointer.
+// Output Example: 10","#include <stdio.h>
+int main() {
+  int x = 10;
+  int *p = &x;
+  printf(""%d"", *p);
+  return 0;
+}","// Task: Identify and correct the uninitialized pointer error in the following C code:
+// Incorrect code:
+int *p; *p = 5;  // Uninitialized pointer
+// Error: Uninitialized pointer dereference","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 5;
+  int *p = &x;
+  printf(""%d"", *p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print after modifying a variable via a pointer.
+#include <stdio.h>
+int main() {
+  int a = 7;
+  int *p = &a;
+  *p += 1;
+  printf(""%d"", a);
+  return 0;
+}","// Trace: a=7, *p increments a to 8
+// Output: 8"
+"CSCI 112","C","Lecture 7: Pointers","Pointer Operators &, *, calling by reference, constant, Pointer Expressions and Pointer Arithmetic, relationship Between Pointers and Arrays","// Task: Write a C program to double a variable using a pointer and print it.
+// Output Example: 8","#include <stdio.h>
+int main() {
+  int x = 4;
+  int *p = &x;
+  *p *= 2;
+  printf(""%d"", x);
+  return 0;
+}","// Task: Identify and correct the dereference error in the following C code:
+// Incorrect code:
+int x = 3; int *p; p = x;  // Wrong assignment
+// Error: Invalid pointer assignment","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 3;
+  int *p = &x;
+  printf(""%d"", *p);
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C code will print using pointer arithmetic.
+#include <stdio.h>
+int main() {
+  int arr[] = {5, 6, 7};
+  int *p = arr;
+  printf(""%d"", *(p + 2));
+  return 0;
+}","// Trace: p points to arr[0], *(p + 2) = arr[2] = 7
+// Output: 7"
+"CSCI 112","C","Lecture 7: Pointers","Pointer Operators &, *, calling by reference, constant, Pointer Expressions and Pointer Arithmetic, relationship Between Pointers and Arrays","// Task: Write a C program to swap two integers (1 and 2) using pointers and print the result.
+// Output Example: 2 1","#include <stdio.h>
+void swap(int *a, int *b) {
+  int temp = *a;
+  *a = *b;
+  *b = temp;
+}
+int main() {
+  int x = 1, y = 2;
+  swap(&x, &y);
+  printf(""%d %d"", x, y);
+  return 0;
+}","// Task: Identify and correct the incorrect pointer assignment in the following C code:
+// Incorrect code:
+int x = 5; int *p = x;  // Wrong assignment
+// Error: Invalid pointer initialization","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 5;
+  int *p = &x;
+  printf(""%d"", *p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when using pointer arithmetic on an array.
+#include <stdio.h>
+int main() {
+  int arr[] = {1, 2};
+  int *p = arr;
+  printf(""%d"", *(p + 1));
+  return 0;
+}","// Trace: p points to arr[0], *(p + 1) accesses arr[1]=2
+// Output: 2"
+"CSCI 112","C","Lecture 7: Pointers","Pointer Operators &, *, calling by reference, constant, Pointer Expressions and Pointer Arithmetic, relationship Between Pointers and Arrays","// Task: Write a C program to increment two integers (3 and 4) using pointers and print them.
+// Output Example: 4 5","#include <stdio.h>
+void inc(int *a, int *b) {
+  (*a)++;
+  (*b)++;
+}
+int main() {
+  int x = 3, y = 4;
+  inc(&x, &y);
+  printf(""%d %d"", x, y);
+  return 0;
+}","// Task: Identify and correct the null pointer error in the following C code:
+// Incorrect code:
+int *p = NULL; *p = 5;  // Null pointer dereference
+// Error: Segmentation fault","// Corrected code:
+#include <stdio.h>
+int main() {
+  int x = 5;
+  int *p = &x;
+  printf(""%d"", *p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print after pointer modification.
+#include <stdio.h>
+int main() {
+  int x = 2;
+  int *p = &x;
+  *p = 10;
+  printf(""%d"", x);
+  return 0;
+}","// Trace: *p sets x to 10
+// Output: 10"
+"CSCI 112","C","Lecture 8: Characters and Strings","Character libraries, string libraries, Standard Input/Output, Search Functions, Memory Functions","// Task: Write a C program to print the first character of the string ""code"".
+// Output Example: c","#include <stdio.h>
+int main() {
+  char s[] = ""code"";
+  printf(""%c"", s[0]);
+  return 0;
+}","// Task: Identify and correct the error in the following C code:
+// Incorrect code:
+char s[2] = ""abc"";  // Buffer overflow
+// Error: String too large for array","// Corrected code:
+#include <stdio.h>
+int main() {
+  char s[4] = ""abc"";
+  printf(""%s"", s);
+  return 0;
+}
+// Output: abc","// Task: Determine what the following C code will print when modifying a character.
+#include <stdio.h>
+int main() {
+  char c = 'X';
+  printf(""%c"", c + 1);
+  return 0;
+}","// Trace: c='X' (ASCII 88), c + 1 = 89 ('Y')
+// Output: Y"
+"CSCI 112","C","Lecture 8: Characters and Strings","Character libraries, string libraries, Standard Input/Output, Search Functions, Memory Functions","// Task: Write a C program to copy the string ""test"" into an array and print it.
+// Output Example: test","#include <stdio.h>
+#include <string.h>
+int main() {
+  char s[10];
+  strcpy(s, ""test"");
+  printf(""%s"", s);
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C code:
+// Incorrect code:
+printf(""%s"", ""hi""  // Missing parenthesis
+// Error: SyntaxError (missing closing parenthesis)","// Corrected code:
+#include <stdio.h>
+int main() {
+  printf(""%s"", ""hi"");
+  return 0;
+}
+// Output: hi","// Task: Determine what the following C code will print when accessing a string character.
+#include <stdio.h>
+#include <string.h>
+int main() {
+  char s[] = ""abc"";
+  printf(""%c"", s[1]);
+  return 0;
+}","// Trace: s[1] accesses second character 'b'
+// Output: b"
+"CSCI 112","C","Lecture 8: Characters and Strings","Character libraries, string libraries, Standard Input/Output, Search Functions, Memory Functions","// Task: Write a C program to print the length of the string ""hello"".
+// Output Example: 5","#include <stdio.h>
+#include <string.h>
+int main() {
+  char s[] = ""hello"";
+  printf(""%d"", strlen(s));
+  return 0;
+}","// Task: Identify and correct the incorrect char declaration in the following C code:
+// Incorrect code:
+char s = ""hi"";  // Wrong type
+// Error: Invalid initialization of char with string","// Corrected code:
+#include <stdio.h>
+int main() {
+  char s[] = ""hi"";
+  printf(""%s"", s);
+  return 0;
+}
+// Output: hi","// Task: Determine what the following C code will print when incrementing a character.
+#include <stdio.h>
+int main() {
+  char c = 'A';
+  printf(""%c"", c + 1);
+  return 0;
+}","// Trace: c='A' (ASCII 65), c + 1 = 66 ('B')
+// Output: B"
+"CSCI 112","C","Lecture 8: Characters and Strings","Character libraries, string libraries, Standard Input/Output, Search Functions, Memory Functions","// Task: Write a C program to concatenate two strings ""hi"" and ""ya"" and print the result.
+// Output Example: hiya","#include <stdio.h>
+#include <string.h>
+int main() {
+  char s[5] = ""hi"";
+  strcat(s, ""ya"");
+  printf(""%s"", s);
+  return 0;
+}","// Task: Identify and correct the error in the following C code:
+// Incorrect code:
+strlen(""test"");  // Missing string.h
+// Error: Implicit declaration of strlen","// Corrected code:
+#include <stdio.h>
+#include <string.h>
+int main() {
+  printf(""%d"", strlen(""test""));
+  return 0;
+}
+// Output: 4","// Task: Determine what the following C code will print when accessing a string.
+#include <stdio.h>
+int main() {
+  char s[] = ""xyz"";
+  printf(""%c"", s[2]);
+  return 0;
+}","// Trace: s[2] = third character = 'z'
+// Output: z"
+"CSCI 112","C","Lecture 9: C Structs","Initializing Structures , accessing members, typedef , Unions , Bitwise Operators , Bit Fields , Enumeration","// Task: Write a C program to define a Point struct with x=3, y=4 and print x.
+// Output Example: 3","#include <stdio.h>
+struct Point {
+  int x, y;
+};
+int main() {
+  struct Point p = {3, 4};
+  printf(""%d"", p.x);
+  return 0;
+}","// Task: Identify and correct the missing struct declaration in the following C code:
+// Incorrect code:
+struct Point { int x; }
+printf(""%d"", p.x);  // Missing declaration
+// Error: Undeclared identifier 'p'","// Corrected code:
+#include <stdio.h>
+struct Point { int x; };
+int main() {
+  struct Point p = {5};
+  printf(""%d"", p.x);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when accessing a struct member.
+#include <stdio.h>
+struct Data { int a; };
+int main() {
+  struct Data d = {7};
+  printf(""%d"", d.a);
+  return 0;
+}","// Trace: d.a=7, prints 7
+// Output: 7"
+"CSCI 112","C","Lecture 9: C Structs","Initializing Structures , accessing members, typedef , Unions , Bitwise Operators , Bit Fields , Enumeration","// Task: Write a C program using typedef to create a Num struct with n=10 and print it.
+// Output Example: 10","#include <stdio.h>
+typedef struct {
+  int n;
+} Num;
+int main() {
+  Num num = {10};
+  printf(""%d"", num.n);
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C code:
+// Incorrect code:
+union U { int a; } u = 5;  // SyntaxError
+// Error: Invalid union initialization","// Corrected code:
+#include <stdio.h>
+union U { int a; };
+int main() {
+  union U u = {5};
+  printf(""%d"", u.a);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when using a bitwise operator.
+#include <stdio.h>
+int main() {
+  int x = 1;
+  printf(""%d"", x << 1);
+  return 0;
+}","// Trace: x=1, x << 1 shifts to 2
+// Output: 2"
+"CSCI 112","C","Lecture 9: C Structs","Initializing Structures, accessing members, typedef, Unions, Bitwise Operators, Bit Fields, Enumeration","// Task: Write a C program to define a Rect struct with width=5, height=6 and print width.
+// Output Example: 5","#include <stdio.h>
+struct Rect {
+  int width, height;
+};
+int main() {
+  struct Rect r = {5, 6};
+  printf(""%d"", r.width);
+  return 0;
+}","// Task: Identify and correct the error in the following C code:
+// Incorrect code:
+struct Box { int x; } b; b.x = 4;  // Missing semicolon
+// Error: Expected semicolon","// Corrected code:
+#include <stdio.h>
+struct Box { int x; };
+int main() {
+  struct Box b;
+  b.x = 4;
+  printf(""%d"", b.x);
+  return 0;
+}
+// Output: 4","// Task: Determine what the following C code will print when using a bitwise operator.
+#include <stdio.h>
+int main() {
+  int x = 2;
+  printf(""%d"", x >> 1);
+  return 0;
+}","// Trace: x=2, x >> 1 shifts to 1
+// Output: 1"
+"CSCI 112","C","Lecture 9: C Structs","Initializing Structures, accessing members, typedef, Unions, Bitwise Operators, Bit Fields, Enumeration","// Task: Write a C program using typedef to create a Coord struct with x=7 and print it.
+// Output Example: 7","#include <stdio.h>
+typedef struct {
+  int x;
+} Coord;
+int main() {
+  Coord c = {7};
+  printf(""%d"", c.x);
+  return 0;
+}","// Task: Identify and correct the error in the following C code:
+// Incorrect code:
+enum Color { RED, BLUE } c = 1;  // Invalid initialization
+// Error: Incompatible type","// Corrected code:
+#include <stdio.h>
+enum Color { RED, BLUE };
+int main() {
+  enum Color c = BLUE;
+  printf(""%d"", c);
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C code will print when accessing a union.
+#include <stdio.h>
+union Val { int i; char c; };
+int main() {
+  union Val v;
+  v.i = 65;
+  printf(""%c"", v.c);
+  return 0;
+}","// Trace: v.i=65, v.c interprets as 'A'
+// Output: A"
+"CSCI 112","C","Lecture 11: Data Structures","Self-Referential Structures, Dynamic Memory Allocation, linked list","// Task: Write a C program to create a linked list node with data 8 and print it.
+// Output Example: 8","#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+  int data;
+  struct Node* next;
+};
+int main() {
+  struct Node* n = malloc(sizeof(struct Node));
+  n->data = 8;
+  printf(""%d"", n->data);
+  free(n);
+  return 0;
+}","// Task: Identify and correct the error in the following C code:
+// Incorrect code:
+struct Node { int data; }; struct Node* p; p->data = 6;  // No allocation
+// Error: Null pointer dereference","// Corrected code:
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; };
+int main() {
+  struct Node* p = malloc(sizeof(struct Node));
+  p->data = 6;
+  printf(""%d"", p->data);
+  free(p);
+  return 0;
+}
+// Output: 6","// Task: Determine what the following C code will print for a linked list node.
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node* next; };
+int main() {
+  struct Node* n = malloc(sizeof(struct Node));
+  n->data = 9;
+  n->next = NULL;
+  printf(""%d"", n->data);
+  free(n);
+  return 0;
+}","// Trace: Sets data=9, prints 9, frees memory
+// Output: 9"
+"CSCI 112","C","Lecture 11: Data Structures","Self-Referential Structures , Dynamic Memory Allocation , linked list","// Task: Write a C program to create a linked list with two nodes (1 and 2) and print the second node's data.
+// Output Example: 2","#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+  int data;
+  struct Node* next;
+};
+int main() {
+  struct Node* head = malloc(sizeof(struct Node));
+  head->data = 1;
+  head->next = malloc(sizeof(struct Node));
+  head->next->data = 2;
+  printf(""%d"", head->next->data);
+  free(head->next);
+  free(head);
+  return 0;
+}","// Task: Identify and correct the use-after-free error in the following C code:
+// Incorrect code:
+free(p); p->data = 5;  // Use after free
+// Error: Use-after-free","// Corrected code:
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+  int* p = malloc(sizeof(int));
+  *p = 5;
+  printf(""%d"", *p);
+  free(p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print after dynamic memory allocation.
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+  int* p = malloc(sizeof(int));
+  *p = 7;
+  printf(""%d"", *p);
+  free(p);
+  return 0;
+}","// Trace: Allocates memory, sets *p=7, prints 7, frees memory
+// Output: 7"
+"CSCI 112","C","Lecture 11: Data Structures","Self-Referential Structures , Dynamic Memory Allocation , linked list","// Task: Write a C program to create a linked list node with data 5 and print it.
+// Output Example: 5","#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+  int data;
+  struct Node* next;
+};
+int main() {
+  struct Node* p = malloc(sizeof(struct Node));
+  p->data = 5;
+  printf(""%d"", p->data);
+  free(p);
+  return 0;
+}","// Task: Identify and correct the missing memory allocation in the following C code:
+// Incorrect code:
+struct Node { int data; }; p->data = 5;  // No allocation
+// Error: Use of undeclared identifier 'p'","// Corrected code:
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; };
+int main() {
+  struct Node* p = malloc(sizeof(struct Node));
+  p->data = 5;
+  printf(""%d"", p->data);
+  free(p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print when creating a linked list node.
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node* next; };
+int main() {
+  struct Node* p = malloc(sizeof(struct Node));
+  p->data = 10;
+  p->next = NULL;
+  printf(""%d"", p->data);
+  free(p);
+  return 0;
+}","// Trace: Allocates node, sets data=10, prints data, frees memory
+// Output: 10"
+"CSCI 112","C","Lecture 11: Data Structures","Self-Referential Structures, Dynamic Memory Allocation, linked list","// Task: Write a C program to create a linked list with nodes containing 10 and 20, and print the first node's data.
+// Output Example: 10","#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+  int data;
+  struct Node* next;
+};
+int main() {
+  struct Node* head = malloc(sizeof(struct Node));
+  head->data = 10;
+  head->next = malloc(sizeof(struct Node));
+  head->next->data = 20;
+  printf(""%d"", head->data);
+  free(head->next);
+  free(head);
+  return 0;
+}","// Task: Identify and correct the memory leak in the following C code:
+// Incorrect code:
+struct Node* p = malloc(sizeof(struct Node)); p->data = 5;  // No free
+// Error: Memory leak","// Corrected code:
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; };
+int main() {
+  struct Node* p = malloc(sizeof(struct Node));
+  p->data = 5;
+  printf(""%d"", p->data);
+  free(p);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C code will print for a linked list.
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node* next; };
+int main() {
+  struct Node* head = malloc(sizeof(struct Node));
+  head->data = 15;
+  head->next = NULL;
+  printf(""%d"", head->data);
+  free(head);
+  return 0;
+}","// Trace: head->data=15, prints 15, frees memory
+// Output: 15"
+"CSCI 112","C++","Lecture 12: Classes, objects, and references","C++ Standard Library, References and Reference Parameters, Function Overloading, Function Templates","// Task: Write a C++ program to swap two integers (2 and 3) using references and print them.
+// Output Example: 3 2","#include <iostream>
+using namespace std;
+void swap(int& a, int& b) {
+  int temp = a;
+  a = b;
+  b = temp;
+}
+int main() {
+  int x = 2, y = 3;
+  swap(x, y);
+  cout << x << "" "" << y;
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+void inc(int x) { x++; }  // Pass by value
+// Error: x not modified","// Corrected code:
+#include <iostream>
+using namespace std;
+void inc(int& x) { x++; }
+int main() {
+  int x = 5;
+  inc(x);
+  cout << x;
+  return 0;
+}
+// Output: 6","// Task: Determine what the following C++ code will print with function overloading.
+#include <iostream>
+using namespace std;
+int sum(int a, int b) { return a + b; }
+int sum(int a, int b, int c) { return a + b + c; }
+int main() {
+  cout << sum(2, 3, 4);
+  return 0;
+}","// Trace: Calls sum(2, 3, 4), returns 2 + 3 + 4 = 9
+// Output: 9"
+"CSCI 112","C++","Lecture 12: Classes, objects, and references","C++ Standard Library, References and Reference Parameters, Function Overloading, Function Templates","// Task: Write a C++ program to create a Circle class with radius=3 and print it.
+// Output Example: 3","#include <iostream>
+using namespace std;
+class Circle {
+public:
+  int radius;
+  Circle(int r) : radius(r) {}
+};
+int main() {
+  Circle c(3);
+  cout << c.radius;
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+class Shape { int x; }; Shape s; s.x = 2;  // Private member
+// Error: x is inaccessible","// Corrected code:
+#include <iostream>
+using namespace std;
+class Shape {
+public:
+  int x;
+  Shape(int x_) : x(x_) {}
+};
+int main() {
+  Shape s(2);
+  cout << s.x;
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print for a class.
+#include <iostream>
+using namespace std;
+class Item {
+public:
+  int value;
+  Item(int v) : value(v) {}
+};
+int main() {
+  Item i(5);
+  cout << i.value;
+  return 0;
+}","// Trace: Item i(5) sets value=5, prints 5
+// Output: 5"
+"CSCI 112","C++","Lecture 12: Classes, objects, and references","C++ Standard Library , References and Reference Parameters , Function Overloading , Function Templates","// Task: Write a C++ program to create a Point class with x=5 and print it.
+// Output Example: 5","#include <iostream>
+using namespace std;
+class Point {
+public:
+  int x;
+  Point(int x_) : x(x_) {}
+};
+int main() {
+  Point p(5);
+  cout << p.x;
+  return 0;
+}","// Task: Identify and correct the missing constructor in the following C++ code:
+// Incorrect code:
+class Point { int x; };  // No constructor
+// Error: No constructor to initialize object","// Corrected code:
+#include <iostream>
+using namespace std;
+class Point {
+public:
+  int x;
+  Point(int x_) : x(x_) {}
+};
+int main() {
+  Point p(3);
+  cout << p.x;
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ code will print when accessing a class member.
+#include <iostream>
+using namespace std;
+class Box {
+public:
+  int size;
+  Box(int s) : size(s) {}
+};
+int main() {
+  Box b(4);
+  cout << b.size;
+  return 0;
+}","// Trace: Box b(4) sets size=4, prints 4
+// Output: 4"
+"CSCI 112","C++","Lecture 12: Classes, objects, and references","C++ Standard Library , References and Reference Parameters , Function Overloading , Function Templates","// Task: Write a C++ program to increment a variable by reference and print it.
+// Output Example: 6","#include <iostream>
+using namespace std;
+void inc(int& x) {
+  x++;
+}
+int main() {
+  int a = 5;
+  inc(a);
+  cout << a;
+  return 0;
+}","// Task: Identify and correct the missing include in the following C++ code:
+// Incorrect code:
+void f(int& x) { x++; } int a; f(a);  // No include
+// Error: Missing iostream and main function","// Corrected code:
+#include <iostream>
+using namespace std;
+void f(int& x) { x++; }
+int main() {
+  int a = 1;
+  f(a);
+  cout << a;
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when using function overloading.
+#include <iostream>
+using namespace std;
+int add(int a, int b) { return a + b; }
+int add(int a, int b, int c) { return a + b + c; }
+int main() {
+  cout << add(1, 2);
+  return 0;
+}","// Trace: Calls add(1, 2), returns 1 + 2 = 3
+// Output: 3"
+"CSCI 112","C++","Lecture 13: C++ Program Structure and OO Concepts","Class Scope , Controlling Access to Members , Constructors, Default Arguments with Constructors, Destructors","// Task: Write a C++ program with a Car class having a default speed of 0 and print it.
+// Output Example: 0","#include <iostream>
+using namespace std;
+class Car {
+private:
+  int speed;
+public:
+  Car(int s = 0) : speed(s) {}
+  int getSpeed() { return speed; }
+};
+int main() {
+  Car c;
+  cout << c.getSpeed();
+  return 0;
+}","// Task: Identify and correct the access issue in the following C++ code:
+// Incorrect code:
+class Car { int speed; };  // Private by default
+// Error: speed is inaccessible","// Corrected code:
+#include <iostream>
+using namespace std;
+class Car {
+public:
+  int speed;
+  Car(int s) : speed(s) {}
+};
+int main() {
+  Car c(10);
+  cout << c.speed;
+  return 0;
+}
+// Output: 10","// Task: Determine what the following C++ code will print with a default constructor.
+#include <iostream>
+using namespace std;
+class Box {
+public:
+  int x;
+  Box(int x_ = 1) : x(x_) {}
+};
+int main() {
+  Box b;
+  cout << b.x;
+  return 0;
+}","// Trace: Box b uses default x_=1, prints 1
+// Output: 1"
+"CSCI 112","C++","Lecture 13: C++ Program Structure and OO Concepts","Class Scope , Controlling Access to Members , Constructors, Default Arguments with Constructors, Destructors","// Task: Write a C++ program with a class that prints messages when created and destroyed.
+// Output Example: CreatedDestroyed","#include <iostream>
+using namespace std;
+class Test {
+public:
+  Test() { cout << ""Created""; }
+  ~Test() { cout << ""Destroyed""; }
+};
+int main() {
+  Test t;
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C++ code:
+// Incorrect code:
+class Test { public: Test };  // SyntaxError
+// Error: Missing constructor body","// Corrected code:
+#include <iostream>
+using namespace std;
+class Test {
+public:
+  Test() { cout << ""Hi""; }
+};
+int main() {
+  Test t;
+  return 0;
+}
+// Output: Hi","// Task: Determine what the following C++ code will print when accessing a private member.
+#include <iostream>
+using namespace std;
+class Data {
+private:
+  int val;
+public:
+  Data(int v) : val(v) {}
+  int get() { return val; }
+};
+int main() {
+  Data d(3);
+  cout << d.get();
+  return 0;
+}","// Trace: Data d(3) sets val=3, get() returns 3
+// Output: 3"
+"CSCI 112","C++","Lecture 13: C++ Program Structure and OO Concepts","Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors","// Task: Write a C++ program with a Book class having a default page count of 100 and print it.
+// Output Example: 100","#include <iostream>
+using namespace std;
+class Book {
+private:
+  int pages;
+public:
+  Book(int p = 100) : pages(p) {}
+  int getPages() { return pages; }
+};
+int main() {
+  Book b;
+  cout << b.getPages();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+class Box { private: int x; }; Box b; b.x = 3;  // Private member
+// Error: x is inaccessible","// Corrected code:
+#include <iostream>
+using namespace std;
+class Box {
+public:
+  int x;
+  Box(int x_) : x(x_) {}
+};
+int main() {
+  Box b(3);
+  cout << b.x;
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ code will print with a destructor.
+#include <iostream>
+using namespace std;
+class Test {
+public:
+  Test() {}
+  ~Test() { cout << ""Done""; }
+};
+int main() {
+  Test t;
+  return 0;
+}","// Trace: Object created, destroyed at scope end, prints ""Done""
+// Output: Done"
+"CSCI 112","C++","Lecture 13: C++ Program Structure and OO Concepts","Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors","// Task: Write a C++ program with a class that tracks object creation count.
+// Output Example: 1","#include <iostream>
+using namespace std;
+class Counter {
+private:
+  static int count;
+public:
+  Counter() { count++; }
+  static int getCount() { return count; }
+};
+int Counter::count = 0;
+int main() {
+  Counter c;
+  cout << Counter::getCount();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+class Item { public: Item() };  // Missing body
+// Error: Invalid constructor syntax","// Corrected code:
+#include <iostream>
+using namespace std;
+class Item {
+public:
+  Item() { cout << ""Created""; }
+};
+int main() {
+  Item i;
+  return 0;
+}
+// Output: Created","// Task: Determine what the following C++ code will print with a private member.
+#include <iostream>
+using namespace std;
+class Value {
+private:
+  int x;
+public:
+  Value(int x_) : x(x_) {}
+  int getX() { return x; }
+};
+int main() {
+  Value v(4);
+  cout << v.getX();
+  return 0;
+}","// Trace: Value v(4) sets x=4, getX() returns 4
+// Output: 4"
+"CSCI 207","C++","Lecture 1: Review of OO Programming, Part I.","Classes and objects, member functions","// Task: Write a C++ program with a Book class to update its price and print it.
+// Output Example: 25","#include <iostream>
+using namespace std;
+class Book {
+public:
+  int price;
+  Book(int p) : price(p) {}
+  void updatePrice(int p) { price = p; }
+};
+int main() {
+  Book b(20);
+  b.updatePrice(25);
+  cout << b.price;
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C++ code:
+// Incorrect code:
+class B { int p; B(int p) };  // SyntaxError (missing braces)
+// Error: Constructor body missing","// Corrected code:
+#include <iostream>
+using namespace std;
+class B {
+public:
+  int p;
+  B(int p_) : p(p_) {}
+  void print() { cout << p; }
+};
+int main() {
+  B b(10);
+  b.print();
+  return 0;
+}
+// Output: 10","// Task: Determine what the following C++ code will print when accessing a class member.
+#include <iostream>
+using namespace std;
+class Product {
+public:
+  int code;
+  Product(int c) : code(c) {}
+  int getCode() { return code; }
+};
+int main() {
+  Product p(123);
+  cout << p.getCode();
+  return 0;
+}","// Trace: Product p(123) sets code=123, getCode() returns 123
+// Output: 123"
+"CSCI 207","C++","Lecture 1: Review of OO Programming, Part I.","Classes and objects, member functions","// Task: Write a C++ program with a Car class to store a model and print it.
+// Output Example: Toyota","#include <iostream>
+#include <string>
+using namespace std;
+class Car {
+public:
+  string model;
+  Car(string m) : model(m) {}
+  void display() { cout << model; }
+};
+int main() {
+  Car c(""Toyota"");
+  c.display();
+  return 0;
+}","// Task: Identify and correct the missing member function in the following C++ code:
+// Incorrect code:
+class C { string m; void show(); };  // No implementation
+// Error: Function show() not defined","// Corrected code:
+#include <iostream>
+#include <string>
+using namespace std;
+class C {
+public:
+  string m;
+  C(string m_) : m(m_) {}
+  void show() { cout << m; }
+};
+int main() {
+  C c(""Honda"");
+  c.show();
+  return 0;
+}
+// Output: Honda","// Task: Determine what the following C++ code will print when accessing a class member.
+#include <iostream>
+using namespace std;
+class Vehicle {
+public:
+  int speed;
+  Vehicle(int s) : speed(s) {}
+  int getSpeed() { return speed; }
+};
+int main() {
+  Vehicle v(60);
+  cout << v.getSpeed();
+  return 0;
+}","// Trace: Vehicle v(60) sets speed=60, getSpeed() returns 60
+// Output: 60"
+"CSCI 207","C++","Lecture 1: Review of OO Programming, Part I.","Classes and objects, member functions","// Task: Write a C++ program with a Box class to increase its size and print it.
+// Output Example: 4","#include <iostream>
+using namespace std;
+class Box {
+public:
+  int size;
+  Box(int s) : size(s) {}
+  void increase() { size++; }
+};
+int main() {
+  Box b(3);
+  b.increase();
+  cout << b.size;
+  return 0;
+}","// Task: Identify and correct the syntax error in the following C++ code:
+// Incorrect code:
+class B { int x; void f() };  // SyntaxError (missing semicolon, incomplete function)
+// Error: Missing semicolon and function body","// Corrected code:
+#include <iostream>
+using namespace std;
+class B {
+public:
+  int x;
+  B(int x_) : x(x_) {}
+  void f() { cout << x; }
+};
+int main() {
+  B b(1);
+  b.f();
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when accessing a class member.
+#include <iostream>
+using namespace std;
+class Item {
+public:
+  int id;
+  Item(int i) : id(i) {}
+  int getId() { return id; }
+};
+int main() {
+  Item i(7);
+  cout << i.getId();
+  return 0;
+}","// Trace: Item i(7) sets id=7, getId() returns 7
+// Output: 7"
+"CSCI 207","C++","Lecture 1: Review of OO Programming, Part I.","Classes and objects, member functions","// Task: Write a C++ program with a Student class to store a name and print it.
+// Output Example: Alice","#include <iostream>
+#include <string>
+using namespace std;
+class Student {
+public:
+  string name;
+  Student(string n) : name(n) {}
+  void print() { cout << name; }
+};
+int main() {
+  Student s(""Alice"");
+  s.print();
+  return 0;
+}","// Task: Identify and correct the missing implementation in the following C++ code:
+// Incorrect code:
+class S { string n; S(string n); };  // No implementation
+// Error: Constructor not defined","// Corrected code:
+#include <iostream>
+#include <string>
+using namespace std;
+class S {
+public:
+  string n;
+  S(string n_) : n(n_) {}
+};
+int main() {
+  S s(""Bob"");
+  cout << s.n;
+  return 0;
+}
+// Output: Bob","// Task: Determine what the following C++ code will print when accessing a class member.
+#include <iostream>
+using namespace std;
+class Person {
+public:
+  int age;
+  Person(int a) : age(a) {}
+  int getAge() { return age; }
+};
+int main() {
+  Person p(25);
+  cout << p.getAge();
+  return 0;
+}","// Trace: Person p(25) sets age=25, getAge() returns 25
+// Output: 25"
+"CSCI 207","C++","Lecture 2: Review of OO Programming, Part II","Getter and Setter , Function Overloading, Function Templates, Generic Classes, Inheritance , function overriding","// Task: Write a C++ program with a Person class using getters and setters to manage age.
+// Output Example: 30","#include <iostream>
+using namespace std;
+class Person {
+private:
+  int age;
+public:
+  void setAge(int a) { age = a; }
+  int getAge() { return age; }
+};
+int main() {
+  Person p;
+  p.setAge(30);
+  cout << p.getAge();
+  return 0;
+}","// Task: Identify and correct the missing member variable in the following C++ code:
+// Incorrect code:
+class P { int getAge() { return age; } };  // No age variable
+// Error: Undefined identifier 'age'","// Corrected code:
+#include <iostream>
+using namespace std;
+class P {
+private:
+  int age;
+public:
+  int getAge() { return age; }
+  P(int a) : age(a) {}
+};
+int main() {
+  P p(5);
+  cout << p.getAge();
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when using inheritance and overriding.
+#include <iostream>
+using namespace std;
+class Base {
+public:
+  virtual void show() { cout << ""Base""; }
+};
+class Derived : public Base {
+  void show() { cout << ""Derived""; }
+};
+int main() {
+  Base* b = new Derived();
+  b->show();
+  delete b;
+  return 0;
+}","// Trace: Base* b points to Derived object, virtual show() calls Derived::show()
+// Output: Derived"
+"CSCI 207","C++","Lecture 2: Review of OO Programming, Part II","Getter and Setter , Function Overloading, Function Templates, Generic Classes, Inheritance , function overriding","// Task: Write a C++ program with a generic Box class to store and retrieve an integer value.
+// Output Example: 10","#include <iostream>
+using namespace std;
+template <typename T>
+class Box {
+public:
+  T value;
+  Box(T v) : value(v) {}
+  T getValue() { return value; }
+};
+int main() {
+  Box<int> b(10);
+  cout << b.getValue();
+  return 0;
+}","// Task: Identify and correct the missing return statement in the following C++ code:
+// Incorrect code:
+int add(int a, int b) { a + b; }  // No return
+// Error: Function does not return a value","// Corrected code:
+#include <iostream>
+using namespace std;
+int add(int a, int b) { return a + b; }
+int main() {
+  cout << add(2, 3);
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when using overloaded functions.
+#include <iostream>
+using namespace std;
+int max(int a, int b) { return a > b ? a : b; }
+float max(float a, float b) { return a > b ? a : b; }
+int main() {
+  cout << max(3, 4);
+  return 0;
+}","// Trace: max(3, 4) calls int max(int, int), returns 4
+// Output: 4"
+"CSCI 207","C++","Lecture 2: Review of OO Programming, Part II","Getter and Setter , Function Overloading, Function Templates, Generic Classes, Inheritance , function overriding","// Task: Write a C++ program with a Dog class using getters and setters to manage weight.
+// Output Example: 15","#include <iostream>
+using namespace std;
+class Dog {
+private:
+  int weight;
+public:
+  void setWeight(int w) { weight = w; }
+  int getWeight() { return weight; }
+};
+int main() {
+  Dog d;
+  d.setWeight(15);
+  cout << d.getWeight();
+  return 0;
+}","// Task: Identify and correct the missing access specifier in the following C++ code:
+// Incorrect code:
+class D { int w; int getWeight() { return w; } };  // No access specifier
+// Error: Private member by default","// Corrected code:
+#include <iostream>
+using namespace std;
+class D {
+public:
+  int w;
+  D(int w_) : w(w_) {}
+  int getWeight() { return w; }
+};
+int main() {
+  D d(8);
+  cout << d.getWeight();
+  return 0;
+}
+// Output: 8","// Task: Determine what the following C++ code will print when using function overriding.
+#include <iostream>
+using namespace std;
+class Animal {
+public:
+  virtual void sound() { cout << ""Generic""; }
+};
+class Cat : public Animal {
+  void sound() { cout << ""Meow""; }
+};
+int main() {
+  Animal* a = new Cat();
+  a->sound();
+  delete a;
+  return 0;
+}","// Trace: Animal* a points to Cat object, virtual sound() calls Cat::sound()
+// Output: Meow"
+"CSCI 207","C++","Lecture 2: Review of OO Programming, Part II","Getter and Setter , Function Overloading, Function Templates, Generic Classes, Inheritance , function overriding","// Task: Write a C++ program with a generic Container class to store and retrieve a string value.
+// Output Example: Hello","#include <iostream>
+#include <string>
+using namespace std;
+template <typename T>
+class Container {
+public:
+  T value;
+  Container(T v) : value(v) {}
+  T getValue() { return value; }
+};
+int main() {
+  Container<string> c(""Hello"");
+  cout << c.getValue();
+  return 0;
+}","// Task: Identify and correct the missing template parameter in the following C++ code:
+// Incorrect code:
+template <typename T> class Box { T v; }; Box b(5);  // No type specified
+// Error: Template argument required","// Corrected code:
+#include <iostream>
+using namespace std;
+template <typename T>
+class Box {
+public:
+  T v;
+  Box(T v_) : v(v_) {}
+  void print() { cout << v; }
+};
+int main() {
+  Box<int> b(5);
+  b.print();
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when using function overloading.
+#include <iostream>
+using namespace std;
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+int main() {
+  cout << add(2.5, 3.5);
+  return 0;
+}","// Trace: add(2.5, 3.5) calls double add(double, double), returns 6
+// Output: 6"
+"CSCI 207","C, C++","Lecture 3: Linked Lists I","Linked Lists (SLL), Stacks, Queues, Trees","// Task: Write a C++ program to create a singly linked list with two nodes (4 and 5) and print the second node's data.
+// Output Example: 5","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node* next;
+  Node(int d) : data(d), next(NULL) {}
+};
+int main() {
+  Node* head = new Node(4);
+  head->next = new Node(5);
+  cout << head->next->data;
+  delete head->next;
+  delete head;
+  return 0;
+}","// Task: Identify and correct the null pointer dereference in the following C++ code:
+// Incorrect code:
+struct Node { int data; Node* next; }; Node* n; n->data = 3;  // Null pointer
+// Error: Dereferencing uninitialized pointer","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->data = 3;
+  n->next = NULL;
+  cout << n->data;
+  delete n;
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ code will print when accessing a linked list node.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+int main() {
+  Node* head = new Node(6);
+  cout << head->data;
+  delete head;
+  return 0;
+}","// Trace: Node(6) sets data=6, prints 6
+// Output: 6"
+"CSCI 207","C, C++","Lecture 3: Linked Lists I","Linked Lists (SLL), Stacks, Queues, Trees","// Task: Write a C++ program to implement a queue with enqueue and dequeue, adding 8 and removing it.
+// Output Example: 8","#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[3];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(8);
+  cout << q.dequeue();
+  return 0;
+}","// Task: Identify and correct the missing initialization in the following C++ code:
+// Incorrect code:
+struct Node { int d; Node* next; }; Node n; n.d = 2;  // No dynamic allocation
+// Error: Node not initialized","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int d; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->d = 2;
+  n->next = NULL;
+  cout << n->d;
+  delete n;
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when using a stack.
+#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[2];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(9);
+  cout << s.pop();
+  return 0;
+}","// Trace: Push 9, pop returns 9
+// Output: 9"
+"CSCI 207","C, C++","Lecture 3: Linked Lists I","Linked Lists (SLL), Stacks, Queues, Trees","// Task: Write a C++ program to implement a stack with push and pop operations, pushing 1 and popping it.
+// Output Example: 1","#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[3];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(1);
+  cout << s.pop();
+  return 0;
+}","// Task: Identify and correct the missing member in the following C++ code:
+// Incorrect code:
+struct Node { Node* next; }; n->next;  // No data member or allocation
+// Error: Missing data member and allocation","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->data = 1;
+  n->next = NULL;
+  cout << (n->next == NULL);
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when using a queue.
+#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[2];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(5);
+  cout << q.dequeue();
+  return 0;
+}","// Trace: Enqueue 5, dequeue returns 5
+// Output: 5"
+"CSCI 207","C, C++","Lecture 3: Linked Lists I","Linked Lists (SLL), Stacks, Queues, Trees","// Task: Write a C++ program to create a linked list with two nodes (1 and 2) and print the first node's data.
+// Output Example: 1","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node* next;
+  Node(int d) : data(d), next(NULL) {}
+};
+int main() {
+  Node* head = new Node(1);
+  head->next = new Node(2);
+  cout << head->data;
+  delete head->next;
+  delete head;
+  return 0;
+}","// Task: Identify and correct the missing allocation in the following C++ code:
+// Incorrect code:
+struct Node { int data; }; Node* n; n->data;  // No allocation
+// Error: Use of uninitialized pointer","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; };
+int main() {
+  Node* n = new Node();
+  n->data = 5;
+  cout << n->data;
+  delete n;
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when creating a linked list node.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+int main() {
+  Node* n = new Node(3);
+  cout << n->data;
+  delete n;
+  return 0;
+}","// Trace: Node(3) sets data=3, prints 3
+// Output: 3"
+"CSCI 207","C, C++","Lecture 4: Linked Lists II","DLL , Circular LL, Data class, Node class","// Task: Write a C++ program to create a doubly linked list with nodes (7 and 8) and print the second node's data.
+// Output Example: 8","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node* prev;
+  Node* next;
+  Node(int d) : data(d), prev(NULL), next(NULL) {}
+};
+int main() {
+  Node* n1 = new Node(7);
+  Node* n2 = new Node(8);
+  n1->next = n2;
+  n2->prev = n1;
+  cout << n1->next->data;
+  delete n1;
+  delete n2;
+  return 0;
+}","// Task: Identify and correct the missing next member in the following C++ code:
+// Incorrect code:
+struct Node { int data; Node* prev; }; n->next;  // No next member
+// Error: Struct Node has no member 'next'","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* prev; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->next = NULL;
+  cout << (n->next == NULL);
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when creating a circular linked list.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+int main() {
+  Node* head = new Node(9);
+  head->next = head;
+  cout << head->data;
+  delete head;
+  return 0;
+}","// Trace: Node(9) sets data=9, prints 9
+// Output: 9"
+"CSCI 207","C, C++","Lecture 4: Linked Lists II","DLL , Circular LL, Data class, Node class","// Task: Write a C++ program to implement a circular linked list and add 3, then print the first node's data.
+// Output Example: 3","#include <iostream>
+using namespace std;
+class CircularList {
+private:
+  struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+  Node* tail;
+public:
+  CircularList() : tail(NULL) {}
+  void add(int d) {
+    Node* n = new Node(d);
+    if (!tail) { tail = n; tail->next = n; }
+    else { n->next = tail->next; tail->next = n; tail = n; }
+  }
+  int get() { return tail->next->data; }
+};
+int main() {
+  CircularList cl;
+  cl.add(3);
+  cout << cl.get();
+  return 0;
+}","// Task: Identify and correct the missing member in the following C++ code:
+// Incorrect code:
+struct Node { int d; Node* p; n->next; };  // No next member
+// Error: Struct Node has no member 'next'","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int d; Node* p; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->next = NULL;
+  cout << (n->next == NULL);
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when creating a self-referential doubly linked node.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* prev; Node* next; Node(int d) : data(d), prev(NULL), next(NULL) {} };
+int main() {
+  Node* n = new Node(5);
+  n->prev = n;
+  n->next = n;
+  cout << n->prev->data;
+  delete n;
+  return 0;
+}","// Trace: n->prev points to n, n->prev->data = 5
+// Output: 5"
+"CSCI 207","C, C++","Lecture 4: Linked Lists II","DLL , Circular LL, Data class, Node class","// Task: Write a C++ program to create a doubly linked list with two nodes (1 and 2) and print the first node's data via the second.
+// Output Example: 1","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node* prev;
+  Node* next;
+  Node(int d) : data(d), prev(NULL), next(NULL) {}
+};
+int main() {
+  Node* n1 = new Node(1);
+  Node* n2 = new Node(2);
+  n1->next = n2;
+  n2->prev = n1;
+  cout << n2->prev->data;
+  delete n1;
+  delete n2;
+  return 0;
+}","// Task: Identify and correct the missing member in the following C++ code:
+// Incorrect code:
+struct Node { int data; Node* next; }; n->prev;  // No prev member
+// Error: Struct Node has no member 'prev'","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* prev; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->prev = NULL;
+  cout << (n->prev == NULL);
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when creating a circular linked list.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+int main() {
+  Node* head = new Node(1);
+  head->next = head;
+  cout << head->next->data;
+  delete head;
+  return 0;
+}","// Trace: head->next points to head, head->next->data = 1
+// Output: 1"
+"CSCI 207","C, C++","Lecture 4: Linked Lists II","DLL , Circular LL, Data class, Node class","// Task: Write a C++ program to implement a circular linked list, add 6, and print the data.
+// Output Example: 6","#include <iostream>
+using namespace std;
+class CircularList {
+private:
+  struct Node { int data; Node* next; Node(int d) : data(d), next(NULL) {} };
+  Node* tail;
+public:
+  CircularList() : tail(NULL) {}
+  void add(int d) {
+    Node* n = new Node(d);
+    if (!tail) { tail = n; tail->next = n; }
+    else { n->next = tail->next; tail->next = n; tail = n; }
+  }
+  int get() { return tail->data; }
+};
+int main() {
+  CircularList cl;
+  cl.add(6);
+  cout << cl.get();
+  return 0;
+}","// Task: Identify and correct the missing prev member in the following C++ code:
+// Incorrect code:
+struct Node { int d; Node* next; }; n->prev;  // No prev member
+// Error: Struct Node has no member 'prev'","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int d; Node* prev; Node* next; };
+int main() {
+  Node* n = new Node();
+  n->prev = NULL;
+  cout << (n->prev == NULL);
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when creating a doubly linked node.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* prev; Node* next; Node(int d) : data(d), prev(NULL), next(NULL) {} };
+int main() {
+  Node* n = new Node(10);
+  n->prev = n;
+  cout << n->prev->data;
+  delete n;
+  return 0;
+}","// Trace: n->prev points to n, n->prev->data = 10
+// Output: 10"
+"CSCI 207","C, C++","Lecture 5: Stacks","LIFO","// Task: Write a C++ program using STL stack to push 10 and 11 and print the top value.
+// Output Example: 11","#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(10);
+  s.push(11);
+  cout << s.top();
+  s.pop();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+stack<int> s; s.top();  // Empty stack
+// Error: Top on empty stack","// Corrected code:
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(3);
+  cout << s.top();
+  s.pop();
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ code will print when using an STL stack.
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(12);
+  s.push(13);
+  s.pop();
+  cout << s.top();
+  return 0;
+}","// Trace: Push 12, push 13, pop 13, top returns 12
+// Output: 12"
+"CSCI 207","C, C++","Lecture 5: Stacks","LIFO","// Task: Write a C++ program using the STL stack to push 5 and 6 and print the top value.
+// Output Example: 6","#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(5);
+  s.push(6);
+  cout << s.top();
+  s.pop();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+stack<int> s; s.pop();  // Empty stack
+// Error: Pop on empty stack","// Corrected code:
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(1);
+  cout << s.top();
+  s.pop();
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when using an STL stack.
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+  stack<int> s;
+  s.push(7);
+  s.push(8);
+  s.pop();
+  cout << s.top();
+  return 0;
+}","// Trace: Push 7, push 8, pop 8, top returns 7
+// Output: 7"
+"CSCI 207","C, C++","Lecture 5: Stacks","LIFO","// Task: Write a C++ program to implement a stack, push 3 and 4, and pop the top value.
+// Output Example: 4","#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[3];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(3);
+  s.push(4);
+  cout << s.pop();
+  return 0;
+}","// Task: Identify and correct the missing array initialization in the following C++ code:
+// Incorrect code:
+class Stack { int arr[2]; int top; void push(int x) { arr[top] = x; } };  // No top init
+// Error: Uninitialized top","// Corrected code:
+#include <iostream>
+using namespace std;
+class Stack {
+public:
+  int arr[2];
+  int top;
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(2);
+  cout << s.pop();
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when manipulating a stack.
+#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[2];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(5);
+  s.push(6);
+  cout << s.pop();
+  return 0;
+}","// Trace: Push 5, push 6, pop returns 6
+// Output: 6"
+"CSCI 207","C, C++","Lecture 5: Stacks","LIFO","// Task: Write a C++ program to implement a stack, push 1 and 2, and pop the top value.
+// Output Example: 2","#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[3];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(1);
+  s.push(2);
+  cout << s.pop();
+  return 0;
+}","// Task: Identify and correct the missing push method in the following C++ code:
+// Incorrect code:
+class Stack { int pop() { return 0; } }; s.push(1);  // No push method
+// Error: Class Stack has no member 'push'","// Corrected code:
+#include <iostream>
+using namespace std;
+class Stack {
+public:
+  int arr[1];
+  int top;
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(1);
+  cout << s.pop();
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when manipulating a stack.
+#include <iostream>
+using namespace std;
+class Stack {
+private:
+  int arr[2];
+  int top;
+public:
+  Stack() : top(-1) {}
+  void push(int x) { arr[++top] = x; }
+  int pop() { return arr[top--]; }
+};
+int main() {
+  Stack s;
+  s.push(3);
+  s.push(4);
+  s.pop();
+  cout << s.pop();
+  return 0;
+}","// Trace: Push 3 (arr[0]=3), push 4 (arr[1]=4), pop 4, pop 3
+// Output: 3"
+"CSCI 207","C, C++","Lecture 6: Queues","FIFO","// Task: Write a C++ program using the STL queue to push 5 and 6 and print the front value.
+// Output Example: 5","#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(5);
+  q.push(6);
+  cout << q.front();
+  q.pop();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+queue<int> q; q.front();  // Empty queue
+// Error: Front on empty queue","// Corrected code:
+#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(1);
+  cout << q.front();
+  q.pop();
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when using an STL queue.
+#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(7);
+  q.push(8);
+  q.pop();
+  cout << q.front();
+  return 0;
+}","// Trace: Push 7, push 8, pop 7, front returns 8
+// Output: 8"
+"CSCI 207","C, C++","Lecture 6: Queues","FIFO","// Task: Write a C++ program using STL queue to push 9 and 10 and print the front value.
+// Output Example: 9","#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(9);
+  q.push(10);
+  cout << q.front();
+  q.pop();
+  return 0;
+}","// Task: Identify and correct the error in the following C++ code:
+// Incorrect code:
+queue<int> q; q.pop();  // Empty queue
+// Error: Pop on empty queue","// Corrected code:
+#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(2);
+  cout << q.front();
+  q.pop();
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when using an STL queue.
+#include <iostream>
+#include <queue>
+using namespace std;
+int main() {
+  queue<int> q;
+  q.push(11);
+  q.push(12);
+  q.pop();
+  cout << q.front();
+  return 0;
+}","// Trace: Push 11, push 12, pop 11, front returns 12
+// Output: 12"
+"CSCI 207","C, C++","Lecture 6: Queues","FIFO","// Task: Write a C++ program to implement a queue, enqueue 1 and 2, and dequeue the first value.
+// Output Example: 1","#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[3];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(1);
+  q.enqueue(2);
+  cout << q.dequeue();
+  return 0;
+}","// Task: Identify and correct the missing implementation in the following C++ code:
+// Incorrect code:
+class Queue { int dequeue(); }; q.enqueue(1);  // No implementation
+// Error: No enqueue method or queue storage","// Corrected code:
+#include <iostream>
+using namespace std;
+class Queue {
+public:
+  int arr[1];
+  int f, r;
+  Queue() : f(0), r(-1) {}
+  void enqueue(int x) { arr[++r] = x; }
+  int dequeue() { return arr[f++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(1);
+  cout << q.dequeue();
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when using a queue.
+#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[2];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(3);
+  q.enqueue(4);
+  cout << q.dequeue();
+  return 0;
+}","// Trace: Enqueue 3, enqueue 4, dequeue returns 3
+// Output: 3"
+"CSCI 207","C, C++","Lecture 6: Queues","FIFO","// Task: Write a C++ program to implement a queue, enqueue 5 and 6, and dequeue the first value.
+// Output Example: 5","#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[3];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(5);
+  q.enqueue(6);
+  cout << q.dequeue();
+  return 0;
+}","// Task: Identify and correct the missing array in the following C++ code:
+// Incorrect code:
+class Queue { int f, r; void enqueue(int x); };  // No storage
+// Error: No array for queue","// Corrected code:
+#include <iostream>
+using namespace std;
+class Queue {
+public:
+  int arr[1];
+  int f, r;
+  Queue() : f(0), r(-1) {}
+  void enqueue(int x) { arr[++r] = x; }
+  int dequeue() { return arr[f++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(4);
+  cout << q.dequeue();
+  return 0;
+}
+// Output: 4","// Task: Determine what the following C++ code will print when using a queue.
+#include <iostream>
+using namespace std;
+class Queue {
+private:
+  int arr[2];
+  int front, rear;
+public:
+  Queue() : front(0), rear(-1) {}
+  void enqueue(int x) { arr[++rear] = x; }
+  int dequeue() { return arr[front++]; }
+};
+int main() {
+  Queue q;
+  q.enqueue(7);
+  q.enqueue(8);
+  cout << q.dequeue();
+  return 0;
+}","// Trace: Enqueue 7, enqueue 8, dequeue returns 7
+// Output: 7"
+"CSCI 207","C, C++","Lecture 7: Complexity Analysis","Asymptotic , Complexity (N), Big O","// Task: Write a C++ program to print numbers from 0 to 4 with O(n) complexity.
+// Output Example: 01234","#include <iostream>
+using namespace std;
+int main() {
+  int n = 5;
+  for (int i = 0; i < n; i++) cout << i;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the syntax error in the following C++ code:
+// Incorrect code:
+for (i < n) { cout << i; }  // SyntaxError (missing loop variable declaration)
+// Error: Missing loop variable declaration","// Corrected code:
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 3;
+  for (int i = 0; i < n; i++) cout << i;
+  return 0;
+}
+// Output: 012","// Task: Determine what the following C++ code will print with nested loops of O(n^2) complexity.
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 4;
+  for (int i = 0; i < n; i++)
+    for (int j = 0; j < n; j++)
+      cout << i * j;
+  return 0;
+}","// Trace: For i=0: j=0..3 prints 0,0,0,0; i=1: j=0..3 prints 0,1,2,3; i=2: j=0..3 prints 0,2,4,6; i=3: j=0..3 prints 0,3,6,9
+// Output: 0000012302460369
+// Complexity: O(n^2)"
+"CSCI 207","C, C++","Lecture 7: Complexity Analysis","Asymptotic , Complexity (N), Big O","// Task: Write a C++ program to print powers of 2 up to 10 with O(log n) complexity.
+// Output Example: 0124","#include <iostream>
+using namespace std;
+int main() {
+  int n = 10;
+  for (int i = 1; i <= n; i *= 2) cout << i;
+  return 0;
+}
+// Complexity: O(log n)","// Task: Identify and correct the missing semicolon in the following C++ code:
+// Incorrect code:
+int n = 5; n++; cout << n  // Missing semicolon
+// Error: SyntaxError (missing semicolon)","// Corrected code:
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 5;
+  n++;
+  cout << n;
+  return 0;
+}
+// Output: 6","// Task: Determine what the following C++ code will print with O(n) complexity.
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 3;
+  for (int i = 0; i < n; i++) cout << i;
+  return 0;
+}","// Trace: i=0 prints 0, i=1 prints 1, i=2 prints 2
+// Output: 012
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 7: Complexity Analysis","Asymptotic , Complexity (N), Big O","// Task: Write a C++ program to print numbers from 1 to 5 with O(n) complexity.
+// Output Example: 12345","#include <iostream>
+using namespace std;
+int main() {
+  int n = 5;
+  for (int i = 1; i <= n; i++) cout << i;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the syntax error in the following C++ code:
+// Incorrect code:
+for (int i = 0; i < 3 cout << i;  // Missing parenthesis
+// Error: SyntaxError (missing parenthesis)","// Corrected code:
+#include <iostream>
+using namespace std;
+int main() {
+  for (int i = 0; i < 3; i++) cout << i;
+  return 0;
+}
+// Output: 012","// Task: Determine what the following C++ code will print with O(n^2) complexity.
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 3;
+  for (int i = 1; i <= n; i++)
+    for (int j = 1; j <= n; j++)
+      cout << i;
+  return 0;
+}","// Trace: For i=1: j=1..3 prints 111; i=2: j=1..3 prints 222; i=3: j=1..3 prints 333
+// Output: 111222333
+// Complexity: O(n^2)"
+"CSCI 207","C, C++","Lecture 7: Complexity Analysis","Asymptotic , Complexity (N), Big O","// Task: Write a C++ program to print multiples of 3 up to 9 with O(log n) complexity.
+// Output Example: 369","#include <iostream>
+using namespace std;
+int main() {
+  int n = 9;
+  for (int i = 3; i <= n; i *= 3) cout << i;
+  return 0;
+}
+// Complexity: O(log n)","// Task: Identify and correct the missing include in the following C++ code:
+// Incorrect code:
+int main() { cout << 5; }  // Missing include
+// Error: cout not declared","// Corrected code:
+#include <iostream>
+using namespace std;
+int main() {
+  cout << 5;
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print with O(n) complexity.
+#include <iostream>
+using namespace std;
+int main() {
+  int n = 4;
+  for (int i = 1; i <= n; i++) cout << i;
+  return 0;
+}","// Trace: i=1 prints 1, i=2 prints 2, i=3 prints 3, i=4 prints 4
+// Output: 1234
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 8: Recursion","Recursive Functions, Search (Linear, Binary)","// Task: Write a C++ recursive function to compute the factorial of 3 and print it.
+// Equation: fact(n) = n * fact(n-1), fact(1) = 1
+// Output Example: 6","#include <iostream>
+using namespace std;
+int fact(int n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+}
+int main() {
+  cout << fact(3);
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the infinite recursion in the following C++ code:
+// Incorrect code:
+int f(int n) { return f(n); }  // Infinite recursion
+// Error: Infinite recursion","// Corrected code:
+#include <iostream>
+using namespace std;
+int f(int n) {
+  if (n == 0) return 0;
+  return f(n - 1);
+}
+int main() {
+  cout << f(2);
+  return 0;
+}
+// Output: 0","// Task: Determine what the following C++ recursive function will print when summing numbers.
+#include <iostream>
+using namespace std;
+int sum(int n) {
+  if (n == 0) return 0;
+  return n + sum(n - 1);
+}
+int main() {
+  cout << sum(3);
+  return 0;
+}","// Trace: sum(3) = 3 + sum(2), sum(2) = 2 + sum(1), sum(1) = 1 + sum(0), sum(0) = 0
+// Output: 6
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 8: Recursion","Recursive Functions, Search (Linear, Binary)","// Task: Write a C++ recursive binary search function to find 2 in an array {1, 2, 3} and print its index.
+// Equation: mid = l + (r - l) / 2
+// Output Example: 1","#include <iostream>
+using namespace std;
+int binarySearch(int arr[], int l, int r, int x) {
+  if (r >= l) {
+    int mid = l + (r - l) / 2;
+    if (arr[mid] == x) return mid;
+    if (arr[mid] > x) return binarySearch(arr, l, mid - 1, x);
+    return binarySearch(arr, mid + 1, r, x);
+  }
+  return -1;
+}
+int main() {
+  int arr[] = {1, 2, 3};
+  cout << binarySearch(arr, 0, 2, 2);
+  return 0;
+}
+// Complexity: O(log n)","// Task: Identify and correct the missing base case in the following C++ code:
+// Incorrect code:
+int f(int n) { f(n - 1); }  // No base case
+// Error: Infinite recursion","// Corrected code:
+#include <iostream>
+using namespace std;
+int f(int n) {
+  if (n <= 0) return 0;
+  return 1 + f(n - 1);
+}
+int main() {
+  cout << f(3);
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ recursive linear search will print when finding 3.
+#include <iostream>
+using namespace std;
+int linearSearch(int arr[], int n, int x) {
+  if (n <= 0) return -1;
+  if (arr[0] == x) return 0;
+  int result = linearSearch(arr + 1, n - 1, x);
+  return (result == -1) ? -1 : result + 1;
+}
+int main() {
+  int arr[] = {1, 2, 3};
+  cout << linearSearch(arr, 3, 3);
+  return 0;
+}","// Trace: Searches arr[0]=1 (no match), arr[1]=2 (no match), arr[2]=3 (match at index 2)
+// Output: 2
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 8: Recursion","Recursive Functions, Search (Linear, Binary)","// Task: Write a C++ recursive function to compute the sum of numbers up to 4 and print it.
+// Equation: sum(n) = n + sum(n-1), sum(0) = 0
+// Output Example: 10","#include <iostream>
+using namespace std;
+int sum(int n) {
+  if (n <= 0) return 0;
+  return n + sum(n - 1);
+}
+int main() {
+  cout << sum(4);
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing return in the following C++ code:
+// Incorrect code:
+int f(int n) { if (n == 0) return 0; f(n-1); }  // No return
+// Error: Non-void function does not return","// Corrected code:
+#include <iostream>
+using namespace std;
+int f(int n) {
+  if (n == 0) return 0;
+  return f(n - 1);
+}
+int main() {
+  cout << f(3);
+  return 0;
+}
+// Output: 0","// Task: Determine what the following C++ recursive function will print when computing factorials.
+#include <iostream>
+using namespace std;
+int fact(int n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+}
+int main() {
+  cout << fact(4);
+  return 0;
+}","// Trace: fact(4) = 4 * fact(3), fact(3) = 3 * fact(2), fact(2) = 2 * fact(1), fact(1) = 1
+// Output: 24
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 8: Recursion","Recursive Functions, Search (Linear, Binary)","// Task: Write a C++ recursive linear search to find 5 in array {2, 3, 5} and print its index.
+// Output Example: 2","#include <iostream>
+using namespace std;
+int linearSearch(int arr[], int n, int x) {
+  if (n <= 0) return -1;
+  if (arr[0] == x) return 0;
+  int result = linearSearch(arr + 1, n - 1, x);
+  return (result == -1) ? -1 : result + 1;
+}
+int main() {
+  int arr[] = {2, 3, 5};
+  cout << linearSearch(arr, 3, 5);
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the infinite recursion in the following C++ code:
+// Incorrect code:
+int f(int n) { return n + f(n); }  // Infinite recursion
+// Error: Infinite recursion","// Corrected code:
+#include <iostream>
+using namespace std;
+int f(int n) {
+  if (n <= 0) return 0;
+  return n + f(n - 1);
+}
+int main() {
+  cout << f(2);
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ recursive binary search will print when finding 4.
+#include <iostream>
+using namespace std;
+int binarySearch(int arr[], int l, int r, int x) {
+  if (r >= l) {
+    int mid = l + (r - l) / 2;
+    if (arr[mid] == x) return mid;
+    if (arr[mid] > x) return binarySearch(arr, l, mid - 1, x);
+    return binarySearch(arr, mid + 1, r, x);
+  }
+  return -1;
+}
+int main() {
+  int arr[] = {1, 2, 4, 6};
+  cout << binarySearch(arr, 0, 3, 4);
+  return 0;
+}","// Trace: mid=1, arr[1]=2<4, search right; mid=2, arr[2]=4, return 2
+// Output: 2
+// Complexity: O(log n)"
+"CSCI 207","C, C++","Lecture 9: Binary Trees","Searching, Insertion, Deletion, BST trees, Preorder","// Task: Write a C++ program to insert 4 into a BST with root 3, left 2, and print the root's data.
+// Output Example: 3","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+Node* insert(Node* root, int data) {
+  if (!root) return new Node(data);
+  if (data < root->data)
+    root->left = insert(root->left, data);
+  else
+    root->right = insert(root->right, data);
+  return root;
+}
+int main() {
+  Node* root = new Node(3);
+  root->left = new Node(2);
+  insert(root, 4);
+  cout << root->data;
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(h) where h is tree height","// Task: Identify and correct the missing return in the following C++ code:
+// Incorrect code:
+Node* insert(Node* r, int d) { if (!r) new Node(d); }  // No return
+// Error: Function does not return a value","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+Node* insert(Node* r, int d) {
+  if (!r) return new Node(d);
+  return r;
+}
+int main() {
+  Node* r = NULL;
+  r = insert(r, 1);
+  cout << r->data;
+  delete r;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when inserting into a BST.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+Node* insert(Node* root, int data) {
+  if (!root) return new Node(data);
+  if (data < root->data)
+    root->left = insert(root->left, data);
+  return root;
+}
+int main() {
+  Node* root = new Node(2);
+  insert(root, 1);
+  cout << root->data;
+  delete root->left;
+  delete root;
+  return 0;
+}","// Trace: Insert 1 into BST with root 2, 1 < 2 so insert into left, print root->data
+// Output: 2"
+"CSCI 207","C, C++","Lecture 9: Binary Trees","Searching, Insertion, Deletion, BST trees, Preorder","// Task: Write a C++ program to create a binary tree with root 1, left 2, and right 3, and print the preorder traversal.
+// Output Example: 123","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void preorder(Node* root) {
+  if (root) {
+    cout << root->data;
+    preorder(root->left);
+    preorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(1);
+  root->left = new Node(2);
+  root->right = new Node(3);
+  preorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing pointer initialization in the following C++ code:
+// Incorrect code:
+struct Node { int data; Node *l, *r; }; Node* n; n->left;  // No initialization
+// Error: Use of uninitialized pointer","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+int main() {
+  Node* n = new Node(1);
+  cout << n->data;
+  delete n;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when performing a preorder traversal on a binary tree.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void preorder(Node* root) {
+  if (root) {
+    cout << root->data;
+    preorder(root->left);
+    preorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(1);
+  root->left = new Node(2);
+  cout << root->data;
+  delete root->left;
+  delete root;
+  return 0;
+}","// Trace: Only root->data is printed, no traversal occurs
+// Output: 1"
+"CSCI 207","C, C++","Lecture 9: Binary Trees","Searching, Insertion, Deletion, BST trees, Preorder","// Task: Write a C++ program to insert 5 into a BST with root 4, left 3, and print the root's data.
+// Output Example: 4","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+Node* insert(Node* root, int data) {
+  if (!root) return new Node(data);
+  if (data < root->data)
+    root->left = insert(root->left, data);
+  else
+    root->right = insert(root->right, data);
+  return root;
+}
+int main() {
+  Node* root = new Node(4);
+  root->left = new Node(3);
+  insert(root, 5);
+  cout << root->data;
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(h) where h is tree height","// Task: Identify and correct the missing else branch in the following C++ code:
+// Incorrect code:
+Node* insert(Node* r, int d) { if (!r) return new Node(d); r->left = insert(r->left, d); }  // No right insert
+// Error: Always inserts left","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+Node* insert(Node* r, int d) {
+  if (!r) return new Node(d);
+  if (d < r->data) r->left = insert(r->left, d);
+  else r->right = insert(r->right, d);
+  return r;
+}
+int main() {
+  Node* r = new Node(2);
+  insert(r, 3);
+  cout << r->data;
+  delete r->right;
+  delete r;
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when inserting into a BST.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+Node* insert(Node* root, int data) {
+  if (!root) return new Node(data);
+  if (data > root->data)
+    root->right = insert(root->right, data);
+  return root;
+}
+int main() {
+  Node* root = new Node(3);
+  insert(root, 4);
+  cout << root->data;
+  delete root->right;
+  delete root;
+  return 0;
+}","// Trace: Insert 4 into BST with root 3, 4 > 3 so insert into right, print root->data
+// Output: 3"
+"CSCI 207","C, C++","Lecture 9: Binary Trees","Searching, Insertion, Deletion, BST trees, Preorder","// Task: Write a C++ program to create a binary tree with root 4, left 2, right 6, and print preorder traversal.
+// Output Example: 426","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void preorder(Node* root) {
+  if (root) {
+    cout << root->data;
+    preorder(root->left);
+    preorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(4);
+  root->left = new Node(2);
+  root->right = new Node(6);
+  preorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing node allocation in the following C++ code:
+// Incorrect code:
+struct Node { int data; Node *l, *r; }; Node* n; n->data = 5;  // No allocation
+// Error: Null pointer dereference","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+int main() {
+  Node* n = new Node(5);
+  cout << n->data;
+  delete n;
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when performing a preorder traversal.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void preorder(Node* root) {
+  if (root) {
+    cout << root->data;
+    preorder(root->left);
+    preorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(3);
+  root->right = new Node(5);
+  preorder(root);
+  delete root->right;
+  delete root;
+  return 0;
+}","// Trace: Preorder: root, left, right; root=3, print 3, no left, right=5, print 5
+// Output: 35
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 10: Binary Trees II","Inorder, Postorder, Level Order","// Task: Write a C++ program to perform a postorder traversal on a binary tree with root 2, left 1, right 4.
+// Output Example: 142","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void postorder(Node* root) {
+  if (root) {
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data;
+  }
+}
+int main() {
+  Node* root = new Node(2);
+  root->left = new Node(1);
+  root->right = new Node(4);
+  postorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing right traversal in the following C++ code:
+// Incorrect code:
+void postorder(Node* r) { if (r) { postorder(r->left); cout << r->data; } }  // No right traversal
+// Error: Incomplete postorder traversal","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void postorder(Node* r) {
+  if (r) {
+    postorder(r->left);
+    postorder(r->right);
+    cout << r->data;
+  }
+}
+int main() {
+  Node* r = new Node(3);
+  postorder(r);
+  delete r;
+  return 0;
+}
+// Output: 3","// Task: Determine what the following C++ code will print when performing a postorder traversal.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void postorder(Node* root) {
+  if (root) {
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data;
+  }
+}
+int main() {
+  Node* root = new Node(3);
+  root->right = new Node(5);
+  postorder(root);
+  delete root->right;
+  delete root;
+  return 0;
+}","// Trace: Postorder: left, right, root; no left, right=5, print 5, root=3, print 3
+// Output: 53
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 10: Binary Trees II","Inorder, Postorder, Level Order","// Task: Write a C++ program to perform an inorder traversal on a binary tree with root 3, left 1, right 5.
+// Output Example: 135","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void inorder(Node* root) {
+  if (root) {
+    inorder(root->left);
+    cout << root->data;
+    inorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(3);
+  root->left = new Node(1);
+  root->right = new Node(5);
+  inorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing recursive calls in the following C++ code:
+// Incorrect code:
+void inorder(Node* r) { if (r) cout << r->data; }  // No traversal
+// Error: No recursive calls","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void inorder(Node* r) {
+  if (r) {
+    inorder(r->left);
+    cout << r->data;
+    inorder(r->right);
+  }
+}
+int main() {
+  Node* r = new Node(2);
+  inorder(r);
+  delete r;
+  return 0;
+}
+// Output: 2","// Task: Determine what the following C++ code will print when performing an inorder traversal.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void inorder(Node* root) {
+  if (root) {
+    inorder(root->left);
+    cout << root->data;
+    inorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(2);
+  root->left = new Node(1);
+  inorder(root);
+  delete root->left;
+  delete root;
+  return 0;
+}","// Trace: Inorder: left, root, right; left=1, print 1, root=2, print 2, no right
+// Output: 12
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 10: Binary Trees II","Inorder, Postorder, Level Order","// Task: Write a C++ program to perform a postorder traversal on a binary tree with root 1, left 2, right 3.
+// Output Example: 231","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void postorder(Node* root) {
+  if (root) {
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data;
+  }
+}
+int main() {
+  Node* root = new Node(1);
+  root->left = new Node(2);
+  root->right = new Node(3);
+  postorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing null check in the following C++ code:
+// Incorrect code:
+void postorder(Node* r) { postorder(r->left); }  // No null check
+// Error: Null pointer dereference","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void postorder(Node* r) {
+  if (r) {
+    postorder(r->left);
+    postorder(r->right);
+    cout << r->data;
+  }
+}
+int main() {
+  Node* r = new Node(1);
+  postorder(r);
+  delete r;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when performing a postorder traversal.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void postorder(Node* root) {
+  if (root) {
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data;
+  }
+}
+int main() {
+  Node* root = new Node(1);
+  root->left = new Node(2);
+  postorder(root);
+  delete root->left;
+  delete root;
+  return 0;
+}","// Trace: Postorder: left, right, root; left=2, print 2, no right, root=1, print 1
+// Output: 21
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 10: Binary Trees II","Inorder, Postorder, Level Order","// Task: Write a C++ program to perform an inorder traversal on a binary tree with root 2, left 1, right 3.
+// Output Example: 123","#include <iostream>
+using namespace std;
+struct Node {
+  int data;
+  Node *left, *right;
+  Node(int d) : data(d), left(NULL), right(NULL) {}
+};
+void inorder(Node* root) {
+  if (root) {
+    inorder(root->left);
+    cout << root->data;
+    inorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(2);
+  root->left = new Node(1);
+  root->right = new Node(3);
+  inorder(root);
+  delete root->right;
+  delete root->left;
+  delete root;
+  return 0;
+}
+// Complexity: O(n)","// Task: Identify and correct the missing parameter in the following C++ code:
+// Incorrect code:
+void inorder(Node* r) { cout << r->data; }  // No traversal
+// Error: No recursive traversal logic","// Corrected code:
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void inorder(Node* r) {
+  if (r) {
+    inorder(r->left);
+    cout << r->data;
+    inorder(r->right);
+  }
+}
+int main() {
+  Node* r = new Node(1);
+  inorder(r);
+  delete r;
+  return 0;
+}
+// Output: 1","// Task: Determine what the following C++ code will print when performing an inorder traversal.
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; Node(int d) : data(d), left(NULL), right(NULL) {} };
+void inorder(Node* root) {
+  if (root) {
+    inorder(root->left);
+    cout << root->data;
+    inorder(root->right);
+  }
+}
+int main() {
+  Node* root = new Node(1);
+  root->right = new Node(2);
+  inorder(root);
+  delete root->right;
+  delete root;
+  return 0;
+}","// Trace: Inorder: left, root, right; root=1, no left, print 1, right=2, print 2
+// Output: 12
+// Complexity: O(n)"
+"CSCI 207","C, C++","Lecture 11: Hashing","Dictionary Operations, Hash Functions, Collision Resolution (Linear Probing, Chaining, Coalesced)","// Task: Write a C++ program to implement a hash table with linear probing to insert keys 12, 22, 32.
+// Equation: index = key % SIZE
+// Output Example: 12 - 22 32 -","#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  int table[SIZE];
+  bool occupied[SIZE];
+public:
+  HashTable() {
+    for (int i = 0; i < SIZE; i++) {
+      table[i] = -1;
+      occupied[i] = false;
+    }
+  }
+  int hash(int key) { return key % SIZE; }
+  void insert(int key) {
+    int index = hash(key);
+    int originalIndex = index;
+    while (occupied[index]) {
+      index = (index + 1) % SIZE;
+      if (index == originalIndex) { cout << ""Table is full!\n""; return; }
+    }
+    table[index] = key;
+    occupied[index] = true;
+  }
+  void print() {
+    for (int i = 0; i < SIZE; i++) {
+      if (occupied[i]) cout << table[i] << "" ""; else cout << ""- "";
+    }
+  }
+};
+int main() {
+  HashTable ht;
+  ht.insert(12);
+  ht.insert(22);
+  ht.insert(32);
+  ht.print();
+  return 0;
+}
+// Complexity: O(1) average case for insertion","// Task: Identify and correct the missing hash function in the following C++ code:
+// Incorrect code:
+class HashTable { int table[5]; void insert(int k) { table[k % 5] = k; } };  // No hash function
+// Error: Implicit hash function","// Corrected code:
+#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  int table[5];
+public:
+  HashTable() { for (int i = 0; i < 5; i++) table[i] = -1; }
+  int hash(int k) { return k % 5; }
+  void insert(int k) { table[hash(k)] = k; }
+  void print() { for (int i = 0; i < 5; i++) cout << table[i] << "" ""; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(7);
+  ht.print();
+  return 0;
+}
+// Output: -1 -1 -1 -1 7","// Task: Determine what the following C++ code will print when inserting into a hash table.
+#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 3;
+  int table[SIZE];
+public:
+  HashTable() { for (int i = 0; i < SIZE; i++) table[i] = -1; }
+  void insert(int key) { table[key % SIZE] = key; }
+  void print() { for (int i = 0; i < SIZE; i++) cout << table[i] << "" ""; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(2);
+  ht.insert(5);
+  ht.print();
+  return 0;
+}","// Trace: Insert 2 (2 % 3 = 2, table[2]=2), insert 5 (5 % 3 = 2, table[2]=5)
+// Output: -1 -1 5
+// Complexity: O(1) for insertion"
+"CSCI 207","C, C++","Lecture 11: Hashing","Dictionary Operations, Hash Functions, Collision Resolution (Linear Probing, Chaining, Coalesced)","// Task: Write a C++ program to implement a hash table with chaining to insert keys 15, 25, and 35.
+// Equation: index = key % SIZE
+// Output Example: Index 0: 15 -> 25 -> 35 -> NULL
+Index 1: NULL
+Index 2: NULL
+Index 3: NULL
+Index 4: NULL","#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  vector<int> table[SIZE];
+  int hash(int key) { return key % SIZE; }
+public:
+  void insert(int key) {
+    int index = hash(key);
+    table[index].push_back(key);
+  }
+  void print() {
+    for (int i = 0; i < SIZE; i++) {
+      cout << ""Index "" << i << "": "";
+      for (int key : table[i]) cout << key << "" -> "";
+      cout << ""NULL\n"";
+    }
+  }
+};
+int main() {
+  HashTable ht;
+  ht.insert(15);
+  ht.insert(25);
+  ht.insert(35);
+  ht.print();
+  return 0;
+}
+// Complexity: O(1) average case for insertion","// Task: Identify and correct the missing vector include in the following C++ code:
+// Incorrect code:
+class HashTable { vector<int> table[5]; };  // Missing include
+// Error: Unknown type name 'vector'","// Corrected code:
+#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  vector<int> table[5];
+public:
+  void insert(int k) { table[0].push_back(k); }
+  void print() { for (int x : table[0]) cout << x << "" ""; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(10);
+  ht.print();
+  return 0;
+}
+// Output: 10","// Task: Determine what the following C++ code will print when inserting into a hash table with chaining.
+#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  vector<int> table[SIZE];
+  int hash(int key) { return key % SIZE; }
+public:
+  void insert(int key) { table[hash(key)].push_back(key); }
+  void print() { cout << table[0][0]; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(15);
+  ht.print();
+  return 0;
+}","// Trace: Insert 15 (15 % 5 = 0, table[0].push_back(15)), print table[0][0]
+// Output: 15
+// Complexity: O(1) for insertion"
+"CSCI 207","C, C++","Lecture 11: Hashing","Dictionary Operations, Hash Functions, Collision Resolution (Linear Probing, Chaining, Coalesced)","// Task: Write a C++ program to implement a hash table with linear probing to insert keys 10, 20, and 30.
+// Equation: index = key % SIZE
+// Output Example: 10 - 20 30 -","#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  int table[SIZE];
+  bool occupied[SIZE];
+public:
+  HashTable() {
+    for (int i = 0; i < SIZE; i++) {
+      table[i] = -1;
+      occupied[i] = false;
+    }
+  }
+  int hash(int key) { return key % SIZE; }
+  void insert(int key) {
+    int index = hash(key);
+    int originalIndex = index;
+    while (occupied[index]) {
+      index = (index + 1) % SIZE;
+      if (index == originalIndex) { cout << ""Table is full!\n""; return; }
+    }
+    table[index] = key;
+    occupied[index] = true;
+  }
+  void print() {
+    for (int i = 0; i < SIZE; i++) {
+      if (occupied[i]) cout << table[i] << "" ""; else cout << ""- "";
+    }
+  }
+};
+int main() {
+  HashTable ht;
+  ht.insert(10);
+  ht.insert(20);
+  ht.insert(30);
+  ht.print();
+  return 0;
+}
+// Complexity: O(1) average case for insertion","// Task: Identify and correct the missing initialization in the following C++ code:
+// Incorrect code:
+class HashTable { int table[5]; void insert(int k) { table[0] = k; } };  // No initialization
+// Error: Uninitialized table elements","// Corrected code:
+#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  int table[5];
+public:
+  HashTable() {
+    for (int i = 0; i < 5; i++) table[i] = -1;
+  }
+  void insert(int k) { table[0] = k; }
+  void print() {
+    for (int i = 0; i < 5; i++) cout << table[i] << "" "";
+  }
+};
+int main() {
+  HashTable ht;
+  ht.insert(5);
+  ht.print();
+  return 0;
+}
+// Output: 5 -1 -1 -1 -1","// Task: Determine what the following C++ code will print when inserting into a hash table.
+#include <iostream>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 3;
+  int table[SIZE];
+public:
+  HashTable() { for (int i = 0; i < SIZE; i++) table[i] = -1; }
+  void insert(int key) { table[key % SIZE] = key; }
+  void print() { for (int i = 0; i < SIZE; i++) cout << table[i] << "" ""; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(1);
+  ht.insert(4);
+  ht.print();
+  return 0;
+}","// Trace: Insert 1 (1 % 3 = 1, table[1]=1), insert 4 (4 % 3 = 1, table[1]=4)
+// Output: -1 4 -1
+// Complexity: O(1) for insertion"
+"CSCI 207","C, C++","Lecture 11: Hashing","Dictionary Operations, Hash Functions, Collision Resolution (Linear Probing, Chaining, Coalesced)","// Task: Write a C++ program to implement a hash table with chaining to insert keys 10, 20, 30.
+// Equation: index = key % SIZE
+// Output Example: Index 0: 10 -> 20 -> 30 -> NULL
+Index 1: NULL
+Index 2: NULL
+Index 3: NULL
+Index 4: NULL","#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  vector<int> table[SIZE];
+  int hash(int key) { return key % SIZE; }
+public:
+  void insert(int key) {
+    int index = hash(key);
+    table[index].push_back(key);
+  }
+  void print() {
+    for (int i = 0; i < SIZE; i++) {
+      cout << ""Index "" << i << "": "";
+      for (int key : table[i]) cout << key << "" -> "";
+      cout << ""NULL\n"";
+    }
+  }
+};
+int main() {
+  HashTable ht;
+  ht.insert(10);
+  ht.insert(20);
+  ht.insert(30);
+  ht.print();
+  return 0;
+}
+// Complexity: O(1) average case for insertion","// Task: Identify and correct the missing initialization in the following C++ code:
+// Incorrect code:
+class HashTable { vector<int> table[3]; void insert(int k) { table[0].push_back(k); } };  // No vector include
+// Error: Unknown type name 'vector'","// Corrected code:
+#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  vector<int> table[3];
+public:
+  void insert(int k) { table[0].push_back(k); }
+  void print() { for (int x : table[0]) cout << x << "" ""; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(5);
+  ht.print();
+  return 0;
+}
+// Output: 5","// Task: Determine what the following C++ code will print when inserting into a hash table with chaining.
+#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+  static const int SIZE = 5;
+  vector<int> table[SIZE];
+  int hash(int key) { return key % SIZE; }
+public:
+  void insert(int key) { table[hash(key)].push_back(key); }
+  void print() { cout << table[1][0]; }
+};
+int main() {
+  HashTable ht;
+  ht.insert(6);
+  ht.print();
+  return 0;
+}","// Trace: Insert 6 (6 % 5 = 1, table[1].push_back(6)), print table[1][0]
+// Output: 6
+// Complexity: O(1) for insertion"
+"CSCI 207","C, C++","Lecture 12: Graphs","Traversals (depth first, breadth first, Shortest Paths - Dijkstra)","// Task: Write a C++ program to perform a DFS on a graph with vertices 0-3 and edges 0-2, 2-1, 1-3.
+// Output Example: 0 2 1 3","#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 2);
+  g.addEdge(2, 1);
+  g.addEdge(1, 3);
+  g.DFS(0);
+  return 0;
+}
+// Complexity: O(V + E)","// Task: Identify and correct the missing adjacency list in the following C++ code:
+// Incorrect code:
+class Graph { void DFS(int v) { cout << v; } };  // No adjacency list
+// Error: No graph structure","// Corrected code:
+#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  vector<vector<int>> adj;
+  int V;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(2);
+  g.addEdge(0, 1);
+  g.DFS(0);
+  return 0;
+}
+// Output: 0 1","// Task: Determine what the following C++ code will print when performing a DFS on a graph.
+#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(3);
+  g.addEdge(0, 1);
+  g.addEdge(1, 2);
+  g.DFS(0);
+  return 0;
+}","// Trace: DFS from 0: visit 0, visit 1, visit 2
+// Output: 0 1 2
+// Complexity: O(V + E)"
+"CSCI 207","C, C++","Lecture 12: Graphs","Traversals (depth first, breadth first, Shortest Paths - Dijkstra)","// Task: Write a C++ program to perform a breadth-first search (BFS) on a graph with vertices 0-3 and edges 0-1, 0-2, 1-3.
+// Output Example: 0 1 2 3","#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+      int v = q.front();
+      q.pop();
+      cout << v << "" "";
+      for (int u : adj[v]) {
+        if (!visited[u]) {
+          visited[u] = true;
+          q.push(u);
+        }
+      }
+    }
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 1);
+  g.addEdge(0, 2);
+  g.addEdge(1, 3);
+  g.BFS(0);
+  return 0;
+}
+// Complexity: O(V + E)","// Task: Identify and correct the missing queue include in the following C++ code:
+// Incorrect code:
+void BFS(int v) { queue<int> q; q.push(v); }  // Missing include
+// Error: Unknown type name 'queue'","// Corrected code:
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  vector<vector<int>> adj;
+  int V;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    cout << q.front();
+    q.pop();
+  }
+};
+int main() {
+  Graph g(1);
+  g.BFS(0);
+  return 0;
+}
+// Output: 0","// Task: Determine what the following C++ code will print when performing a BFS on a graph.
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+      int v = q.front();
+      q.pop();
+      cout << v << "" "";
+      for (int u : adj[v]) {
+        if (!visited[u]) {
+          visited[u] = true;
+          q.push(u);
+        }
+      }
+    }
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 1);
+  g.addEdge(0, 2);
+  g.addEdge(1, 3);
+  g.BFS(0);
+  return 0;
+}","// Trace: BFS from 0: visit 0, enqueue 1,2; visit 1, enqueue 3; visit 2; visit 3
+// Output: 0 1 2 3
+// Complexity: O(V + E)"
+"CSCI 207","C, C++","Lecture 12: Graphs","Traversals (depth first, breadth first, Shortest Paths - Dijkstra)","// Task: Write a C++ program to perform a depth-first search (DFS) on a graph with vertices 0-3 and edges 0-1, 0-2, 1-3.
+// Output Example: 0 1 3 2","#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 1);
+  g.addEdge(0, 2);
+  g.addEdge(1, 3);
+  g.DFS(0);
+  return 0;
+}
+// Complexity: O(V + E)","// Task: Identify and correct the missing visited array initialization in the following C++ code:
+// Incorrect code:
+void DFS(int v) { cout << v; }  // No visited tracking
+// Error: No cycle prevention or traversal logic","// Corrected code:
+#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  vector<vector<int>> adj;
+  int V;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(3);
+  g.addEdge(0, 1);
+  g.addEdge(1, 2);
+  g.DFS(0);
+  return 0;
+}
+// Output: 0 1 2","// Task: Determine what the following C++ code will print when performing a DFS on a graph.
+#include <iostream>
+#include <vector>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+  void DFSUtil(int v, vector<bool>& visited) {
+    visited[v] = true;
+    cout << v << "" "";
+    for (int u : adj[v]) {
+      if (!visited[u]) DFSUtil(u, visited);
+    }
+  }
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void DFS(int start) {
+    vector<bool> visited(V, false);
+    DFSUtil(start, visited);
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 1);
+  g.addEdge(0, 2);
+  g.addEdge(1, 3);
+  g.DFS(0);
+  return 0;
+}","// Trace: DFS from 0: visit 0, visit 1, visit 3, visit 2
+// Output: 0 1 3 2
+// Complexity: O(V + E)"
+"CSCI 207","C, C++","Lecture 12: Graphs","Traversals (depth first, breadth first, Shortest Paths - Dijkstra)","// Task: Write a C++ program to perform a BFS on a graph with vertices 0-3 and edges 0-1, 1-2, 2-3, 3-0.
+// Output Example: 0 1 2 3","#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+      int v = q.front();
+      q.pop();
+      cout << v << "" "";
+      for (int u : adj[v]) {
+        if (!visited[u]) {
+          visited[u] = true;
+          q.push(u);
+        }
+      }
+    }
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 1);
+  g.addEdge(1, 2);
+  g.addEdge(2, 3);
+  g.addEdge(3, 0);
+  g.BFS(0);
+  return 0;
+}
+// Complexity: O(V + E)","// Task: Identify and correct the missing visited array in the following C++ code:
+// Incorrect code:
+class Graph { vector<vector<int>> adj; int V; void BFS(int v) { queue<int> q; q.push(v); cout << q.front(); } };  // No visited tracking
+// Error: No cycle prevention or full traversal","// Corrected code:
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+      int v = q.front();
+      q.pop();
+      cout << v << "" "";
+      for (int u : adj[v]) {
+        if (!visited[u]) {
+          visited[u] = true;
+          q.push(u);
+        }
+      }
+    }
+  }
+};
+int main() {
+  Graph g(2);
+  g.addEdge(0, 1);
+  g.BFS(0);
+  return 0;
+}
+// Output: 0 1","// Task: Determine what the following C++ code will print when performing a BFS on a graph.
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Graph {
+private:
+  int V;
+  vector<vector<int>> adj;
+public:
+  Graph(int vertices) : V(vertices) { adj.resize(V); }
+  void addEdge(int v, int w) { adj[v].push_back(w); }
+  void BFS(int start) {
+    vector<bool> visited(V, false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+      int v = q.front();
+      q.pop();
+      cout << v << "" "";
+      for (int u : adj[v]) {
+        if (!visited[u]) {
+          visited[u] = true;
+          q.push(u);
+        }
+      }
+    }
+  }
+};
+int main() {
+  Graph g(4);
+  g.addEdge(0, 2);
+  g.addEdge(2, 1);
+  g.addEdge(1, 3);
+  g.BFS(0);
+  return 0;
+}","// Trace: BFS from 0: visit 0, enqueue 2; visit 2, enqueue 1; visit 1, enqueue 3; visit 3
+// Output: 0 2 1 3
+// Complexity: O(V + E)"

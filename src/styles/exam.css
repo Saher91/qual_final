@@ -1,0 +1,67 @@
+.exam-container {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.exam-container * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .exam-container {
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+  }
+  
+  .question-navigation {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .nav-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Prevent text selection */
+::selection {
+  background: transparent;
+}
+
+::-moz-selection {
+  background: transparent;
+}
+
+/* Disable context menu */
+body {
+  -webkit-context-menu: none;
+  -moz-context-menu: none;
+  -ms-context-menu: none;
+  -o-context-menu: none;
+  context-menu: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.exam-container::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.exam-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
