@@ -7,7 +7,7 @@ import {
   Plus, BarChart as BarChartIcon, FileText, AlertTriangle,
   CheckCircle, XCircle, Bookmark, ChevronRight,
   Code2, List, Copy, Eye, X, Tag, FolderOpen,
-  RefreshCw
+  RefreshCw, Play, Loader2, Flag, Clock
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmDialog from './ConfirmDialog'; // Assume this component exists
@@ -171,6 +171,21 @@ const CourseQuestions = () => {
   const [showQuestionDetail, setShowQuestionDetail] = useState(false);
   const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
 
+  // Run status state
+  const [runResults, setRunResults] = useState<Record<number, 'not-run' | 'passed' | 'failed' | 'partially-failed'>>(() => {
+    if (typeof window !== 'undefined' && courseId) {
+      const stored = localStorage.getItem(`runResults_${courseId}`);
+      if (stored) {
+        try {
+          return JSON.parse(stored);
+        } catch {}
+      }
+    }
+    return {};
+  });
+  const [runLoading, setRunLoading] = useState(false);
+  const [runFilter, setRunFilter] = useState<'all' | 'passed' | 'failed' | 'partially-failed'>('all');
+
   // Fallback data for development
   const fallbackQuestions: Question[] = useMemo(() => [
       {
@@ -247,6 +262,15 @@ const CourseQuestions = () => {
         setQuestions(data.questions);
         setFilteredQuestions(data.questions);
         toast.success(`Loaded ${data.questions.length} questions`);
+        // --- Reload runResults from localStorage after fetching questions ---
+        if (courseId) {
+          const stored = localStorage.getItem(`runResults_${courseId}`);
+          if (stored) {
+            try {
+              setRunResults(JSON.parse(stored));
+            } catch {}
+          }
+        }
       } else {
         // Handle case where API doesn't return an array
         console.error('API did not return an array of questions:', data);
@@ -263,6 +287,15 @@ const CourseQuestions = () => {
         toast.success('Using fallback questions data for development');
         setQuestions(fallbackQuestions);
         setFilteredQuestions(fallbackQuestions);
+        // --- Reload runResults from localStorage for fallback too ---
+        if (courseId) {
+          const stored = localStorage.getItem(`runResults_${courseId}`);
+          if (stored) {
+            try {
+              setRunResults(JSON.parse(stored));
+            } catch {}
+          }
+        }
       } else {
         setQuestions([]);
         setFilteredQuestions([]);
@@ -286,22 +319,6 @@ const CourseQuestions = () => {
     fetchQuestions();
   }, [fetchQuestions, navigate]);
   
-  // Refresh questions when component regains focus (after returning from review page)
-  useEffect(() => {
-    // Function to refresh data when window regains focus
-    const handleFocus = () => {
-      fetchQuestions();
-    };
-    
-    // Add event listeners
-    window.addEventListener('focus', handleFocus);
-    
-    // Cleanup
-    return () => {
-      window.removeEventListener('focus', handleFocus);
-    };
-  }, [fetchQuestions]);
-
   // Apply filters and search whenever questions or filter states change
   useEffect(() => {
     // If questions haven't loaded yet or questions is null/undefined, return
@@ -366,6 +383,23 @@ const CourseQuestions = () => {
   useEffect(() => {
     setExpandedQuestionId(null);
   }, [filteredQuestions]);
+
+  // --- Add useEffect to load runResults from localStorage on mount or courseId change ---
+  useEffect(() => {
+    if (!courseId) return;
+    const stored = localStorage.getItem(`runResults_${courseId}`);
+    if (stored) {
+      try {
+        setRunResults(JSON.parse(stored));
+      } catch {}
+    }
+  }, [courseId]);
+
+  // --- Add useEffect to save runResults to localStorage when they change ---
+  useEffect(() => {
+    if (!courseId) return;
+    localStorage.setItem(`runResults_${courseId}`, JSON.stringify(runResults));
+  }, [runResults, courseId]);
 
   // --- Handlers ---
 
@@ -809,7 +843,7 @@ const CourseQuestions = () => {
           className="space-y-5"
         >
           <AnimatePresence mode="wait">
-            {safeFilteredQuestions.map(question => (
+            {runFilteredQuestions.map(question => (
               <motion.div
                 key={question.id}
                 variants={{
@@ -820,16 +854,8 @@ const CourseQuestions = () => {
                 transition={{ duration: 0.3, type: "spring", stiffness: 100, damping: 15 }}
                 className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 bg-white dark:bg-gray-800 relative"
               >
-                {/* Status indicator on left side */}
-                <div 
-                  className={`absolute left-0 top-0 bottom-0 w-2.5 ${question.status === 'verified' ? 'bg-green-500' : question.status === 'flagged' ? 'bg-red-500' : 'bg-yellow-500'} flex items-center justify-center text-xs font-bold text-white`}
-                  title={getStatusText(question.status)}
-                  data-tooltip-id="status-tooltip"
-                  data-tooltip-content={getStatusText(question.status)}
-                >
-                  <span className="writing-vertical-rl transform rotate-180">{getStatusText(question.status)}</span>
-                </div>
-                
+                {/* Slim colored bar for review status (left) */}
+                <div className={`absolute left-0 top-0 bottom-0 w-1.5 rounded-r ${question.status === 'verified' ? 'bg-green-500' : question.status === 'flagged' ? 'bg-red-500' : 'bg-yellow-400'}`}></div>
                 {/* Question Header */}
                 <div
                   className="flex justify-between items-center p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-750 pl-7"
@@ -842,20 +868,33 @@ const CourseQuestions = () => {
                       </div>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
+                      <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center gap-2">
                         {getTypeName(question.type)}
+                        {/* Review status badge (pill, icon+text, subtle) */}
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shadow-sm border ml-2
+                          ${question.status === 'verified' ? 'bg-green-50 text-green-700 border-green-200' :
+                            question.status === 'flagged' ? 'bg-red-50 text-red-700 border-red-200' :
+                            'bg-yellow-50 text-yellow-700 border-yellow-200'}`}
+                          >
+                          {question.status === 'verified' && <CheckCircle className="h-3.5 w-3.5 mr-0.5 text-green-500" />}
+                          {question.status === 'flagged' && <Flag className="h-3.5 w-3.5 mr-0.5 text-red-500" />}
+                          {(!question.status || question.status === 'not reviewed') && <Clock className="h-3.5 w-3.5 mr-0.5 text-yellow-500" />}
+                          {getStatusText(question.status)}
+                        </span>
                       </p>
                       <p className="text-gray-600 dark:text-gray-300 mt-1 text-sm leading-relaxed">
                         {question.question?.substring(0, 150)}{question.question && question.question.length > 150 ? '...' : ''}
                       </p>
                     </div>
                   </div>
+                  {/* Run status badge (right) */}
                   <div className="flex items-center pl-4">
+                    {getRunStatusBadge(runResults[question.id] || 'not-run')}
                     <motion.div
                       animate={{ rotate: expandedQuestionId === question.id ? 180 : 0 }}
                       transition={{ type: "spring", stiffness: 200, damping: 10 }}
                     >
-                      <ChevronDown className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+                      <ChevronDown className="h-5 w-5 text-gray-400 dark:text-gray-500 ml-2" />
                     </motion.div>
                   </div>
                 </div>
@@ -986,6 +1025,64 @@ const CourseQuestions = () => {
       console.error('Error updating question status:', error);
       toast.error('Failed to update question status');
     }
+  };
+
+  // --- Run All Logic ---
+  const handleRunAll = async () => {
+    setRunLoading(true);
+    const results: Record<number, 'passed' | 'failed' | 'partially-failed' | 'not-run'> = {};
+    for (const q of filteredQuestions) {
+      if (q.type !== 'complete-code' && q.type !== 'debug') {
+        // Skip non-code questions
+        continue;
+      }
+      if (!q.solution || !q.test_cases || q.test_cases.length === 0) {
+        results[q.id] = 'failed';
+        continue;
+      }
+      try {
+        const response = await fetch('http://localhost:5001/api/execute-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'submit',
+            questionId: q.id,
+            code: q.solution,
+            language: q.language || 'python',
+            test_cases: q.test_cases
+          })
+        });
+        if (!response.ok) throw new Error('Failed');
+        const data = await response.json();
+        const testResults = data.testResults || [];
+        const passedCount = testResults.filter((t: any) => t.passed).length;
+        if (passedCount === 4) results[q.id] = 'passed';
+        else if (passedCount === 0) results[q.id] = 'failed';
+        else results[q.id] = 'partially-failed';
+      } catch {
+        results[q.id] = 'failed';
+      }
+    }
+    setRunResults(results);
+    if (typeof window !== 'undefined' && courseId) {
+      localStorage.setItem(`runResults_${courseId}`, JSON.stringify(results));
+    }
+    setRunLoading(false);
+    toast.success('Run All complete!');
+  };
+
+  // --- Run Status Filtered Questions ---
+  const runFilteredQuestions = useMemo(() => {
+    if (runFilter === 'all') return filteredQuestions;
+    return filteredQuestions.filter(q => runResults[q.id] === runFilter);
+  }, [filteredQuestions, runResults, runFilter]);
+
+  // --- Run Status Badge ---
+  const getRunStatusBadge = (status: 'not-run' | 'passed' | 'failed' | 'partially-failed' | undefined) => {
+    if (status === 'passed') return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-700"><CheckCircle className="h-4 w-4 mr-1 text-green-500" />Passed</span>;
+    if (status === 'failed') return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-700"><XCircle className="h-4 w-4 mr-1 text-red-500" />Failed</span>;
+    if (status === 'partially-failed') return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-yellow-100 text-yellow-700"><AlertTriangle className="h-4 w-4 mr-1 text-yellow-500" />Partial</span>;
+    return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-500">Not Run</span>;
   };
 
   return (
@@ -1309,6 +1406,25 @@ const CourseQuestions = () => {
             </motion.div>
          )}
 
+        {viewMode !== 'stats' && (
+          <div className="flex flex-wrap gap-2 justify-end mb-4">
+            <button
+              onClick={handleRunAll}
+              disabled={runLoading || filteredQuestions.length === 0}
+              className="flex items-center px-5 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg shadow hover:from-green-600 hover:to-green-700 font-medium disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {runLoading ? <Loader2 className="h-5 w-5 mr-2 animate-spin" /> : <Play className="h-5 w-5 mr-2" />}
+              {runLoading ? 'Running...' : 'Run All'}
+            </button>
+            {/* Run Status Filter Buttons */}
+            <div className="flex items-center gap-1 ml-4">
+              <button onClick={() => setRunFilter('all')} className={`px-3 py-1 rounded ${runFilter==='all'?'bg-blue-500 text-white':'bg-gray-200 text-gray-700'}`}>All</button>
+              <button onClick={() => setRunFilter('passed')} className={`px-3 py-1 rounded ${runFilter==='passed'?'bg-green-500 text-white':'bg-gray-200 text-gray-700'}`}>Passed</button>
+              <button onClick={() => setRunFilter('failed')} className={`px-3 py-1 rounded ${runFilter==='failed'?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>Failed</button>
+              <button onClick={() => setRunFilter('partially-failed')} className={`px-3 py-1 rounded ${runFilter==='partially-failed'?'bg-yellow-500 text-white':'bg-gray-200 text-gray-700'}`}>Partial</button>
+            </div>
+          </div>
+        )}
 
         {/* Question List, Topic View, or Stats View Container */}
         <motion.div

@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11341,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "9",
+        "actual": "9",
+        "norm_actual": "9",
+        "norm_expected": "9",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "7",
+        "expected": "16",
+        "actual": "16",
+        "norm_actual": "16",
+        "norm_expected": "16",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10",
+        "expected": "25",
+        "actual": "25",
+        "norm_actual": "25",
+        "norm_expected": "25",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11342,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3, 4, 5, 6]",
+        "expected": "[1, 3, 5]",
+        "actual": "[1, 3, 5]",
+        "norm_actual": "[1, 3, 5]",
+        "norm_expected": "[1, 3, 5]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[2, 4, 6]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[1, 3, 5]",
+        "expected": "[1, 3, 5]",
+        "actual": "[1, 3, 5]",
+        "norm_actual": "[1, 3, 5]",
+        "norm_expected": "[1, 3, 5]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11343,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1.3, 2.0, -1, 5, 6.43]",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1, 2, 3]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[1.0]",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11344,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2], 3",
+        "expected": "[1, 2, 1, 2, 1, 2]",
+        "actual": "[1, 2, 1, 2, 1, 2]",
+        "norm_actual": "[1, 2, 1, 2, 1, 2]",
+        "norm_expected": "[1, 2, 1, 2, 1, 2]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[3], 2",
+        "expected": "[3, 3]",
+        "actual": "[3, 3]",
+        "norm_actual": "[3, 3]",
+        "norm_expected": "[3, 3]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[], 5",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[1, 2], 0",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11345,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "13",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "8",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "1",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "4",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11346,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2], [3, 4]",
+        "expected": "[3, 4, 6, 8]",
+        "actual": "[3, 4, 6, 8]",
+        "norm_actual": "[3, 4, 6, 8]",
+        "norm_expected": "[3, 4, 6, 8]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[2], [1, 2]",
+        "expected": "[2, 4]",
+        "actual": "[2, 4]",
+        "norm_actual": "[2, 4]",
+        "norm_expected": "[2, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[], [5, 6]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[1, 3], [0]",
+        "expected": "[0, 0]",
+        "actual": "[0, 0]",
+        "norm_actual": "[0, 0]",
+        "norm_expected": "[0, 0]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11347,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3]",
+        "expected": "[2, 4, 6]",
+        "actual": "[2, 4, 6]",
+        "norm_actual": "[2, 4, 6]",
+        "norm_expected": "[2, 4, 6]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[0]",
+        "expected": "[0]",
+        "actual": "[0]",
+        "norm_actual": "[0]",
+        "norm_expected": "[0]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[-1, 1]",
+        "expected": "[-2, 2]",
+        "actual": "[-2, 2]",
+        "norm_actual": "[-2, 2]",
+        "norm_expected": "[-2, 2]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11348,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[9, 41, 12, 3, 74, 15], 20",
+        "expected": "[41, 74]",
+        "actual": "[41, 74]",
+        "norm_actual": "[41, 74]",
+        "norm_expected": "[41, 74]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1, 2, 3], 5",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[10], 5",
+        "expected": "[10]",
+        "actual": "[10]",
+        "norm_actual": "[10]",
+        "norm_expected": "[10]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[], 0",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11349,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[a, b, c]",
+        "expected": "[c, b, a]",
+        "actual": "[c, b, a]",
+        "norm_actual": "[c, b, a]",
+        "norm_expected": "[c, b, a]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[x]",
+        "expected": "[x]",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "[x]",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11349_iphk8nia\\main.py\", line 116, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11349_iphk8nia\\main.py\", line 4, in reverse_strings\n    lst[i], lst[len(lst) - 1 - i] = lst[len(lst) - 1 - i], lst[i]\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[hi, there]",
+        "expected": "[there, hi]",
+        "actual": "[there, hi]",
+        "norm_actual": "[there, hi]",
+        "norm_expected": "[there, hi]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11350,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, [2, 3], 4]",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[[1, 2], [3]]",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: sum_nested() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11350_9vlu5wgb\\main.py\", line 121, in <module>\n    result = func(*args)\nTypeError: sum_nested() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "[5]",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11351,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3]",
+        "expected": "6",
+        "actual": "6",
+        "norm_actual": "6",
+        "norm_expected": "6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[0, 0]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[-1, 1]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11352,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[10, 20, 30]",
+        "expected": "10\n20\n30",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "10 20 30",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "[1]",
+        "expected": "1",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "[]",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[a, b]",
+        "expected": "a\nb",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "a b",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11353,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2], [3, 4]",
+        "expected": "[1, 2, 3, 4]",
+        "actual": "[1, 2, 3, 4]",
+        "norm_actual": "[1, 2, 3, 4]",
+        "norm_expected": "[1, 2, 3, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[], [5]",
+        "expected": "[5]",
+        "actual": "[5]",
+        "norm_actual": "[5]",
+        "norm_expected": "[5]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[6], []",
+        "expected": "[6]",
+        "actual": "[6]",
+        "norm_actual": "[6]",
+        "norm_expected": "[6]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[a], [b]",
+        "expected": "[a, b]",
+        "actual": "[a, b]",
+        "norm_actual": "[a, b]",
+        "norm_expected": "[a, b]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11354,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3",
+        "expected": "*\n**\n***",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "* ** ***",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "1",
+        "expected": "*",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "*",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "2",
+        "expected": "*\n**",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "* **",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11355,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3, 4]",
+        "expected": "[3, 4]",
+        "actual": "[3, 4]",
+        "norm_actual": "[3, 4]",
+        "norm_expected": "[3, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1, 2]",
+        "expected": "[1, 2]",
+        "actual": "[1, 2]",
+        "norm_actual": "[1, 2]",
+        "norm_expected": "[1, 2]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[5]",
+        "expected": "[5]",
+        "actual": "[5]",
+        "norm_actual": "[5]",
+        "norm_expected": "[5]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[0, 1, 2]",
+        "expected": "[1, 2]",
+        "actual": "[1, 2]",
+        "norm_actual": "[1, 2]",
+        "norm_expected": "[1, 2]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11356,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3",
+        "expected": "[0, 1, 4]",
+        "actual": "[0, 1, 4]",
+        "norm_actual": "[0, 1, 4]",
+        "norm_expected": "[0, 1, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "1",
+        "expected": "[0]",
+        "actual": "[0]",
+        "norm_actual": "[0]",
+        "norm_expected": "[0]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "4",
+        "expected": "[0, 1, 4, 9]",
+        "actual": "[0, 1, 4, 9]",
+        "norm_actual": "[0, 1, 4, 9]",
+        "norm_expected": "[0, 1, 4, 9]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11357,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 1, 3], 1",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[2, 2], 2",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[1], 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[], 5",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11358,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3",
+        "expected": "1\n2\n3",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1 2 3",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "1",
+        "expected": "1",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "2",
+        "expected": "1\n2",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1 2",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11359,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3]",
+        "expected": "[3, 2, 1]",
+        "actual": "[3, 2, 1]",
+        "norm_actual": "[3, 2, 1]",
+        "norm_expected": "[3, 2, 1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1]",
+        "expected": "[1]",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "[1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[4, 5]",
+        "expected": "[5, 4]",
+        "actual": "[5, 4]",
+        "norm_actual": "[5, 4]",
+        "norm_expected": "[5, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11360,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3]",
+        "expected": "[2, 3]",
+        "actual": "[2, 3]",
+        "norm_actual": "[2, 3]",
+        "norm_expected": "[2, 3]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[5]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[0, 1]",
+        "expected": "[1]",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "[1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[9, 8, 7]",
+        "expected": "[8, 7]",
+        "actual": "[8, 7]",
+        "norm_actual": "[8, 7]",
+        "norm_expected": "[8, 7]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11361,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11362,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11363,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11364,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11365,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11366,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11367,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11368,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11369,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11370,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Iterations (for) and Lists",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

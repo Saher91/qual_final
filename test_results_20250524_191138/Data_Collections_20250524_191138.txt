@@ -42,14 +42,14 @@ questions.append({
     'test_case_4': "Input: (4, 5, 6, 7) \u2192 Output: (7, 6, 5, 4)",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "(3,, 2,, 1)",
-    'Test Case 1 Status': "FAILED: Expected \"(3, 2, 1)\", Got \"(3,, 2,, 1)\"",
-    'Compiler Output 2': "()",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "(1,)",
-    'Test Case 3 Status': "FAILED: Expected \"(1)\", Got \"(1,)\"",
-    'Compiler Output 4': "(7,, 6,, 5,, 4)",
-    'Test Case 4 Status': "FAILED: Expected \"(7, 6, 5, 4)\", Got \"(7,, 6,, 5,, 4)\"",
+    'Compiler Output 1': "[3, 2, 1]",
+    'Test Case 1 Status': "FAILED: Expected \"(3, 2, 1)\", Got \"[3, 2, 1]\"",
+    'Compiler Output 2': "[]",
+    'Test Case 2 Status': "FAILED: Expected \"()\", Got \"[]\"",
+    'Compiler Output 3': "[1]",
+    'Test Case 3 Status': "FAILED: Expected \"(1)\", Got \"[1]\"",
+    'Compiler Output 4': "[7, 6, 5, 4]",
+    'Test Case 4 Status': "FAILED: Expected \"(7, 6, 5, 4)\", Got \"[7, 6, 5, 4]\"",
 })
 
 questions.append({
@@ -66,14 +66,14 @@ questions.append({
     'test_case_4': "Input: {\"x\": 10}, \"x\" \u2192 Output: 10",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "1",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "None",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "10",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: get_value() takes 2 positional arguments but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: get_value() takes 2 positional arguments but 3 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'get'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'get'",
 })
 
 questions.append({
@@ -90,14 +90,14 @@ questions.append({
     'test_case_4': "Input: {1, 2, 3}, {1, 2, 3} \u2192 Output: {1, 2, 3}",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "{2,, 3}",
-    'Test Case 1 Status': "FAILED: Expected \"{2, 3}\", Got \"{2,, 3}\"",
-    'Compiler Output 2': "set()",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "set()",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "{1,, 2,, 3}",
-    'Test Case 4 Status': "FAILED: Expected \"{1, 2, 3}\", Got \"{1,, 2,, 3}\"",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: set_intersection() takes 2 positional arguments but 6 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: set_intersection() takes 2 positional arguments but 4 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: set_intersection() missing 1 required positional argument: 's2'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: set_intersection() takes 2 positional arguments but 6 were given",
 })
 
 questions.append({
@@ -114,14 +114,14 @@ questions.append({
     'test_case_4': "Input: [\"x\"], 0, 1 \u2192 Output: [\"x\"]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "['b',, 'c']",
-    'Test Case 1 Status': "FAILED: Expected \"[\"b\", \"c\"]\", Got \"[\"",
+    'Compiler Output 1': "[b, c]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[1]",
     'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "[7,, 8]",
-    'Test Case 3 Status': "FAILED: Expected \"[7, 8]\", Got \"[7,, 8]\"",
-    'Compiler Output 4': "['x']",
-    'Test Case 4 Status': "FAILED: Expected \"[\"x\"]\", Got \"[\"",
+    'Compiler Output 3': "[7, 8]",
+    'Test Case 3 Status': "PASSED",
+    'Compiler Output 4': "[x]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -138,14 +138,14 @@ questions.append({
     'test_case_4': "Input: {\"x\": 10}, \"x\", 20 \u2192 Output: None",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "None",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "None",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "None",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
 })
 
 questions.append({
@@ -162,14 +162,14 @@ questions.append({
     'test_case_4': "Input: [\"a\", \"b\", \"a\"] \u2192 Output: [\"a\", \"b\"]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[1,, 2,, 3]",
-    'Test Case 1 Status': "FAILED: Expected \"[1, 2, 3]\", Got \"[1,, 2,, 3]\"",
+    'Compiler Output 1': "[1, 2, 3]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[1]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "['a',, 'b']",
-    'Test Case 4 Status': "FAILED: Expected \"[\"a\", \"b\"]\", Got \"[\"",
+    'Compiler Output 4': "[a, b]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -186,14 +186,14 @@ questions.append({
     'test_case_4': "Input: (\"a\",), (\"b\", \"c\") \u2192 Output: (\"a\", \"b\", \"c\")",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "(1,, 2,, 3,, 4)",
-    'Test Case 1 Status': "FAILED: Expected \"(1, 2, 3, 4)\", Got \"(1,, 2,, 3,, 4)\"",
-    'Compiler Output 2': "(1,)",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "(1,, 2,, 3)",
-    'Test Case 3 Status': "FAILED: Expected \"(1, 2, 3)\", Got \"(1,, 2,, 3)\"",
-    'Compiler Output 4': "('a',, 'b',, 'c')",
-    'Test Case 4 Status': "FAILED: Expected \"(\"a\", \"b\", \"c\")\", Got \"(\"",
+    'Compiler Output 1': "[1, 2, 3, 4]",
+    'Test Case 1 Status': "FAILED: Expected \"(1, 2, 3, 4)\", Got \"[1, 2, 3, 4]\"",
+    'Compiler Output 2': "[1]",
+    'Test Case 2 Status': "FAILED: Expected \"(1,)\", Got \"[1]\"",
+    'Compiler Output 3': "[1, 2, 3]",
+    'Test Case 3 Status': "FAILED: Expected \"(1, 2, 3)\", Got \"[1, 2, 3]\"",
+    'Compiler Output 4': "[a, b, c]",
+    'Test Case 4 Status': "FAILED: Expected \"(a, b, c)\", Got \"[a, b, c]\"",
 })
 
 questions.append({
@@ -210,14 +210,14 @@ questions.append({
     'test_case_4': "Input: {1, 2, 3}, {1, 2, 3} \u2192 Output: set()",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "{1}",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "{1,, 2}",
-    'Test Case 2 Status': "FAILED: Expected \"{1, 2}\", Got \"{1,, 2}\"",
-    'Compiler Output 3': "set()",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "set()",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: set_difference() takes 2 positional arguments but 6 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: set_difference() takes 2 positional arguments but 4 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: set_difference() missing 1 required positional argument: 's2'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: set_difference() takes 2 positional arguments but 6 were given",
 })
 
 questions.append({
@@ -239,7 +239,7 @@ questions.append({
     'Compiler Output 2': "{}",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "{'a': 2}",
-    'Test Case 3 Status': "FAILED: Expected \"{\"a\": 2}\", Got \"{\"",
+    'Test Case 3 Status': "FAILED: Expected \"{a: 2}\", Got \"{\"",
     'Compiler Output 4': "{1: 3}",
     'Test Case 4 Status': "PASSED",
 })
@@ -258,14 +258,14 @@ questions.append({
     'test_case_4': "Input: (1,), 2 \u2192 Output: (1, 2)",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "(1,, 2,, 3)",
-    'Test Case 1 Status': "FAILED: Expected \"(1, 2, 3)\", Got \"(1,, 2,, 3)\"",
-    'Compiler Output 2': "(1,)",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "(4,, 5,, 6)",
-    'Test Case 3 Status': "FAILED: Expected \"(4, 5, 6)\", Got \"(4,, 5,, 6)\"",
-    'Compiler Output 4': "(1,, 2)",
-    'Test Case 4 Status': "FAILED: Expected \"(1, 2)\", Got \"(1,, 2)\"",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: can only concatenate list (not \"tuple\") to list",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: can only concatenate list (not \"tuple\") to list",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: can only concatenate list (not \"tuple\") to list",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: can only concatenate list (not \"tuple\") to list",
 })
 
 questions.append({
@@ -282,14 +282,14 @@ questions.append({
     'test_case_4': "Input: {\"x\": 10}, \"x\" \u2192 Output: None",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "None",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: remove_key() takes 2 positional arguments but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: remove_key() takes 2 positional arguments but 3 were given",
     'Compiler Output 3': "None",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "None",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: 'str' object does not support item deletion",
 })
 
 questions.append({
@@ -306,14 +306,14 @@ questions.append({
     'test_case_4': "Input: [1, 2, 3], 4 \u2192 Output: [1, 2, 3, 4]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[1,, 2,, 3]",
-    'Test Case 1 Status': "FAILED: Expected \"[1, 2, 3]\", Got \"[1,, 2,, 3]\"",
+    'Compiler Output 1': "[1, 2, 3]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[1]",
     'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "['a',, 'b']",
-    'Test Case 3 Status': "FAILED: Expected \"[\"a\", \"b\"]\", Got \"[\"",
-    'Compiler Output 4': "[1,, 2,, 3,, 4]",
-    'Test Case 4 Status': "FAILED: Expected \"[1, 2, 3, 4]\", Got \"[1,, 2,, 3,, 4]\"",
+    'Compiler Output 3': "[a, [b]]",
+    'Test Case 3 Status': "FAILED: Expected \"[a, b]\", Got \"[a, [b]]\"",
+    'Compiler Output 4': "[1, 2, 3, 4]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -330,14 +330,14 @@ questions.append({
     'test_case_4': "Input: {\"a\"}, \"b\" \u2192 Output: None",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "None",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "None",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "None",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: add_to_set() takes 2 positional arguments but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: add_to_set() missing 1 required positional argument: 'elem'",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: add_to_set() takes 2 positional arguments but 3 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'add'",
 })
 
 questions.append({
@@ -354,14 +354,14 @@ questions.append({
     'test_case_4': "Input: {\"a\": 1}, \"a\", 2 \u2192 Output: None",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "None",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "None",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "None",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
 })
 
 questions.append({
@@ -402,14 +402,14 @@ questions.append({
     'test_case_4': "Input: {1} \u2192 Output: None",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "None",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "None",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "None",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "None",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: clear_set() takes 1 positional argument but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'clear'",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: clear_set() takes 1 positional argument but 2 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'clear'",
 })
 
 questions.append({
@@ -432,8 +432,8 @@ questions.append({
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "-1",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "1",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 4': "-1",
+    'Test Case 4 Status': "FAILED: Expected \"1\", Got \"-1\"",
 })
 
 questions.append({
@@ -450,14 +450,14 @@ questions.append({
     'test_case_4': "Input: {1: \"a\", 2: \"b\"} \u2192 Output: [1, 2]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "['a',, 'b']",
-    'Test Case 1 Status': "FAILED: Expected \"[\"a\", \"b\"]\", Got \"[\"",
-    'Compiler Output 2': "[]",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "['x']",
-    'Test Case 3 Status': "FAILED: Expected \"[\"x\"]\", Got \"[\"",
-    'Compiler Output 4': "[1,, 2]",
-    'Test Case 4 Status': "FAILED: Expected \"[1, 2]\", Got \"[1,, 2]\"",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: get_keys() takes 1 positional argument but 2 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: AttributeError: 'str' object has no attribute 'keys'",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: get_keys() takes 1 positional argument but 2 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: get_keys() takes 1 positional argument but 2 were given",
 })
 
 questions.append({
@@ -725,7 +725,7 @@ questions.append({
 })
 
 # Write to CSV
-output_file = 'Data_Collections_20250524_173645.csv'
+output_file = 'Data_Collections_20250524_191138.csv'
 print(f'Writing results to {output_file}...')
 
 # All columns to include in the CSV
@@ -738,4 +738,4 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f:
         row = {field: question.get(field, '') for field in fieldnames}
         writer.writerow(row)
 
-print(f'Successfully wrote {len(questions)} questions to Data_Collections_20250524_173645.csv')
+print(f'Successfully wrote {len(questions)} questions to Data_Collections_20250524_191138.csv')

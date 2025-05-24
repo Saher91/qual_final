@@ -90,14 +90,14 @@ questions.append({
     'test_case_4': "Input: \"8 / 2\" \u2192 Output: 4.0",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "5",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "6",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "12",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "4.0",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given",
 })
 
 questions.append({
@@ -163,9 +163,9 @@ questions.append({
     'status': "Not Reviewed",
     'comments': '',
     'Compiler Output 1': "hhoo",
-    'Test Case 1 Status': "FAILED: Expected \"\"hhll\"\", Got \"hhoo\"",
+    'Test Case 1 Status': "FAILED: Expected \"hhll\", Got \"hhoo\"",
     'Compiler Output 2': "aaaaaa",
-    'Test Case 2 Status': "FAILED: Expected \"\"aaa\"\", Got \"aaaaaa\"",
+    'Test Case 2 Status': "FAILED: Expected \"aaa\", Got \"aaaaaa\"",
     'Compiler Output 3': "",
     'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "tt",
@@ -214,8 +214,8 @@ questions.append({
     'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "False",
     'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "False",
-    'Test Case 3 Status': "PASSED",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "FAILED: Expected 'False', Got ''",
     'Compiler Output 4': "True",
     'Test Case 4 Status': "PASSED",
 })
@@ -308,8 +308,8 @@ questions.append({
     'comments': '',
     'Compiler Output 1': "5",
     'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "0",
-    'Test Case 2 Status': "PASSED",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "FAILED: Expected '0', Got ''",
     'Compiler Output 3': "1",
     'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "6",
@@ -408,8 +408,8 @@ questions.append({
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "hello world",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: trim() takes 1 positional argument but 2 were given",
 })
 
 questions.append({
@@ -426,14 +426,14 @@ questions.append({
     'test_case_4': "Input: \"8 / 4\" \u2192 Output: 2.0",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "5",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "6",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "6",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "2.0",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: calc() takes 1 positional argument but 3 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: calc() takes 1 positional argument but 3 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: calc() takes 1 positional argument but 3 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: calc() takes 1 positional argument but 3 were given",
 })
 
 questions.append({
@@ -725,7 +725,7 @@ questions.append({
 })
 
 # Write to CSV
-output_file = 'Computing_with_Strings_v3_20250524_173645.csv'
+output_file = 'Computing_with_Strings_v3_20250524_191916.csv'
 print(f'Writing results to {output_file}...')
 
 # All columns to include in the CSV
@@ -738,4 +738,4 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f:
         row = {field: question.get(field, '') for field in fieldnames}
         writer.writerow(row)
 
-print(f'Successfully wrote {len(questions)} questions to Computing_with_Strings_v3_20250524_173645.csv')
+print(f'Successfully wrote {len(questions)} questions to Computing_with_Strings_v3_20250524_191916.csv')

@@ -15,6 +15,7 @@ import sys
 import sqlite3
 import requests # Import requests for proxy functionality
 import ast
+import inspect
 
 # Add parent directory to path so we can import from services
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -391,103 +392,62 @@ import sys
 import json
 import ast
 import re
+import inspect
 
 if __name__ == "__main__":
     try:
         user_input_string = {0}
         input_for_parsing = user_input_string.strip()
-        
-        # Handle list/tuple inputs with special parsing
-        if ',' in input_for_parsing and ('[' in input_for_parsing or '(' in input_for_parsing):
+        func = globals().get('{1}')
+        if not callable(func):
+            raise NameError(f"Function '{1}' not found or is not callable in the global scope.")
+        sig = inspect.signature(func)
+        param_count = len(sig.parameters)
+        args = []
+        if param_count == 0:
+            args = []
+        elif param_count == 1:
+            # Try to parse as int/float/list, else pass as string
             try:
-                # First try direct literal_eval
-                parsed = ast.literal_eval(input_for_parsing)
-                if isinstance(parsed, (tuple, list)):
-                    # If it's a single tuple/list, wrap it in a list
-                    if not isinstance(parsed[0], (tuple, list)):
-                        parsed = [parsed]
-                    # Convert tuples to lists if needed
-                    args = [list(x) if isinstance(x, tuple) else x for x in parsed]
+                if input_for_parsing == '':
+                    arg = ''
                 else:
-                    # If it's a single value, wrap it in a list
-                    args = [[parsed]]
+                    try:
+                        arg = ast.literal_eval(input_for_parsing)
+                    except:
+                        arg = input_for_parsing
+                args = [arg]
             except:
-                # If literal_eval fails, try to parse manually
-                # Split by commas that are not inside brackets/parentheses
-                parts = []
-                current = ""
-                bracket_count = 0
-                for char in input_for_parsing:
-                    if char in '([':
-                        bracket_count += 1
-                        current += char
-                    elif char in ')]':
-                        bracket_count -= 1
-                        current += char
-                    elif char == ',' and bracket_count == 0:
-                        if current.strip():
-                            parts.append(current.strip())
-                        current = ""
-                    else:
-                        current += char
-                if current.strip():
-                    parts.append(current.strip())
-
-                # Process each part
+                args = [input_for_parsing]
+        else:
+            # Multi-argument: split by comma if present, else whitespace
+            if input_for_parsing == '':
+                args = ['' for _ in range(param_count)]
+            elif ',' in input_for_parsing:
+                parts = [p.strip() for p in input_for_parsing.split(',')]
                 args = []
                 for part in parts:
                     try:
-                        # Try to evaluate each part
-                        evaluated = ast.literal_eval(part)
-                        # Convert tuples to lists if needed
-                        if isinstance(evaluated, tuple):
-                            evaluated = list(evaluated)
-                        args.append(evaluated)
+                        val = ast.literal_eval(part)
                     except:
-                        # If evaluation fails, try to handle variables
-                        # Replace brackets/parentheses and split by comma
-                        part = part.replace('[', '').replace(']', '').replace('(', '').replace(')', '')
-                        values = [v.strip() for v in part.split(',') if v.strip()]
-                        args.append(values)
-        else:
-            # Handle regular inputs
-            if ',' in input_for_parsing:
-                args = [arg.strip() for arg in input_for_parsing.split(',')]
+                        val = part
+                    args.append(val)
             else:
-                args = input_for_parsing.split()
-            
-            # Convert args to appropriate types
-            processed_args = []
-            for arg in args:
-                try:
-                    if isinstance(arg, (list, tuple, dict)):
-                        # Convert tuples to lists
-                        if isinstance(arg, tuple):
-                            arg = list(arg)
-                        processed_args.append(arg)
-                    elif isinstance(arg, str) and (arg.startswith('[') and arg.endswith(']') or 
-                                                 arg.startswith('(') and arg.endswith(')')):
-                        evaluated = ast.literal_eval(arg)
-                        # Convert tuples to lists
-                        if isinstance(evaluated, tuple):
-                            evaluated = list(evaluated)
-                        processed_args.append(evaluated)
-                    elif arg.isdigit() or (isinstance(arg, str) and arg.startswith('-') and len(arg) > 1 and arg[1:].isdigit()):
-                        processed_args.append(int(arg))
-                    elif isinstance(arg, str) and ('.' in arg or (arg.startswith('-') and '.' in arg[1:])):
-                        processed_args.append(float(arg))
-                    else:
-                        processed_args.append(arg)
-                except:
-                    processed_args.append(arg)
-            args = processed_args
-
-        func = globals().get('{1}')
-        if callable(func):
-            result = func(*args)
-            print(codeforces_format(result))
-        else:
-            raise NameError(f"Function '{1}' not found or is not callable in the global scope.")
+                parts = input_for_parsing.split()
+                args = []
+                for part in parts:
+                    try:
+                        val = ast.literal_eval(part)
+                    except:
+                        val = part
+                    args.append(val)
+            # Pad with empty string if not enough args
+            while len(args) < param_count:
+                args.append('')
+            # Truncate if too many
+            args = args[:param_count]
+        result = func(*args)
+        print(codeforces_format(result))
     except Exception as e:
         print(f"Error: {{type(e).__name__}}: {{str(e)}}", file=sys.stderr)
         import traceback

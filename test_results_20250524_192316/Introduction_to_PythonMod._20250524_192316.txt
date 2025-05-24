@@ -234,14 +234,14 @@ questions.append({
     'test_case_4': "Input: 3600 \u2192 Output: 1, 0, 0",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "(1,, 1,, 1)",
-    'Test Case 1 Status': "FAILED: Expected \"1, 1, 1\", Got \"(1,, 1,, 1)\"",
-    'Compiler Output 2': "(0,, 0,, 0)",
-    'Test Case 2 Status': "FAILED: Expected \"0, 0, 0\", Got \"(0,, 0,, 0)\"",
-    'Compiler Output 3': "(0,, 0,, 59)",
-    'Test Case 3 Status': "FAILED: Expected \"0, 0, 59\", Got \"(0,, 0,, 59)\"",
-    'Compiler Output 4': "(1,, 0,, 0)",
-    'Test Case 4 Status': "FAILED: Expected \"1, 0, 0\", Got \"(1,, 0,, 0)\"",
+    'Compiler Output 1': "(1, 1, 1)",
+    'Test Case 1 Status': "FAILED: Expected \"1, 1, 1\", Got \"(1, 1, 1)\"",
+    'Compiler Output 2': "(0, 0, 0)",
+    'Test Case 2 Status': "FAILED: Expected \"0, 0, 0\", Got \"(0, 0, 0)\"",
+    'Compiler Output 3': "(0, 0, 59)",
+    'Test Case 3 Status': "FAILED: Expected \"0, 0, 59\", Got \"(0, 0, 59)\"",
+    'Compiler Output 4': "(1, 0, 0)",
+    'Test Case 4 Status': "FAILED: Expected \"1, 0, 0\", Got \"(1, 0, 0)\"",
 })
 
 questions.append({
@@ -378,14 +378,14 @@ questions.append({
     'test_case_4': "Input: 0, 0 \u2192 Output: 0, 0",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "(2,, 1)",
-    'Test Case 1 Status': "FAILED: Expected \"2, 1\", Got \"(2,, 1)\"",
-    'Compiler Output 2': "(5,, 5)",
-    'Test Case 2 Status': "FAILED: Expected \"5, 5\", Got \"(5,, 5)\"",
-    'Compiler Output 3': "(4,, -3)",
-    'Test Case 3 Status': "FAILED: Expected \"4, -3\", Got \"(4,, -3)\"",
-    'Compiler Output 4': "(0,, 0)",
-    'Test Case 4 Status': "FAILED: Expected \"0, 0\", Got \"(0,, 0)\"",
+    'Compiler Output 1': "(2, 1)",
+    'Test Case 1 Status': "FAILED: Expected \"2, 1\", Got \"(2, 1)\"",
+    'Compiler Output 2': "(5, 5)",
+    'Test Case 2 Status': "FAILED: Expected \"5, 5\", Got \"(5, 5)\"",
+    'Compiler Output 3': "(4, -3)",
+    'Test Case 3 Status': "FAILED: Expected \"4, -3\", Got \"(4, -3)\"",
+    'Compiler Output 4': "(0, 0)",
+    'Test Case 4 Status': "FAILED: Expected \"0, 0\", Got \"(0, 0)\"",
 })
 
 questions.append({
@@ -426,14 +426,14 @@ questions.append({
     'test_case_4': "Input: 10\n20 \u2192 Output: 30",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "No output",
-    'Test Case 1 Status': "ERROR: Error: File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\tmpe72f4vh_\\solution.py\", line 9\r",
-    'Compiler Output 2': "No output",
-    'Test Case 2 Status': "ERROR: Error: File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\tmpe72f4vh_\\solution.py\", line 9\r",
-    'Compiler Output 3': "No output",
-    'Test Case 3 Status': "ERROR: Error: File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\tmpe72f4vh_\\solution.py\", line 9\r",
-    'Compiler Output 4': "No output",
-    'Test Case 4 Status': "ERROR: Error: File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\tmpe72f4vh_\\solution.py\", line 9\r",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given",
 })
 
 questions.append({
@@ -725,7 +725,7 @@ questions.append({
 })
 
 # Write to CSV
-output_file = 'Introduction_to_PythonMod._20250524_173645.csv'
+output_file = 'Introduction_to_PythonMod._20250524_192316.csv'
 print(f'Writing results to {output_file}...')
 
 # All columns to include in the CSV
@@ -738,4 +738,4 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f:
         row = {field: question.get(field, '') for field in fieldnames}
         writer.writerow(row)
 
-print(f'Successfully wrote {len(questions)} questions to Introduction_to_PythonMod._20250524_173645.csv')
+print(f'Successfully wrote {len(questions)} questions to Introduction_to_PythonMod._20250524_192316.csv')

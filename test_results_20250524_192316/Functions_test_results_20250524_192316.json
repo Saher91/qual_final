@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11311,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 4",
+        "expected": "7",
+        "actual": "7",
+        "norm_actual": "7",
+        "norm_expected": "7",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, 5",
+        "expected": "4",
+        "actual": "4",
+        "norm_actual": "4",
+        "norm_expected": "4",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10, -10",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11312,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2, 3",
+        "expected": "6",
+        "actual": "6",
+        "norm_actual": "6",
+        "norm_expected": "6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "-6",
+        "norm_actual": "-6",
+        "norm_expected": "-6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "4, -4",
+        "expected": "-16",
+        "actual": "-16",
+        "norm_actual": "-16",
+        "norm_expected": "-16",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11313,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "es",
+        "expected": "Hola",
+        "actual": "Hola",
+        "norm_actual": "Hola",
+        "norm_expected": "Hola",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "fr",
+        "expected": "Bonjour",
+        "actual": "Bonjour",
+        "norm_actual": "Bonjour",
+        "norm_expected": "Bonjour",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "en",
+        "expected": "Hello",
+        "actual": "Hello",
+        "norm_actual": "Hello",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "xx",
+        "expected": "Hello",
+        "actual": "Hello",
+        "norm_actual": "Hello",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11314,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "7",
+        "norm_actual": "7",
+        "norm_expected": "7",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11315,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "Hello, World",
+        "expected": "HelloWorld",
+        "actual": "HelloWorld",
+        "norm_actual": "HelloWorld",
+        "norm_expected": "HelloWorld",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": ", test",
+        "expected": "test",
+        "actual": "test",
+        "norm_actual": "test",
+        "norm_expected": "test",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a,",
+        "expected": "a",
+        "actual": "a",
+        "norm_actual": "a",
+        "norm_expected": "a",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "py, thon",
+        "expected": "python",
+        "actual": "python",
+        "norm_actual": "python",
+        "norm_expected": "python",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11316,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4",
+        "expected": "16",
+        "actual": "16",
+        "norm_actual": "16",
+        "norm_expected": "16",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-3",
+        "expected": "9",
+        "actual": "9",
+        "norm_actual": "9",
+        "norm_expected": "9",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11317,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "lambda x: x + 1, 5",
+        "expected": "7",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "7",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 3, in double_value\n    return func(func(n))\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "lambda x: x * 2, 3",
+        "expected": "12",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "12",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 3, in double_value\n    return func(func(n))\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "lambda x: x + 1, 0",
+        "expected": "2",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "2",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 3, in double_value\n    return func(func(n))\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "lambda x: x * 2, -1",
+        "expected": "4",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "4",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11317_e_tylokq\\main.py\", line 3, in double_value\n    return func(func(n))\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11318,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-5",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "1",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11319,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "-5",
+        "actual": "-5",
+        "norm_actual": "-5",
+        "norm_expected": "-5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "-3",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10",
+        "expected": "-10",
+        "actual": "-10",
+        "norm_actual": "-10",
+        "norm_expected": "-10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11320,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "World",
+        "expected": "HelloWorld",
+        "actual": "HelloWorld",
+        "norm_actual": "HelloWorld",
+        "norm_expected": "HelloWorld",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "",
+        "expected": "Hello",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "Test",
+        "expected": "HelloTest",
+        "actual": "HelloTest",
+        "norm_actual": "HelloTest",
+        "norm_expected": "HelloTest",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "123",
+        "expected": "Hello123",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "Hello123",
+        "error": "Error: TypeError: can only concatenate str (not \"int\") to str\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11320_7i7zloyq\\main.py\", line 115, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11320_7i7zloyq\\main.py\", line 4, in add_prefix\n    return prefix + s\nTypeError: can only concatenate str (not \"int\") to str",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11321,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2, 3",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, 1",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "5, 5",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11322,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1",
+        "expected": "11",
+        "actual": "11",
+        "norm_actual": "11",
+        "norm_expected": "11",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "2",
+        "expected": "12",
+        "actual": "11",
+        "norm_actual": "11",
+        "norm_expected": "12",
+        "error": null,
+        "passed": false,
+        "comparison_details": "Numeric values 11.0 vs 12.0 did not match."
+      },
+      {
+        "test_number": 3,
+        "input": "-5",
+        "expected": "5",
+        "actual": "11",
+        "norm_actual": "11",
+        "norm_expected": "5",
+        "error": null,
+        "passed": false,
+        "comparison_details": "Numeric values 11.0 vs 5.0 did not match."
+      },
+      {
+        "test_number": 4,
+        "input": "0",
+        "expected": "10",
+        "actual": "11",
+        "norm_actual": "11",
+        "norm_expected": "10",
+        "error": null,
+        "passed": false,
+        "comparison_details": "Numeric values 11.0 vs 10.0 did not match."
+      }
+    ]
+  },
+  {
+    "id": 11323,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 4",
+        "expected": "12",
+        "actual": "12",
+        "norm_actual": "12",
+        "norm_expected": "12",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0, 5",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-2, 3",
+        "expected": "-6",
+        "actual": "-6",
+        "norm_actual": "-6",
+        "norm_expected": "-6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "2, 2",
+        "expected": "4",
+        "actual": "4",
+        "norm_actual": "4",
+        "norm_expected": "4",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11324,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "Hi, There",
+        "expected": "HiThere",
+        "actual": "HiThere",
+        "norm_actual": "HiThere",
+        "norm_expected": "HiThere",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": ", x",
+        "expected": "x",
+        "actual": "x",
+        "norm_actual": "x",
+        "norm_expected": "x",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a, b",
+        "expected": "ab",
+        "actual": "ab",
+        "norm_actual": "ab",
+        "norm_expected": "ab",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "Test,",
+        "expected": "Test",
+        "actual": "Test",
+        "norm_actual": "Test",
+        "norm_expected": "Test",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11325,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "lambda x: x + 1, 5",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 3, in apply\n    return f(x)\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "lambda x: x * 2, 3",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 3, in apply\n    return f(x)\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "lambda x: x + 1, 0",
+        "expected": "1",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 3, in apply\n    return f(x)\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "lambda x: x * 2, -1",
+        "expected": "-2",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "-2",
+        "error": "Error: TypeError: 'str' object is not callable\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11325_00f_iyum\\main.py\", line 3, in apply\n    return f(x)\nTypeError: 'str' object is not callable",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11326,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3",
+        "expected": "9",
+        "actual": "9",
+        "norm_actual": "9",
+        "norm_expected": "9",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-2",
+        "expected": "4",
+        "actual": "4",
+        "norm_actual": "4",
+        "norm_expected": "4",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "5",
+        "expected": "25",
+        "actual": "25",
+        "norm_actual": "25",
+        "norm_expected": "25",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11327,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "es",
+        "expected": "Hola",
+        "actual": "Hola",
+        "norm_actual": "Hola",
+        "norm_expected": "Hola",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "en",
+        "expected": "Hello",
+        "actual": "Hello",
+        "norm_actual": "Hello",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "fr",
+        "expected": "Hello",
+        "actual": "Hello",
+        "norm_actual": "Hello",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "",
+        "expected": "Hello",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11328,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "7, 2",
+        "expected": "7",
+        "actual": "7",
+        "norm_actual": "7",
+        "norm_expected": "7",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11329,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-5",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "1",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11330,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "There",
+        "expected": "HiThere",
+        "actual": "HiThere",
+        "norm_actual": "HiThere",
+        "norm_expected": "HiThere",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "",
+        "expected": "Hi",
+        "actual": "HiThere",
+        "norm_actual": "HiThere",
+        "norm_expected": "Hi",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "Test",
+        "expected": "HiTest",
+        "actual": "HiThere",
+        "norm_actual": "HiThere",
+        "norm_expected": "HiTest",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "123",
+        "expected": "Hi123",
+        "actual": "HiThere",
+        "norm_actual": "HiThere",
+        "norm_expected": "Hi123",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11331,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11332,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11333,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11334,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11335,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11336,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11337,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11338,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11339,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11340,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Functions",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

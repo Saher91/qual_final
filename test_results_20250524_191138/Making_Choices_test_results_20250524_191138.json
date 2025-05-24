@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11371,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "Positive",
+        "actual": "Positive",
+        "norm_actual": "Positive",
+        "norm_expected": "Positive",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "-3",
+        "expected": "Negative",
+        "actual": "Negative",
+        "norm_actual": "Negative",
+        "norm_expected": "Negative",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "Zero",
+        "actual": "Zero",
+        "norm_actual": "Zero",
+        "norm_expected": "Zero",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10",
+        "expected": "Positive",
+        "actual": "Positive",
+        "norm_actual": "Positive",
+        "norm_expected": "Positive",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11372,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hi",
+        "expected": "Short",
+        "actual": "Short",
+        "norm_actual": "Short",
+        "norm_expected": "Short",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "hello",
+        "expected": "Medium",
+        "actual": "Medium",
+        "norm_actual": "Medium",
+        "norm_expected": "Medium",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "programming",
+        "expected": "Long",
+        "actual": "Long",
+        "norm_actual": "Long",
+        "norm_expected": "Long",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "cat",
+        "expected": "Short",
+        "actual": "Short",
+        "norm_actual": "Short",
+        "norm_expected": "Short",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11373,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "a",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "b",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "e",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "z",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11374,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4, 6",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "3, 4",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "2, 8",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "5, 7",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11375,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "abc, def",
+        "expected": "First",
+        "actual": "First",
+        "norm_actual": "First",
+        "norm_expected": "First",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "xyz, xyz",
+        "expected": "Equal",
+        "actual": "Equal",
+        "norm_actual": "Equal",
+        "norm_expected": "Equal",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "def, abc",
+        "expected": "Second",
+        "actual": "Second",
+        "norm_actual": "Second",
+        "norm_expected": "Second",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "a, b",
+        "expected": "First",
+        "actual": "First",
+        "norm_actual": "First",
+        "norm_expected": "First",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11376,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "10",
+        "expected": "Child",
+        "actual": "Child",
+        "norm_actual": "Child",
+        "norm_expected": "Child",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "15",
+        "expected": "Teen",
+        "actual": "Teen",
+        "norm_actual": "Teen",
+        "norm_expected": "Teen",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "18",
+        "expected": "Adult",
+        "actual": "Adult",
+        "norm_actual": "Adult",
+        "norm_expected": "Adult",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0",
+        "expected": "Child",
+        "actual": "Child",
+        "norm_actual": "Child",
+        "norm_expected": "Child",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11377,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hi, 2",
+        "expected": "hihi",
+        "actual": "hihi",
+        "norm_actual": "hihi",
+        "norm_expected": "hihi",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "hi, 3",
+        "expected": "hi",
+        "actual": "hi",
+        "norm_actual": "hi",
+        "norm_expected": "hi",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a, 0",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "test, 4",
+        "expected": "testtesttesttest",
+        "actual": "testtesttesttest",
+        "norm_actual": "testtesttesttest",
+        "norm_expected": "testtesttesttest",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11378,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 5, 2",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "10, 10, 5",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, -2, -3",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0, 5, 2",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11379,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "6",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "4",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "12",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11380,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "abc, abc",
+        "expected": "abcabc",
+        "actual": "abcabc",
+        "norm_actual": "abcabc",
+        "norm_expected": "abcabc",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "abc, def",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "x, x",
+        "expected": "xx",
+        "actual": "xx",
+        "norm_actual": "xx",
+        "norm_expected": "xx",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "hi, hello",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11381,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "-5",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11382,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hi, hi",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "hi, hello",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a, a",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "abc, def",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11383,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "3",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "-2",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11384,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "abcd",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "abc",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "abcde",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11385,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "3",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "5",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "6",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11386,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "abc, def",
+        "expected": "abcdef",
+        "actual": "abcdef",
+        "norm_actual": "abcdef",
+        "norm_expected": "abcdef",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "hi, hello",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a, b",
+        "expected": "ab",
+        "actual": "ab",
+        "norm_actual": "ab",
+        "norm_expected": "ab",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "abcd, efgh",
+        "expected": "abcdefgh",
+        "actual": "abcdefgh",
+        "norm_actual": "abcdefgh",
+        "norm_expected": "abcdefgh",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11387,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "5",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "1",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "10",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11388,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3, 5",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "10, 2",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1, -5",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11389,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "b",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "a",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "e",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "z",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11390,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "20",
+        "expected": "Adult",
+        "actual": "Adult",
+        "norm_actual": "Adult",
+        "norm_expected": "Adult",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "15",
+        "expected": "Child",
+        "actual": "Child",
+        "norm_actual": "Child",
+        "norm_expected": "Child",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "18",
+        "expected": "Adult",
+        "actual": "Adult",
+        "norm_actual": "Adult",
+        "norm_expected": "Adult",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "0",
+        "expected": "Child",
+        "actual": "Child",
+        "norm_actual": "Child",
+        "norm_expected": "Child",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11391,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11392,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11393,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11394,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11395,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11396,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11397,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11398,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11399,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11400,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Making Choices",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

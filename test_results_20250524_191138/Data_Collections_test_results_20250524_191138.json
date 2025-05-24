@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11281,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3, 4]",
+        "expected": "6",
+        "actual": "6",
+        "norm_actual": "6",
+        "norm_expected": "6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[1, 3, 5]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[2, 4, 6]",
+        "expected": "12",
+        "actual": "12",
+        "norm_actual": "12",
+        "norm_expected": "12",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11282,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "(1, 2, 3)",
+        "expected": "(3, 2, 1)",
+        "actual": "[3, 2, 1]",
+        "norm_actual": "[3, 2, 1]",
+        "norm_expected": "(3, 2, 1)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "()",
+        "expected": "()",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "()",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "(1,)",
+        "expected": "(1)",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "(1)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "(4, 5, 6, 7)",
+        "expected": "(7, 6, 5, 4)",
+        "actual": "[7, 6, 5, 4]",
+        "norm_actual": "[7, 6, 5, 4]",
+        "norm_expected": "(7, 6, 5, 4)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11283,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{a: 1, b: 2}, a",
+        "expected": "1",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1",
+        "error": "Error: TypeError: get_value() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: get_value() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{a: 1, b: 2}, c",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: get_value() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: get_value() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{}, a",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: AttributeError: 'str' object has no attribute 'get'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 3, in get_value\n    return d.get(key)\nAttributeError: 'str' object has no attribute 'get'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{x: 10}, x",
+        "expected": "10",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "10",
+        "error": "Error: AttributeError: 'str' object has no attribute 'get'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11283_051o4zp1\\main.py\", line 3, in get_value\n    return d.get(key)\nAttributeError: 'str' object has no attribute 'get'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11284,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{1, 2, 3}, {2, 3, 4}",
+        "expected": "{2, 3}",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "{2, 3}",
+        "error": "Error: TypeError: set_intersection() takes 2 positional arguments but 6 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11284_2obod6yq\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_intersection() takes 2 positional arguments but 6 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{1, 2}, {3, 4}",
+        "expected": "set()",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "set()",
+        "error": "Error: TypeError: set_intersection() takes 2 positional arguments but 4 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11284_2obod6yq\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_intersection() takes 2 positional arguments but 4 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "set(), {1, 2}",
+        "expected": "set()",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "set()",
+        "error": "Error: TypeError: set_intersection() missing 1 required positional argument: 's2'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11284_2obod6yq\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_intersection() missing 1 required positional argument: 's2'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{1, 2, 3}, {1, 2, 3}",
+        "expected": "{1, 2, 3}",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "{1, 2, 3}",
+        "error": "Error: TypeError: set_intersection() takes 2 positional arguments but 6 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11284_2obod6yq\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_intersection() takes 2 positional arguments but 6 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11285,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[a, b, c, d], 1, 3",
+        "expected": "[b, c]",
+        "actual": "[b, c]",
+        "norm_actual": "[b, c]",
+        "norm_expected": "[b, c]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1, 2, 3], 0, 1",
+        "expected": "[1]",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "[1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[5, 6, 7, 8], 2, 4",
+        "expected": "[7, 8]",
+        "actual": "[7, 8]",
+        "norm_actual": "[7, 8]",
+        "norm_expected": "[7, 8]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[x], 0, 1",
+        "expected": "[x]",
+        "actual": "[x]",
+        "norm_actual": "[x]",
+        "norm_expected": "[x]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11286,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{}, name, Alice",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 3, in add_to_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{age: 25}, name, Bob",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 3, in add_to_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{a: 1}, b, 2",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 3, in add_to_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{x: 10}, x, 20",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11286__k_ymuzf\\main.py\", line 3, in add_to_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11287,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 2, 3]",
+        "expected": "[1, 2, 3]",
+        "actual": "[1, 2, 3]",
+        "norm_actual": "[1, 2, 3]",
+        "norm_expected": "[1, 2, 3]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[]",
+        "expected": "[]",
+        "actual": "[]",
+        "norm_actual": "[]",
+        "norm_expected": "[]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[1, 1, 1]",
+        "expected": "[1]",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "[1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[a, b, a]",
+        "expected": "[a, b]",
+        "actual": "[a, b]",
+        "norm_actual": "[a, b]",
+        "norm_expected": "[a, b]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11288,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "(1, 2), (3, 4)",
+        "expected": "(1, 2, 3, 4)",
+        "actual": "[1, 2, 3, 4]",
+        "norm_actual": "[1, 2, 3, 4]",
+        "norm_expected": "(1, 2, 3, 4)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "(), (1,)",
+        "expected": "(1,)",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "(1,)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "(1, 2, 3), ()",
+        "expected": "(1, 2, 3)",
+        "actual": "[1, 2, 3]",
+        "norm_actual": "[1, 2, 3]",
+        "norm_expected": "(1, 2, 3)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "(a,), (b, c)",
+        "expected": "(a, b, c)",
+        "actual": "[a, b, c]",
+        "norm_actual": "[a, b, c]",
+        "norm_expected": "(a, b, c)",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11289,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{1, 2, 3}, {2, 3, 4}",
+        "expected": "{1}",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "{1}",
+        "error": "Error: TypeError: set_difference() takes 2 positional arguments but 6 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11289_o02ktvpt\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_difference() takes 2 positional arguments but 6 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{1, 2}, {3, 4}",
+        "expected": "{1, 2}",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "{1, 2}",
+        "error": "Error: TypeError: set_difference() takes 2 positional arguments but 4 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11289_o02ktvpt\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_difference() takes 2 positional arguments but 4 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "set(), {1, 2}",
+        "expected": "set()",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "set()",
+        "error": "Error: TypeError: set_difference() missing 1 required positional argument: 's2'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11289_o02ktvpt\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_difference() missing 1 required positional argument: 's2'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{1, 2, 3}, {1, 2, 3}",
+        "expected": "set()",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "set()",
+        "error": "Error: TypeError: set_difference() takes 2 positional arguments but 6 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11289_o02ktvpt\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: set_difference() takes 2 positional arguments but 6 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11290,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 2, 3]",
+        "expected": "{1: 1, 2: 2, 3: 1}",
+        "actual": "{1: 1, 2: 2, 3: 1}",
+        "norm_actual": "{1: 1, 2: 2, 3: 1}",
+        "norm_expected": "{1: 1, 2: 2, 3: 1}",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[]",
+        "expected": "{}",
+        "actual": "{}",
+        "norm_actual": "{}",
+        "norm_expected": "{}",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[a, a]",
+        "expected": "{a: 2}",
+        "actual": "{'a': 2}",
+        "norm_actual": "{'a': 2}",
+        "norm_expected": "{a: 2}",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "[1, 1, 1]",
+        "expected": "{1: 3}",
+        "actual": "{1: 3}",
+        "norm_actual": "{1: 3}",
+        "norm_expected": "{1: 3}",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11291,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "(1, 2), 3",
+        "expected": "(1, 2, 3)",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "(1, 2, 3)",
+        "error": "Error: TypeError: can only concatenate list (not \"tuple\") to list\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 3, in add_to_tuple\n    return t + (elem,)\nTypeError: can only concatenate list (not \"tuple\") to list",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "(), 1",
+        "expected": "(1,)",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "(1,)",
+        "error": "Error: TypeError: can only concatenate list (not \"tuple\") to list\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 3, in add_to_tuple\n    return t + (elem,)\nTypeError: can only concatenate list (not \"tuple\") to list",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "(4, 5), 6",
+        "expected": "(4, 5, 6)",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "(4, 5, 6)",
+        "error": "Error: TypeError: can only concatenate list (not \"tuple\") to list\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 3, in add_to_tuple\n    return t + (elem,)\nTypeError: can only concatenate list (not \"tuple\") to list",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "(1,), 2",
+        "expected": "(1, 2)",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "(1, 2)",
+        "error": "Error: TypeError: can only concatenate list (not \"tuple\") to list\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11291_jthbp8sd\\main.py\", line 3, in add_to_tuple\n    return t + (elem,)\nTypeError: can only concatenate list (not \"tuple\") to list",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11292,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{a: 1, b: 2}, a",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: remove_key() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11292_c8cruv_p\\main.py\", line 115, in <module>\n    result = func(*args)\nTypeError: remove_key() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{a: 1, b: 2}, c",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: remove_key() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11292_c8cruv_p\\main.py\", line 115, in <module>\n    result = func(*args)\nTypeError: remove_key() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{}, a",
+        "expected": "None",
+        "actual": "None",
+        "norm_actual": "None",
+        "norm_expected": "None",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "{x: 10}, x",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item deletion\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11292_c8cruv_p\\main.py\", line 115, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11292_c8cruv_p\\main.py\", line 4, in remove_key\n    del d[key]\nTypeError: 'str' object does not support item deletion",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11293,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2], 3",
+        "expected": "[1, 2, 3]",
+        "actual": "[1, 2, 3]",
+        "norm_actual": "[1, 2, 3]",
+        "norm_expected": "[1, 2, 3]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[], 1",
+        "expected": "[1]",
+        "actual": "[1]",
+        "norm_actual": "[1]",
+        "norm_expected": "[1]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[a], b",
+        "expected": "[a, b]",
+        "actual": "[a, [b]]",
+        "norm_actual": "[a, [b]]",
+        "norm_expected": "[a, b]",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "[1, 2, 3], 4",
+        "expected": "[1, 2, 3, 4]",
+        "actual": "[1, 2, 3, 4]",
+        "norm_actual": "[1, 2, 3, 4]",
+        "norm_expected": "[1, 2, 3, 4]",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11294,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{1, 2}, 3",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: add_to_set() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11294_4dqassyg\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: add_to_set() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "set(), 1",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: add_to_set() missing 1 required positional argument: 'elem'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11294_4dqassyg\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: add_to_set() missing 1 required positional argument: 'elem'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{1, 2}, 2",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: add_to_set() takes 2 positional arguments but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11294_4dqassyg\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: add_to_set() takes 2 positional arguments but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{a}, b",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: AttributeError: 'str' object has no attribute 'add'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11294_4dqassyg\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11294_4dqassyg\\main.py\", line 3, in add_to_set\n    s.add(elem)\nAttributeError: 'str' object has no attribute 'add'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11295,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{a: 1}, b, 2",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 3, in update_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{}, x, 10",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 3, in update_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{name: Alice}, age, 25",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 3, in update_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{a: 1}, a, 2",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: 'str' object does not support item assignment\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11295_xge2p3br\\main.py\", line 3, in update_dict\n    d[key] = value\nTypeError: 'str' object does not support item assignment",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11296,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3], 2",
+        "expected": "None",
+        "actual": "None",
+        "norm_actual": "None",
+        "norm_expected": "None",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[1, 2], 3",
+        "expected": "None",
+        "actual": "None",
+        "norm_actual": "None",
+        "norm_expected": "None",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[], 1",
+        "expected": "None",
+        "actual": "None",
+        "norm_actual": "None",
+        "norm_expected": "None",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[a, b], a",
+        "expected": "None",
+        "actual": "None",
+        "norm_actual": "None",
+        "norm_expected": "None",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11297,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{1, 2, 3}",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: clear_set() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: clear_set() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "set()",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: AttributeError: 'str' object has no attribute 'clear'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 3, in clear_set\n    s.clear()\nAttributeError: 'str' object has no attribute 'clear'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{a, b}",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: TypeError: clear_set() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: clear_set() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{1}",
+        "expected": "None",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "None",
+        "error": "Error: AttributeError: 'str' object has no attribute 'clear'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11297__uvyuozc\\main.py\", line 3, in clear_set\n    s.clear()\nAttributeError: 'str' object has no attribute 'clear'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11298,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "(1, 2, 3), 2",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "(1, 2, 3), 4",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "(), 1",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "(a, b), b",
+        "expected": "1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": false,
+        "comparison_details": "Numeric values -1.0 vs 1.0 did not match."
+      }
+    ]
+  },
+  {
+    "id": 11299,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "{a: 1, b: 2}",
+        "expected": "[a, b]",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "[a, b]",
+        "error": "Error: TypeError: get_keys() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11299_rs7okznw\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: get_keys() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "{}",
+        "expected": "[]",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "[]",
+        "error": "Error: AttributeError: 'str' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11299_rs7okznw\\main.py\", line 114, in <module>\n    result = func(*args)\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11299_rs7okznw\\main.py\", line 3, in get_keys\n    return list(d.keys())\nAttributeError: 'str' object has no attribute 'keys'",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "{x: 10}",
+        "expected": "[x]",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "[x]",
+        "error": "Error: TypeError: get_keys() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11299_rs7okznw\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: get_keys() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "{1: a, 2: b}",
+        "expected": "[1, 2]",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "[1, 2]",
+        "error": "Error: TypeError: get_keys() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11299_rs7okznw\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: get_keys() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11300,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "[1, 2, 3]",
+        "expected": "6",
+        "actual": "6",
+        "norm_actual": "6",
+        "norm_expected": "6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "[]",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "[5]",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "[2, 4, 6]",
+        "expected": "12",
+        "actual": "12",
+        "norm_actual": "12",
+        "norm_expected": "12",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11301,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11302,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11303,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11304,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11305,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11306,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11307,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11308,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11309,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11310,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Data Collections",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

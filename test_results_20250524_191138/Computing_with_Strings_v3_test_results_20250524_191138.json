@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11251,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "olleh",
+        "norm_actual": "olleh",
+        "norm_expected": "olleh",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a",
+        "expected": "a",
+        "actual": "a",
+        "norm_actual": "a",
+        "norm_expected": "a",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "Python",
+        "expected": "nohtyP",
+        "actual": "nohtyP",
+        "norm_actual": "nohtyP",
+        "norm_expected": "nohtyP",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11252,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello, l",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "python, p",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": ", a",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "aaa, a",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11253,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "abc",
+        "expected": "bcd",
+        "actual": "bcd",
+        "norm_actual": "bcd",
+        "norm_expected": "bcd",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "xyz",
+        "expected": "yza",
+        "actual": "yza",
+        "norm_actual": "yza",
+        "norm_expected": "yza",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a",
+        "expected": "b",
+        "actual": "b",
+        "norm_actual": "b",
+        "norm_expected": "b",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11254,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2 + 3",
+        "expected": "5",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "5",
+        "error": "Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11254_f1nwtxxy\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: evaluate_math() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "10 - 4",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11254_f1nwtxxy\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: evaluate_math() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "3 * 4",
+        "expected": "12",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "12",
+        "error": "Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11254_f1nwtxxy\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: evaluate_math() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "8 / 2",
+        "expected": "4.0",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "4.0",
+        "error": "Error: TypeError: evaluate_math() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11254_f1nwtxxy\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: evaluate_math() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11255,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "Hello",
+        "actual": "Hello",
+        "norm_actual": "Hello",
+        "norm_expected": "Hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "WORLD",
+        "expected": "World",
+        "actual": "World",
+        "norm_actual": "World",
+        "norm_expected": "World",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "a",
+        "expected": "A",
+        "actual": "A",
+        "norm_actual": "A",
+        "norm_expected": "A",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11256,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "ell",
+        "actual": "ell",
+        "norm_actual": "ell",
+        "norm_expected": "ell",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "python",
+        "expected": "ytho",
+        "actual": "ytho",
+        "norm_actual": "ytho",
+        "norm_expected": "ytho",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "ab",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "testcase",
+        "expected": "estcas",
+        "actual": "estcas",
+        "norm_actual": "estcas",
+        "norm_expected": "estcas",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11257,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello, 2",
+        "expected": "hhll",
+        "actual": "hhoo",
+        "norm_actual": "hhoo",
+        "norm_expected": "hhll",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "a, 3",
+        "expected": "aaa",
+        "actual": "aaaaaa",
+        "norm_actual": "aaaaaa",
+        "norm_expected": "aaa",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "python, 0",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "test, 1",
+        "expected": "tt",
+        "actual": "tt",
+        "norm_actual": "tt",
+        "norm_expected": "tt",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11258,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "Hello",
+        "expected": "hELLO",
+        "actual": "hELLO",
+        "norm_actual": "hELLO",
+        "norm_expected": "hELLO",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "WORLD",
+        "expected": "world",
+        "actual": "world",
+        "norm_actual": "world",
+        "norm_expected": "world",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "a1B",
+        "expected": "A1b",
+        "actual": "A1b",
+        "norm_actual": "A1b",
+        "norm_expected": "A1b",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11259,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "apple",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "Hello",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "False",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "False",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "Egg",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11260,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3.14",
+        "expected": "3.14",
+        "actual": "3.14",
+        "norm_actual": "3.14",
+        "norm_expected": "3.14",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-5.2",
+        "expected": "-5.2",
+        "actual": "-5.2",
+        "norm_actual": "-5.2",
+        "norm_expected": "-5.2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10",
+        "expected": "10.0",
+        "actual": "10.0",
+        "norm_actual": "10.0",
+        "norm_expected": "10.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11261,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "olleh",
+        "norm_actual": "olleh",
+        "norm_expected": "olleh",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "a",
+        "expected": "a",
+        "actual": "a",
+        "norm_actual": "a",
+        "norm_expected": "a",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "Python",
+        "expected": "nohtyP",
+        "actual": "nohtyP",
+        "norm_actual": "nohtyP",
+        "norm_expected": "nohtyP",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11262,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello, world",
+        "expected": "hello-world",
+        "actual": "hello-world",
+        "norm_actual": "hello-world",
+        "norm_expected": "hello-world",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "a, b",
+        "expected": "a-b",
+        "actual": "a-b",
+        "norm_actual": "a-b",
+        "norm_expected": "a-b",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "python, code",
+        "expected": "python-code",
+        "actual": "python-code",
+        "norm_actual": "python-code",
+        "norm_expected": "python-code",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": ", test",
+        "expected": "-test",
+        "actual": "-test",
+        "norm_actual": "-test",
+        "norm_expected": "-test",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11263,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "5",
+        "actual": "5",
+        "norm_actual": "5",
+        "norm_expected": "5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "",
+        "expected": "0",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "0",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "a",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "python",
+        "expected": "6",
+        "actual": "6",
+        "norm_actual": "6",
+        "norm_expected": "6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11264,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "HELLO",
+        "actual": "HELLO",
+        "norm_actual": "HELLO",
+        "norm_expected": "HELLO",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "World",
+        "expected": "WORLD",
+        "actual": "WORLD",
+        "norm_actual": "WORLD",
+        "norm_expected": "WORLD",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "a1b",
+        "expected": "A1B",
+        "actual": "A1B",
+        "norm_actual": "A1B",
+        "norm_expected": "A1B",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11265,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello, h",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "hello, l",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "abc, d",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": ", a",
+        "expected": "-1",
+        "actual": "-1",
+        "norm_actual": "-1",
+        "norm_expected": "-1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11266,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "aaa",
+        "expected": "bbb",
+        "actual": "bbb",
+        "norm_actual": "bbb",
+        "norm_expected": "bbb",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "abc",
+        "expected": "bbc",
+        "actual": "bbc",
+        "norm_actual": "bbc",
+        "norm_expected": "bbc",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "xyz",
+        "expected": "xyz",
+        "actual": "xyz",
+        "norm_actual": "xyz",
+        "norm_expected": "xyz",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11267,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "hello",
+        "actual": "hello",
+        "norm_actual": "hello",
+        "norm_expected": "hello",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "a",
+        "expected": "a",
+        "actual": "a",
+        "norm_actual": "a",
+        "norm_expected": "a",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "hello world",
+        "expected": "hello world",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "hello world",
+        "error": "Error: TypeError: trim() takes 1 positional argument but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11267_451rntlg\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: trim() takes 1 positional argument but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11268,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2 + 3",
+        "expected": "5",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "5",
+        "error": "Error: TypeError: calc() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11268_lat36h_y\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: calc() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "10 - 4",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: calc() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11268_lat36h_y\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: calc() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "3 * 2",
+        "expected": "6",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "6",
+        "error": "Error: TypeError: calc() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11268_lat36h_y\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: calc() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "8 / 4",
+        "expected": "2.0",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "2.0",
+        "error": "Error: TypeError: calc() takes 1 positional argument but 3 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11268_lat36h_y\\main.py\", line 114, in <module>\n    result = func(*args)\nTypeError: calc() takes 1 positional argument but 3 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11269,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hello",
+        "expected": "104",
+        "actual": "104",
+        "norm_actual": "104",
+        "norm_expected": "104",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "a",
+        "expected": "97",
+        "actual": "97",
+        "norm_actual": "97",
+        "norm_expected": "97",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "Z",
+        "expected": "90",
+        "actual": "90",
+        "norm_actual": "90",
+        "norm_expected": "90",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "python",
+        "expected": "112",
+        "actual": "112",
+        "norm_actual": "112",
+        "norm_expected": "112",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11270,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "hi, 3",
+        "expected": "hihihi",
+        "actual": "hihihi",
+        "norm_actual": "hihihi",
+        "norm_expected": "hihihi",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "a, 0",
+        "expected": "",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "xyz, 2",
+        "expected": "xyzxyz",
+        "actual": "xyzxyz",
+        "norm_actual": "xyzxyz",
+        "norm_expected": "xyzxyz",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "test, 1",
+        "expected": "test",
+        "actual": "test",
+        "norm_actual": "test",
+        "norm_expected": "test",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11271,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11272,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11273,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11274,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11275,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11276,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11277,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11278,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11279,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11280,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Computing with Strings v3",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

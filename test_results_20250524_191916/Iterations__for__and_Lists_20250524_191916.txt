@@ -42,12 +42,12 @@ questions.append({
     'test_case_4': "Input: [] \u2192 Output: []",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[1,, 3,, 5]",
-    'Test Case 1 Status': "FAILED: Expected \"[1, 3, 5]\", Got \"[1,, 3,, 5]\"",
+    'Compiler Output 1': "[1, 3, 5]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[]",
     'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "[1,, 3,, 5]",
-    'Test Case 3 Status': "FAILED: Expected \"[1, 3, 5]\", Got \"[1,, 3,, 5]\"",
+    'Compiler Output 3': "[1, 3, 5]",
+    'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "[]",
     'Test Case 4 Status': "PASSED",
 })
@@ -90,10 +90,10 @@ questions.append({
     'test_case_4': "Input: [1, 2], 0 \u2192 Output: []",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[1,, 2,, 1,, 2,, 1,, 2]",
-    'Test Case 1 Status': "FAILED: Expected \"[1, 2, 1, 2, 1, 2]\", Got \"[1,, 2,, 1,, 2,, 1,, 2]\"",
-    'Compiler Output 2': "[3,, 3]",
-    'Test Case 2 Status': "FAILED: Expected \"[3, 3]\", Got \"[3,, 3]\"",
+    'Compiler Output 1': "[1, 2, 1, 2, 1, 2]",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "[3, 3]",
+    'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[]",
     'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "[]",
@@ -138,14 +138,14 @@ questions.append({
     'test_case_4': "Input: [1, 3], [0] \u2192 Output: [0, 0]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[3,, 4,, 6,, 8]",
-    'Test Case 1 Status': "FAILED: Expected \"[3, 4, 6, 8]\", Got \"[3,, 4,, 6,, 8]\"",
-    'Compiler Output 2': "[2,, 4]",
-    'Test Case 2 Status': "FAILED: Expected \"[2, 4]\", Got \"[2,, 4]\"",
+    'Compiler Output 1': "[3, 4, 6, 8]",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "[2, 4]",
+    'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "[0,, 0]",
-    'Test Case 4 Status': "FAILED: Expected \"[0, 0]\", Got \"[0,, 0]\"",
+    'Compiler Output 4': "[0, 0]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -162,12 +162,12 @@ questions.append({
     'test_case_4': "Input: [] \u2192 Output: []",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[2,, 4,, 6]",
-    'Test Case 1 Status': "FAILED: Expected \"[2, 4, 6]\", Got \"[2,, 4,, 6]\"",
+    'Compiler Output 1': "[2, 4, 6]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[0]",
     'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "[-2,, 2]",
-    'Test Case 3 Status': "FAILED: Expected \"[-2, 2]\", Got \"[-2,, 2]\"",
+    'Compiler Output 3': "[-2, 2]",
+    'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "[]",
     'Test Case 4 Status': "PASSED",
 })
@@ -186,8 +186,8 @@ questions.append({
     'test_case_4': "Input: [], 0 \u2192 Output: []",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[41,, 74]",
-    'Test Case 1 Status': "FAILED: Expected \"[41, 74]\", Got \"[41,, 74]\"",
+    'Compiler Output 1': "[41, 74]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[10]",
@@ -210,14 +210,14 @@ questions.append({
     'test_case_4': "Input: [\"hi\", \"there\"] \u2192 Output: [\"there\", \"hi\"]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "['c',, 'b',, 'a']",
-    'Test Case 1 Status': "FAILED: Expected \"[\"c\", \"b\", \"a\"]\", Got \"[\"",
-    'Compiler Output 2': "['x']",
-    'Test Case 2 Status': "FAILED: Expected \"[\"x\"]\", Got \"[\"",
+    'Compiler Output 1': "[c, b, a]",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: 'str' object does not support item assignment",
     'Compiler Output 3': "[]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "['there',, 'hi']",
-    'Test Case 4 Status': "FAILED: Expected \"[\"there\", \"hi\"]\", Got \"[\"",
+    'Compiler Output 4': "[there, hi]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -236,8 +236,8 @@ questions.append({
     'comments': '',
     'Compiler Output 1': "10",
     'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "6",
-    'Test Case 2 Status': "PASSED",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: sum_nested() takes 1 positional argument but 2 were given",
     'Compiler Output 3': "5",
     'Test Case 3 Status': "PASSED",
     'Compiler Output 4': "0",
@@ -282,14 +282,14 @@ questions.append({
     'test_case_4': "Input: [\"a\", \"b\"] \u2192 Output: a\nb",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "10\n20\n30\nNone",
-    'Test Case 1 Status': "FAILED: Expected '10\n20\n30', Got '10\n20\n30\nNone'",
-    'Compiler Output 2': "1\nNone",
-    'Test Case 2 Status': "FAILED: Expected '1', Got '1\nNone'",
-    'Compiler Output 3': "No expected output to compare against",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "FAILED: Expected '10\n20\n30', Got ''",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "FAILED: Expected '1', Got ''",
+    'Compiler Output 3': "",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "a\nb\nNone",
-    'Test Case 4 Status': "FAILED: Expected 'a\nb', Got 'a\nb\nNone'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "FAILED: Expected 'a\nb', Got ''",
 })
 
 questions.append({
@@ -306,14 +306,14 @@ questions.append({
     'test_case_4': "Input: [\"a\"], [\"b\"] \u2192 Output: [\"a\", \"b\"]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[1,, 2,, 3,, 4]",
-    'Test Case 1 Status': "FAILED: Expected \"[1, 2, 3, 4]\", Got \"[1,, 2,, 3,, 4]\"",
+    'Compiler Output 1': "[1, 2, 3, 4]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[5]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[6]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "['a',, 'b']",
-    'Test Case 4 Status': "FAILED: Expected \"[\"a\", \"b\"]\", Got \"[\"",
+    'Compiler Output 4': "[a, b]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -330,14 +330,14 @@ questions.append({
     'test_case_4': "Input: 2 \u2192 Output: *\n**",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "*\n**\n***\nNone",
-    'Test Case 1 Status': "FAILED: Expected '*\n**\n***', Got '*\n**\n***\nNone'",
-    'Compiler Output 2': "*\nNone",
-    'Test Case 2 Status': "FAILED: Expected '*', Got '*\nNone'",
-    'Compiler Output 3': "No expected output to compare against",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "FAILED: Expected '*\n**\n***', Got ''",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "FAILED: Expected '*', Got ''",
+    'Compiler Output 3': "",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "*\n**\nNone",
-    'Test Case 4 Status': "FAILED: Expected '*\n**', Got '*\n**\nNone'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "FAILED: Expected '*\n**', Got ''",
 })
 
 questions.append({
@@ -354,14 +354,14 @@ questions.append({
     'test_case_4': "Input: [0, 1, 2] \u2192 Output: [1, 2]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[3,, 4]",
-    'Test Case 1 Status': "FAILED: Expected \"[3, 4]\", Got \"[3,, 4]\"",
-    'Compiler Output 2': "[1,, 2]",
-    'Test Case 2 Status': "FAILED: Expected \"[1, 2]\", Got \"[1,, 2]\"",
+    'Compiler Output 1': "[3, 4]",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "[1, 2]",
+    'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[5]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "[1,, 2]",
-    'Test Case 4 Status': "FAILED: Expected \"[1, 2]\", Got \"[1,, 2]\"",
+    'Compiler Output 4': "[1, 2]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -378,14 +378,14 @@ questions.append({
     'test_case_4': "Input: 4 \u2192 Output: [0, 1, 4, 9]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[0,, 1,, 4]",
-    'Test Case 1 Status': "FAILED: Expected \"[0, 1, 4]\", Got \"[0,, 1,, 4]\"",
+    'Compiler Output 1': "[0, 1, 4]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[0]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "[0,, 1,, 4,, 9]",
-    'Test Case 4 Status': "FAILED: Expected \"[0, 1, 4, 9]\", Got \"[0,, 1,, 4,, 9]\"",
+    'Compiler Output 4': "[0, 1, 4, 9]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -426,14 +426,14 @@ questions.append({
     'test_case_4': "Input: 2 \u2192 Output: 1\n2",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "1\n2\n3\nNone",
-    'Test Case 1 Status': "FAILED: Expected '1\n2\n3', Got '1\n2\n3\nNone'",
-    'Compiler Output 2': "1\nNone",
-    'Test Case 2 Status': "FAILED: Expected '1', Got '1\nNone'",
-    'Compiler Output 3': "No expected output to compare against",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "FAILED: Expected '1\n2\n3', Got ''",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "FAILED: Expected '1', Got ''",
+    'Compiler Output 3': "",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "1\n2\nNone",
-    'Test Case 4 Status': "FAILED: Expected '1\n2', Got '1\n2\nNone'",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "FAILED: Expected '1\n2', Got ''",
 })
 
 questions.append({
@@ -450,14 +450,14 @@ questions.append({
     'test_case_4': "Input: [4, 5] \u2192 Output: [5, 4]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[3,, 2,, 1]",
-    'Test Case 1 Status': "FAILED: Expected \"[3, 2, 1]\", Got \"[3,, 2,, 1]\"",
+    'Compiler Output 1': "[3, 2, 1]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[1]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "[5,, 4]",
-    'Test Case 4 Status': "FAILED: Expected \"[5, 4]\", Got \"[5,, 4]\"",
+    'Compiler Output 4': "[5, 4]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -474,14 +474,14 @@ questions.append({
     'test_case_4': "Input: [9, 8, 7] \u2192 Output: [8, 7]",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "[2,, 3]",
-    'Test Case 1 Status': "FAILED: Expected \"[2, 3]\", Got \"[2,, 3]\"",
+    'Compiler Output 1': "[2, 3]",
+    'Test Case 1 Status': "PASSED",
     'Compiler Output 2': "[]",
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "[1]",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "[8,, 7]",
-    'Test Case 4 Status': "FAILED: Expected \"[8, 7]\", Got \"[8,, 7]\"",
+    'Compiler Output 4': "[8, 7]",
+    'Test Case 4 Status': "PASSED",
 })
 
 questions.append({
@@ -725,7 +725,7 @@ questions.append({
 })
 
 # Write to CSV
-output_file = 'Iterations__for__and_Lists_20250524_173645.csv'
+output_file = 'Iterations__for__and_Lists_20250524_191916.csv'
 print(f'Writing results to {output_file}...')
 
 # All columns to include in the CSV
@@ -738,4 +738,4 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f:
         row = {field: question.get(field, '') for field in fieldnames}
         writer.writerow(row)
 
-print(f'Successfully wrote {len(questions)} questions to Iterations__for__and_Lists_20250524_173645.csv')
+print(f'Successfully wrote {len(questions)} questions to Iterations__for__and_Lists_20250524_191916.csv')

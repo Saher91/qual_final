@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 11401,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1.0",
+        "expected": "3.14159",
+        "actual": "3.141592653589793",
+        "norm_actual": "3.141592653589793",
+        "norm_expected": "3.14159",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 2,
+        "input": "2.0",
+        "expected": "12.56636",
+        "actual": "12.566370614359172",
+        "norm_actual": "12.566370614359172",
+        "norm_expected": "12.56636",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 3,
+        "input": "3.5",
+        "expected": "38.48451",
+        "actual": "38.48451000647496",
+        "norm_actual": "38.48451000647496",
+        "norm_expected": "38.48451",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 4,
+        "input": "5.0",
+        "expected": "78.53981",
+        "actual": "78.53981633974483",
+        "norm_actual": "78.53981633974483",
+        "norm_expected": "78.53981",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      }
+    ]
+  },
+  {
+    "id": 11402,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "0.0",
+        "expected": "32.0",
+        "actual": "32.0",
+        "norm_actual": "32.0",
+        "norm_expected": "32.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "100.0",
+        "expected": "212.0",
+        "actual": "212.0",
+        "norm_actual": "212.0",
+        "norm_expected": "212.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-40.0",
+        "expected": "-40.0",
+        "actual": "-40.0",
+        "norm_actual": "-40.0",
+        "norm_expected": "-40.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "37.0",
+        "expected": "98.6",
+        "actual": "98.6",
+        "norm_actual": "98.6",
+        "norm_expected": "98.6",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11403,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1000.0, 5.0, 2.0",
+        "expected": "100.0",
+        "actual": "100.0",
+        "norm_actual": "100.0",
+        "norm_expected": "100.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "500.0, 3.5, 1.0",
+        "expected": "17.5",
+        "actual": "17.5",
+        "norm_actual": "17.5",
+        "norm_expected": "17.5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "2000.0, 4.0, 3.0",
+        "expected": "240.0",
+        "actual": "240.0",
+        "norm_actual": "240.0",
+        "norm_expected": "240.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "1500.0, 2.5, 2.5",
+        "expected": "93.75",
+        "actual": "93.75",
+        "norm_actual": "93.75",
+        "norm_expected": "93.75",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11404,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2, 3",
+        "expected": "8",
+        "actual": "8",
+        "norm_actual": "8",
+        "norm_expected": "8",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "5, 0",
+        "expected": "1",
+        "actual": "1",
+        "norm_actual": "1",
+        "norm_expected": "1",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "3, 2",
+        "expected": "9",
+        "actual": "9",
+        "norm_actual": "9",
+        "norm_expected": "9",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10, 1",
+        "expected": "10",
+        "actual": "10",
+        "norm_actual": "10",
+        "norm_expected": "10",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11405,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1.0, 2.0, 3.0",
+        "expected": "2.0",
+        "actual": "2.0",
+        "norm_actual": "2.0",
+        "norm_expected": "2.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0.0, 0.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1.0, 1.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "4.5, 5.5, 6.5",
+        "expected": "5.5",
+        "actual": "5.5",
+        "norm_actual": "5.5",
+        "norm_expected": "5.5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11406,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "70.0, 1.75",
+        "expected": "22.85714",
+        "actual": "22.857142857142858",
+        "norm_actual": "22.857142857142858",
+        "norm_expected": "22.85714",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 2,
+        "input": "50.0, 1.60",
+        "expected": "19.53125",
+        "actual": "19.531249999999996",
+        "norm_actual": "19.531249999999996",
+        "norm_expected": "19.53125",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 3,
+        "input": "85.0, 1.80",
+        "expected": "26.23457",
+        "actual": "26.234567901234566",
+        "norm_actual": "26.234567901234566",
+        "norm_expected": "26.23457",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 4,
+        "input": "100.0, 2.00",
+        "expected": "25.0",
+        "actual": "25.0",
+        "norm_actual": "25.0",
+        "norm_expected": "25.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11407,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1.0, -3.0, 2.0",
+        "expected": "2.0",
+        "actual": "2.0",
+        "norm_actual": "2.0",
+        "norm_expected": "2.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "2.0, -4.0, -6.0",
+        "expected": "3.0",
+        "actual": "3.0",
+        "norm_actual": "3.0",
+        "norm_expected": "3.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "1.0, -4.0, 4.0",
+        "expected": "2.0",
+        "actual": "2.0",
+        "norm_actual": "2.0",
+        "norm_expected": "2.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "3.0, 6.0, -9.0",
+        "expected": "1.0",
+        "actual": "1.0",
+        "norm_actual": "1.0",
+        "norm_expected": "1.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11408,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "0.0, 0.0, 3.0, 4.0",
+        "expected": "5.0",
+        "actual": "5.0",
+        "norm_actual": "5.0",
+        "norm_expected": "5.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "1.0, 2.0, 1.0, 2.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1.0, -1.0, 1.0, 1.0",
+        "expected": "2.82843",
+        "actual": "2.8284271247461903",
+        "norm_actual": "2.8284271247461903",
+        "norm_expected": "2.82843",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 4,
+        "input": "5.0, 12.0, 8.0, 15.0",
+        "expected": "4.24264",
+        "actual": "4.242640687119285",
+        "norm_actual": "4.242640687119285",
+        "norm_expected": "4.24264",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      }
+    ]
+  },
+  {
+    "id": 11409,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1.0",
+        "expected": "4.18879",
+        "actual": "4.1887902047863905",
+        "norm_actual": "4.1887902047863905",
+        "norm_expected": "4.18879",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 2,
+        "input": "2.0",
+        "expected": "33.51029",
+        "actual": "33.510321638291124",
+        "norm_actual": "33.510321638291124",
+        "norm_expected": "33.51029",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 3,
+        "input": "3.0",
+        "expected": "113.09724",
+        "actual": "113.09733552923254",
+        "norm_actual": "113.09733552923254",
+        "norm_expected": "113.09724",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 4,
+        "input": "5.0",
+        "expected": "523.59878",
+        "actual": "523.5987755982989",
+        "norm_actual": "523.5987755982989",
+        "norm_expected": "523.59878",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      }
+    ]
+  },
+  {
+    "id": 11410,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Complete Code",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3661",
+        "expected": "1, 1, 1",
+        "actual": "(1, 1, 1)",
+        "norm_actual": "(1, 1, 1)",
+        "norm_expected": "1, 1, 1",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "0",
+        "expected": "0, 0, 0",
+        "actual": "(0, 0, 0)",
+        "norm_actual": "(0, 0, 0)",
+        "norm_expected": "0, 0, 0",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "59",
+        "expected": "0, 0, 59",
+        "actual": "(0, 0, 59)",
+        "norm_actual": "(0, 0, 59)",
+        "norm_expected": "0, 0, 59",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "3600",
+        "expected": "1, 0, 0",
+        "actual": "(1, 0, 0)",
+        "norm_actual": "(1, 0, 0)",
+        "norm_expected": "1, 0, 0",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11411,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4.0, 5.0",
+        "expected": "20.0",
+        "actual": "20.0",
+        "norm_actual": "20.0",
+        "norm_expected": "20.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "3.5, 2.0",
+        "expected": "7.0",
+        "actual": "7.0",
+        "norm_actual": "7.0",
+        "norm_expected": "7.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "10.0, 10.0",
+        "expected": "100.0",
+        "actual": "100.0",
+        "norm_actual": "100.0",
+        "norm_expected": "100.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11412,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "32.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "212.0",
+        "expected": "100.0",
+        "actual": "100.0",
+        "norm_actual": "100.0",
+        "norm_expected": "100.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-40.0",
+        "expected": "-40.0",
+        "actual": "-40.0",
+        "norm_actual": "-40.0",
+        "norm_expected": "-40.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "98.6",
+        "expected": "37.0",
+        "actual": "37.0",
+        "norm_actual": "37.0",
+        "norm_expected": "37.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11413,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "4",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "5",
+        "expected": "False",
+        "actual": "False",
+        "norm_actual": "False",
+        "norm_expected": "False",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "-2",
+        "expected": "True",
+        "actual": "True",
+        "norm_actual": "True",
+        "norm_expected": "True",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11414,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "10, 3",
+        "expected": "3",
+        "actual": "3",
+        "norm_actual": "3",
+        "norm_expected": "3",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "5, 2",
+        "expected": "2",
+        "actual": "2",
+        "norm_actual": "2",
+        "norm_expected": "2",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0, 1",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "-10, 3",
+        "expected": "-4",
+        "actual": "-4",
+        "norm_actual": "-4",
+        "norm_expected": "-4",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11415,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3.0, 4.0",
+        "expected": "5.0",
+        "actual": "5.0",
+        "norm_actual": "5.0",
+        "norm_expected": "5.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "5.0, 12.0",
+        "expected": "13.0",
+        "actual": "13.0",
+        "norm_actual": "13.0",
+        "norm_expected": "13.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "0.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "8.0, 15.0",
+        "expected": "17.0",
+        "actual": "17.0",
+        "norm_actual": "17.0",
+        "norm_expected": "17.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11416,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1, 2",
+        "expected": "2, 1",
+        "actual": "(2, 1)",
+        "norm_actual": "(2, 1)",
+        "norm_expected": "2, 1",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 2,
+        "input": "5, 5",
+        "expected": "5, 5",
+        "actual": "(5, 5)",
+        "norm_actual": "(5, 5)",
+        "norm_expected": "5, 5",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 3,
+        "input": "-3, 4",
+        "expected": "4, -3",
+        "actual": "(4, -3)",
+        "norm_actual": "(4, -3)",
+        "norm_expected": "4, -3",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      },
+      {
+        "test_number": 4,
+        "input": "0, 0",
+        "expected": "0, 0",
+        "actual": "(0, 0)",
+        "norm_actual": "(0, 0)",
+        "norm_expected": "0, 0",
+        "error": null,
+        "passed": false,
+        "comparison_details": "String comparison failed."
+      }
+    ]
+  },
+  {
+    "id": 11417,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "2, 3, 4",
+        "expected": "20",
+        "actual": "20",
+        "norm_actual": "20",
+        "norm_expected": "20",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0, 0, 0",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "1, -1, 5",
+        "expected": "0",
+        "actual": "0",
+        "norm_actual": "0",
+        "norm_expected": "0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "5, 5, 2",
+        "expected": "20",
+        "actual": "20",
+        "norm_actual": "20",
+        "norm_expected": "20",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11418,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "3\n5",
+        "expected": "8",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "8",
+        "error": "Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11418_3_iqfw65\\main.py\", line 116, in <module>\n    result = func(*args)\nTypeError: add_numbers() takes 0 positional arguments but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 2,
+        "input": "0\n0",
+        "expected": "0",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "0",
+        "error": "Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11418_3_iqfw65\\main.py\", line 116, in <module>\n    result = func(*args)\nTypeError: add_numbers() takes 0 positional arguments but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 3,
+        "input": "-2\n3",
+        "expected": "1",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "1",
+        "error": "Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11418_3_iqfw65\\main.py\", line 116, in <module>\n    result = func(*args)\nTypeError: add_numbers() takes 0 positional arguments but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      },
+      {
+        "test_number": 4,
+        "input": "10\n20",
+        "expected": "30",
+        "actual": "",
+        "norm_actual": "",
+        "norm_expected": "30",
+        "error": "Error: TypeError: add_numbers() takes 0 positional arguments but 2 were given\nTraceback (most recent call last):\n  File \"C:\\Users\\elwady\\AppData\\Local\\Temp\\student_code_11418_3_iqfw65\\main.py\", line 116, in <module>\n    result = func(*args)\nTypeError: add_numbers() takes 0 positional arguments but 2 were given",
+        "passed": false,
+        "comparison_details": "Execution resulted in an error."
+      }
+    ]
+  },
+  {
+    "id": 11419,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "1.0, 2.0, 3.0",
+        "expected": "2.0",
+        "actual": "2.0",
+        "norm_actual": "2.0",
+        "norm_expected": "2.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 2,
+        "input": "0.0, 0.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "-1.0, 1.0, 0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "4.5, 5.5, 6.5",
+        "expected": "5.5",
+        "actual": "5.5",
+        "norm_actual": "5.5",
+        "norm_expected": "5.5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      }
+    ]
+  },
+  {
+    "id": 11420,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Debug and Correct",
+    "test_results": [
+      {
+        "test_number": 1,
+        "input": "30.0",
+        "expected": "0.5",
+        "actual": "0.49999999999999994",
+        "norm_actual": "0.49999999999999994",
+        "norm_expected": "0.5",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      },
+      {
+        "test_number": 2,
+        "input": "0.0",
+        "expected": "0.0",
+        "actual": "0.0",
+        "norm_actual": "0.0",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 3,
+        "input": "90.0",
+        "expected": "1.0",
+        "actual": "1.0",
+        "norm_actual": "1.0",
+        "norm_expected": "1.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Exact match after normalization."
+      },
+      {
+        "test_number": 4,
+        "input": "180.0",
+        "expected": "0.0",
+        "actual": "1.2246467991473532e-16",
+        "norm_actual": "1.2246467991473532e-16",
+        "norm_expected": "0.0",
+        "error": null,
+        "passed": true,
+        "comparison_details": "Numeric match within tolerance."
+      }
+    ]
+  },
+  {
+    "id": 11421,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11422,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11423,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11424,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11425,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11426,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11427,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11428,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11429,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  },
+  {
+    "id": 11430,
+    "course_id": "CSCI 102",
+    "language": "Python",
+    "topic": "Introduction to PythonMod.",
+    "question_type": "Trace and Find Output",
+    "test_results": []
+  }
+]

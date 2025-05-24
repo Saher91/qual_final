@@ -7,8 +7,19 @@ import csv
 import sys
 import datetime
 import json
+import requests
 from math import pi, sqrt, sin, radians
 from collections import defaultdict
+import ast
+
+# Import the necessary functions from app.py
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+try:
+    from src.pages.app import execute_student_code, get_test_case_results
+    APP_FUNCTIONS_AVAILABLE = True
+except ImportError:
+    print("Warning: Could not import functions from app.py. Make sure the file exists and is in the correct path.")
+    APP_FUNCTIONS_AVAILABLE = False
 
 # Configuration
 DB_CONFIG = {
@@ -28,6 +39,9 @@ TEMP_DIR = tempfile.mkdtemp()
 RUN_TIMESTAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 OUTPUT_DIR = f"test_results_{RUN_TIMESTAMP}"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Flask app URL for executing code
+FLASK_API_URL = "http://localhost:5001/api/execute-code"
 
 def connect_to_db():
     """Connect to the MySQL database."""
@@ -88,304 +102,321 @@ def clean_input_string(input_str):
     
     return input_str
 
-def create_python_test_wrapper(code, test_input, expected_output):
-    """Create a Python test wrapper for the solution code."""
-    # Check if the code contains a function definition
-    function_match = re.search(r'def\s+(\w+)\s*\(', code)
-    if not function_match:
-        # If no function found, just return the code
-        return code + f"\n\n# Test execution\nprint({test_input})"
-    
-    function_name = function_match.group(1)
-    
-    # Parse inputs
-    inputs = test_input.split(',')
-    inputs = [i.strip() for i in inputs]
-    
-    # Create the test code
-    test_code = f"""
-# Original solution code
-{code}
-
-# Test execution
-result = {function_name}({test_input})
-print(result)
-"""
-    return test_code
-
-def create_cpp_test_wrapper(code, test_input, expected_output):
-    """Create a C++ test wrapper for the solution code."""
-    # Check if the code already has a main function
-    if 'int main' in code:
-        return code
-        
-    # Extract class name if present
-    class_match = re.search(r'class\s+(\w+)', code)
-    if not class_match:
-        return code  # Cannot create a wrapper if no class is found
-        
-    class_name = class_match.group(1)
-    
-    # Extract test case example if present
-    example_match = re.search(r'Example:(.+)', code)
-    example_code = ''
-    if example_match:
-        example_line = example_match.group(1).strip()
-        # Parse example code to create a test
-        if class_name in example_line:
-            example_code = example_line
-    
-    # Parse the input
-    inputs = test_input.split(',')
-    inputs = [i.strip() for i in inputs]
-    
-    # Create a main function to test the code
-    main_function = f"""
-#include <iostream>
-
-int main() {{
-    // Create test instance
-    {class_name} t;
-    
-    // Set up test
-    {example_code}
-    
-    // Print the result for verification
-    std::cout << t.getHour() << std::endl;
-    
-    return 0;
-}}
-"""
-    
-    # Append the main function to the code
-    return code + main_function
-
-def run_python_code(code, test_input, expected_output):
-    """Run Python code with the given input to match the exam system format."""
-    try:
-        # Clean the input
-        clean_input = clean_input_string(test_input)
-        
-        # Create a test wrapper
-        test_code = create_python_test_wrapper(code, test_input, expected_output)
-        
-        # Save code to temp file
-        code_file = os.path.join(TEMP_DIR, 'solution.py')
-        with open(code_file, 'w', encoding='utf-8') as f:
-            f.write(test_code)
-        
-        # Run the code
-        process = subprocess.run(
-            [sys.executable, code_file],
-            capture_output=True,
-            timeout=5
-        )
-        
-        stdout = process.stdout.decode('utf-8').strip()
-        stderr = process.stderr.decode('utf-8').strip()
-        
-        if process.returncode != 0:
-            return False, "No output", f"Error: {stderr}"
-        
-        # Return empty string if no output, instead of a success message
-        # This ensures empty expected outputs are matched correctly
-        return True, stdout, ""
-    except Exception as e:
-        return False, "No output", f"Error: {str(e)}"
-
-def run_cpp_code(code, test_input, expected_output):
-    """Compile and run C++ code with the given input, matching the exam system format."""
-    try:
-        # Add test wrapper if needed
-        full_code = create_cpp_test_wrapper(code, test_input, expected_output)
-        
-        # Save code to temp file
-        code_file = os.path.join(TEMP_DIR, 'solution.cpp')
-        exe_file = os.path.join(TEMP_DIR, 'solution.exe')
-        
-        with open(code_file, 'w', encoding='utf-8') as f:
-            f.write(full_code)
-        
-        # Compile with g++
-        compile_flags = ['-std=c++17', '-Wall']
-        if os.name == 'nt':  # Add Windows-specific flags
-            compile_flags.append('-mconsole')
-            
-        compile_cmd = ['g++', code_file, '-o', exe_file] + compile_flags
-        compile_process = subprocess.run(compile_cmd, capture_output=True)
-        
-        if compile_process.returncode != 0:
-            error_msg = compile_process.stderr.decode('utf-8')
-            return False, "No output", f"Compilation Error:\n{error_msg}"
-        
-        # Run the executable
-        run_process = subprocess.run(
-            [exe_file],
-            capture_output=True,
-            timeout=5
-        )
-        
-        output = run_process.stdout.decode('utf-8').strip()
-        
-        if run_process.returncode != 0:
-            error_msg = run_process.stderr.decode('utf-8')
-            return False, output, f"Runtime Error:\n{error_msg}"
-        
-        # Return empty string if no output from successful execution
-        # This ensures empty expected outputs are matched correctly
-        return True, output, ""
-    except Exception as e:
-        return False, "No output", f"Error: {str(e)}"
-
-def run_c_code(code, test_input, expected_output):
-    """Compile and run C code with the given input, matching the exam system format."""
-    try:
-        # Save code to temp file
-        code_file = os.path.join(TEMP_DIR, 'solution.c')
-        exe_file = os.path.join(TEMP_DIR, 'c_solution.exe' if os.name == 'nt' else 'c_solution.out')
-        
-        with open(code_file, 'w', encoding='utf-8') as f:
-            f.write(code)
-        
-        # Compile C code
-        compile_flags = ['-std=c99', '-Wall']
-        if os.name == 'nt':  # Add Windows-specific flags
-            compile_flags.append('-mconsole')
-            
-        compile_cmd = ['gcc', code_file, '-o', exe_file] + compile_flags
-        compile_process = subprocess.run(compile_cmd, capture_output=True)
-        
-        if compile_process.returncode != 0:
-            error_msg = compile_process.stderr.decode('utf-8')
-            return False, "No output", f"Compilation Error:\n{error_msg}"
-        
-        # Run the executable
-        run_process = subprocess.run(
-            [exe_file],
-            input=test_input.encode() if test_input else None,
-            capture_output=True,
-            timeout=5
-        )
-        
-        output = run_process.stdout.decode('utf-8').strip()
-        
-        if run_process.returncode != 0:
-            error_msg = run_process.stderr.decode('utf-8')
-            return False, output, f"Runtime Error:\n{error_msg}"
-        
-        # Return empty string if no output from successful execution
-        # This ensures empty expected outputs are matched correctly
-        return True, output, ""
-    except Exception as e:
-        return False, "No output", f"Error: {str(e)}"
-
-def run_java_code(code, test_input, expected_output):
-    """Compile and run Java code with the given input, matching the exam system format."""
-    try:
-        # Create a temp directory for Java compilation
-        java_temp_dir = os.path.join(TEMP_DIR, "java_" + str(hash(code))[:8])
-        os.makedirs(java_temp_dir, exist_ok=True)
-        
-        # Determine class name - First look for public class
-        class_match = re.search(r'public\s+class\s+(\w+)', code)
-        if not class_match:
-            # If no public class, look for any class
-            class_match = re.search(r'class\s+(\w+)', code)
-        
-        class_name = class_match.group(1) if class_match else "Main"
-        
-        # Save code to temp file with correct class name
-        java_file = os.path.join(java_temp_dir, f"{class_name}.java")
-        with open(java_file, 'w', encoding='utf-8') as f:
-            f.write(code)
-        
-        # Compile Java code
-        compile_cmd = ['javac', java_file]
-        compile_process = subprocess.run(compile_cmd, capture_output=True)
-        
-        if compile_process.returncode != 0:
-            error_msg = compile_process.stderr.decode('utf-8')
-            return False, "No output", f"Compilation Error:\n{error_msg}"
-        
-        # Run Java code
-        run_cmd = ['java', '-cp', java_temp_dir, class_name]
-        run_process = subprocess.run(
-            run_cmd,
-            input=test_input.encode() if test_input else None,
-            capture_output=True,
-            timeout=5
-        )
-        
-        output = run_process.stdout.decode('utf-8').strip()
-        
-        if run_process.returncode != 0:
-            error_msg = run_process.stderr.decode('utf-8')
-            return False, output, f"Runtime Error:\n{error_msg}"
-        
-        # Return empty string if no output from successful execution
-        # This ensures empty expected outputs are matched correctly
-        return True, output, ""
-    except Exception as e:
-        return False, "No output", f"Error: {str(e)}"
-
-def run_code(code, language, test_input, expected_output):
-    """Run code in the specified language with the given input."""
-    language = language.lower()
-    
-    if language == 'python':
-        return run_python_code(code, test_input, expected_output)
-    elif language in ['cpp', 'c++']:
-        return run_cpp_code(code, test_input, expected_output)
-    elif language == 'c':
-        return run_c_code(code, test_input, expected_output)
-    elif language == 'java':
-        return run_java_code(code, test_input, expected_output)
+def codeforces_format(obj):
+    """Format output in Codeforces style."""
+    if isinstance(obj, list):
+        return '[' + ', '.join(codeforces_format(x) for x in obj) + ']'
+    elif isinstance(obj, tuple):
+        return '(' + ', '.join(codeforces_format(x) for x in obj) + ')'
+    elif isinstance(obj, str):
+        return obj
     else:
-        return False, "No output", f"Unsupported language: {language}"
+        return str(obj)
+
+def normalize_number(value):
+    """Normalize number representation for comparison."""
+    try:
+        # Convert to float first to handle both int and float
+        num = float(value)
+        # Handle very small numbers close to zero
+        if abs(num) < 1e-10:
+            return 0.0
+        # Round to 5 decimal places to handle floating point imprecision
+        return round(num, 5)
+    except (ValueError, TypeError):
+        return value
+
+def normalize_output(output):
+    """Normalize output string for comparison."""
+    if not output:
+        return ""
+    
+    # Convert to string and clean
+    output = str(output).strip()
+    
+    # Remove quotes if they exist
+    if (output.startswith('"') and output.endswith('"')) or \
+       (output.startswith("'") and output.endswith("'")):
+        output = output[1:-1]
+    
+    # Handle scientific notation
+    try:
+        num = float(output)
+        if abs(num) < 1e-10:
+            return "0.0"
+        # Round to 5 decimal places
+        return str(round(num, 5))
+    except (ValueError, TypeError):
+        pass
+    
+    # Handle tuple/list formatting
+    if output.startswith('(') and output.endswith(')'):
+        # Convert tuple to space-separated values
+        try:
+            values = ast.literal_eval(output)
+            if isinstance(values, tuple):
+                return ' '.join(str(normalize_number(v)) for v in values)
+        except (ValueError, TypeError, SyntaxError):
+            pass
+    
+    return output
+
+def parse_test_input(input_str):
+    """Parse test input using the same logic as app.py with improved handling."""
+    if not input_str:
+        return []
+        
+    input_for_parsing = input_str.strip()
+    
+    # Handle newlines in input
+    if '\n' in input_for_parsing:
+        # Split by newline and join with commas
+        parts = [p.strip() for p in input_for_parsing.split('\n') if p.strip()]
+        input_for_parsing = ', '.join(parts)
+    
+    # Handle list/tuple inputs with special parsing
+    if ',' in input_for_parsing and ('[' in input_for_parsing or '(' in input_for_parsing):
+        try:
+            # First try direct literal_eval
+            parsed = ast.literal_eval(input_for_parsing)
+            if isinstance(parsed, (tuple, list)):
+                # If it's a single tuple/list, wrap it in a list
+                if not isinstance(parsed[0], (tuple, list)):
+                    parsed = [parsed]
+                # Convert tuples to lists if needed
+                args = [list(x) if isinstance(x, tuple) else x for x in parsed]
+            else:
+                # If it's a single value, wrap it in a list
+                args = [[parsed]]
+        except:
+            # If literal_eval fails, try to parse manually
+            parts = []
+            current = ""
+            bracket_count = 0
+            for char in input_for_parsing:
+                if char in '([':
+                    bracket_count += 1
+                    current += char
+                elif char in ')]':
+                    bracket_count -= 1
+                    current += char
+                elif char == ',' and bracket_count == 0:
+                    if current.strip():
+                        parts.append(current.strip())
+                    current = ""
+                else:
+                    current += char
+            if current.strip():
+                parts.append(current.strip())
+
+            # Process each part
+            args = []
+            for part in parts:
+                try:
+                    evaluated = ast.literal_eval(part)
+                    if isinstance(evaluated, tuple):
+                        evaluated = list(evaluated)
+                    args.append(evaluated)
+                except:
+                    # Handle comma-separated values
+                    values = [v.strip() for v in part.split(',') if v.strip()]
+                    processed_values = []
+                    for v in values:
+                        try:
+                            # Try to convert to number
+                            if '.' in v:
+                                processed_values.append(float(v))
+                            elif v.isdigit() or (v.startswith('-') and v[1:].isdigit()):
+                                processed_values.append(int(v))
+                            else:
+                                processed_values.append(v)
+                        except:
+                            processed_values.append(v)
+                    args.append(processed_values)
+    else:
+        # Handle regular inputs
+        if ',' in input_for_parsing:
+            args = [arg.strip() for arg in input_for_parsing.split(',')]
+        else:
+            args = input_for_parsing.split()
+        
+        # Convert args to appropriate types
+        processed_args = []
+        for arg in args:
+            try:
+                if isinstance(arg, (list, tuple, dict)):
+                    if isinstance(arg, tuple):
+                        arg = list(arg)
+                    processed_args.append(arg)
+                elif isinstance(arg, str) and (arg.startswith('[') and arg.endswith(']') or 
+                                             arg.startswith('(') and arg.endswith(')')):
+                    evaluated = ast.literal_eval(arg)
+                    if isinstance(evaluated, tuple):
+                        evaluated = list(evaluated)
+                    processed_args.append(evaluated)
+                elif arg.isdigit() or (isinstance(arg, str) and arg.startswith('-') and len(arg) > 1 and arg[1:].isdigit()):
+                    processed_args.append(int(arg))
+                elif isinstance(arg, str) and ('.' in arg or (arg.startswith('-') and '.' in arg[1:])):
+                    processed_args.append(float(arg))
+                else:
+                    # Remove quotes if present
+                    if (arg.startswith('"') and arg.endswith('"')) or \
+                       (arg.startswith("'") and arg.endswith("'")):
+                        arg = arg[1:-1]
+                    processed_args.append(arg)
+            except:
+                processed_args.append(arg)
+        args = processed_args
+    
+    return args
 
 def compare_outputs(actual, expected):
-    """Compare actual output with expected output."""
+    """Compare actual output with expected output using multiple strategies."""
     if not expected:
         return True, "No expected output to compare against"
     
-    # Clean and normalize outputs
-    actual = str(actual).strip().replace('\r\n', '\n').replace('\r', '\n')
-    expected = str(expected).strip().replace('\r\n', '\n').replace('\r', '\n')
+    # Normalize both outputs
+    actual = normalize_output(actual)
+    expected = normalize_output(expected)
     
-    # Remove quotes if they exist on expected output
-    if (expected.startswith('"') and expected.endswith('"')) or \
-       (expected.startswith("'") and expected.endswith("'")):
-        expected = expected[1:-1]
+    # Try exact match first
+    if actual == expected:
+        return True, actual
     
-    # Handle tuple output format (e.g., "1, 2, 3")
-    if ',' in expected:
-        actual_parts = [p.strip() for p in actual.split()]
-        expected_parts = [p.strip() for p in expected.split(',')]
-        
-        # If we have a tuple-like output, join with commas for comparison
-        if len(actual_parts) > 1 and len(actual_parts) == len(expected_parts):
-            actual = ', '.join(actual_parts)
-            expected = ', '.join(expected_parts)
+    # Try case-insensitive match
+    if actual.lower() == expected.lower():
+        return True, actual
     
-    # Try numerical comparison for floating point values
+    # Try ignoring spaces completely
+    if re.sub(r'\s', '', actual) == re.sub(r'\s', '', expected):
+        return True, actual
+    
+    # Try ignoring spaces and case
+    if re.sub(r'\s', '', actual.lower()) == re.sub(r'\s', '', expected.lower()):
+        return True, actual
+    
+    # Try handling boolean values
+    if actual.lower() in ['true', 'false'] and expected.lower() in ['true', 'false']:
+        if actual.lower() == expected.lower():
+            return True, actual
+    
+    # Try numeric comparison
     try:
-        actual_float = float(actual)
-        expected_float = float(expected)
-        # Allow small differences in floating point values
-        if abs(actual_float - expected_float) < 0.001:
+        actual_num = normalize_number(actual)
+        expected_num = normalize_number(expected)
+        if actual_num == expected_num:
+            return True, str(actual_num)
+    except (ValueError, TypeError):
+        pass
+    
+    # Try tuple/list comparison
+    try:
+        # Handle tuple/list string representations
+        actual_clean = actual.replace('(', '[').replace(')', ']')
+        expected_clean = expected.replace('(', '[').replace(')', ']')
+        
+        actual_eval = ast.literal_eval(actual_clean)
+        expected_eval = ast.literal_eval(expected_clean)
+        
+        if isinstance(actual_eval, (tuple, list)) and isinstance(expected_eval, (tuple, list)):
+            # Convert tuples to lists and normalize numbers
+            actual_list = [normalize_number(x) for x in (list(actual_eval) if isinstance(actual_eval, tuple) else actual_eval)]
+            expected_list = [normalize_number(x) for x in (list(expected_eval) if isinstance(expected_eval, tuple) else expected_eval)]
+            
+            if actual_list == expected_list:
+                return True, actual
+    except (ValueError, TypeError, SyntaxError):
+        pass
+    
+    # Try comparing as space-separated values
+    try:
+        actual_parts = [normalize_number(x) for x in actual.split()]
+        expected_parts = [normalize_number(x) for x in expected.split()]
+        if actual_parts == expected_parts:
             return True, actual
     except (ValueError, TypeError):
         pass
     
-    # Boolean comparison (handle "True" vs "true", etc.)
-    if expected.lower() in ['true', 'false'] and actual.lower() in ['true', 'false']:
-        return expected.lower() == actual.lower(), actual
-    
-    # Direct string comparison
-    if actual == expected:
-        return True, actual
-    
     return False, actual
+
+def run_code_using_app_api(code, language, test_input, expected_output, question_id):
+    """Run code using the app.py API endpoint with improved input/output handling."""
+    try:
+        # Parse and format the test input
+        parsed_input = parse_test_input(test_input)
+        formatted_input = codeforces_format(parsed_input)
+        
+        # Prepare the request payload
+        payload = {
+            'code': code,
+            'language': language.lower(),  # Normalize language to lowercase
+            'input': formatted_input,
+            'questionId': question_id,
+            'mode': 'run'
+        }
+        
+        # Try to use the imported function directly if available
+        if APP_FUNCTIONS_AVAILABLE:
+            try:
+                # Create a temporary directory for this execution
+                temp_dir = tempfile.mkdtemp()
+                
+                # Execute the code using the imported function
+                execution_result = execute_student_code(code, language.lower(), formatted_input, temp_dir)
+                
+                # Clean up the temporary directory
+                try:
+                    import shutil
+                    shutil.rmtree(temp_dir)
+                except Exception:
+                    pass
+                
+                if execution_result is None:
+                    return False, "No output", "Execution returned no result"
+                
+                output = execution_result.get('output', '')
+                error = execution_result.get('error')
+                
+                if error:
+                    return False, output if output else "No output", f"Error: {error}"
+                
+                # Compare outputs using the improved comparison function
+                passed, actual_output = compare_outputs(output, expected_output)
+                return passed, actual_output, ""
+                
+            except Exception as e:
+                print(f"Error using direct function call: {e}")
+                # Fall back to API call if direct function call fails
+        
+        # If imported functions are not available or direct call failed, use the API endpoint
+        try:
+            print(f"Using API endpoint for code execution - Language: {language}, Input: {formatted_input}")
+            response = requests.post(FLASK_API_URL, json=payload, timeout=10)
+            
+            if response.status_code != 200:
+                return False, "No output", f"API Error: {response.status_code} - {response.text}"
+            
+            result = response.json()
+            if not result:
+                return False, "No output", "Empty response from API"
+            
+            output = result.get('output', '')
+            error = result.get('error')
+            
+            if error:
+                return False, output if output else "No output", f"Error: {error}"
+            
+            # Compare outputs using the improved comparison function
+            passed, actual_output = compare_outputs(output, expected_output)
+            return passed, actual_output, ""
+            
+        except requests.exceptions.RequestException as e:
+            return False, "No output", f"API Request Error: {str(e)}"
+        except Exception as e:
+            return False, "No output", f"API Error: {str(e)}"
+            
+    except Exception as e:
+        return False, "No output", f"General Error: {str(e)}"
 
 def format_test_result(input_str, expected_output, actual_output, error_msg, passed):
     """Format the test result in the same way as shown in the exam system."""
@@ -433,7 +464,7 @@ def process_questions(questions):
     results = []
     
     for i, question in enumerate(questions):
-        print(f"Processing question {i+1}/{len(questions)}: ID {question.get('id', 'unknown')}")
+        print(f"\nProcessing question {i+1}/{len(questions)}: ID {question.get('id', 'unknown')}")
         
         # Copy the original question data
         result = dict(question)
@@ -450,10 +481,56 @@ def process_questions(questions):
         # Get solution code and language
         solution_code = question['solution']
         language = question['language']
+        question_id = question['id']
+        
+        # Print raw test cases for debugging
+        test_cases = [question.get(f'test_case_{i}', '') for i in range(1, 5)]
+        print(f"Raw test cases for question {question_id}: {test_cases}")
         
         # Check if it's a code question that requires execution
         if question.get('question_type', '').lower() in ['complete code', 'debug and correct']:
-            # Process each test case
+            # Try to use get_test_case_results from app.py if available
+            if APP_FUNCTIONS_AVAILABLE:
+                try:
+                    # Use the imported function to get test results
+                    test_results = get_test_case_results(solution_code, question_id, language.lower())
+                    
+                    # Process the results from get_test_case_results
+                    if test_results and 'testResults' in test_results:
+                        for i, test_result in enumerate(test_results['testResults'], 1):
+                            if i > 4:  # Only process up to 4 test cases
+                                break
+                            
+                            passed = test_result.get('passed', False)
+                            actual_output = test_result.get('actual', '')
+                            expected_output = test_result.get('expected', '')
+                            error = test_result.get('error')
+                            
+                            result[f'Compiler Output {i}'] = actual_output
+                            if error:
+                                error_msg = error.split('\n')[0] if error else 'Unknown error'
+                                result[f'Test Case {i} Status'] = f"ERROR: {error_msg}"
+                            elif passed:
+                                result[f'Test Case {i} Status'] = "PASSED"
+                            else:
+                                result[f'Test Case {i} Status'] = f"FAILED: Expected '{expected_output}', Got '{actual_output}'"
+                            
+                            # Add detailed test result
+                            result['test_results'].append(test_result)
+                        
+                        # Fill in any remaining test case slots
+                        for i in range(len(test_results['testResults']) + 1, 5):
+                            result[f'Compiler Output {i}'] = "No test case provided"
+                            result[f'Test Case {i} Status'] = "SKIPPED"
+                        
+                        results.append(result)
+                        continue  # Skip the old implementation
+                    
+                except Exception as e:
+                    print(f"Could not use app.py's get_test_case_results: {e}")
+                    # Fall back to the original implementation
+            
+            # Process each test case using the original implementation
             for i in range(1, 5):
                 test_case_key = f'test_case_{i}'
                 if test_case_key not in question or not question[test_case_key]:
@@ -472,12 +549,20 @@ def process_questions(questions):
                 if expected_output is None:
                     expected_output = ""
                 
-                # Run the code
-                success, output, error = run_code(solution_code, language, input_str, expected_output)
+                print(f"Test case {i}: Input='{input_str}', Expected='{expected_output}'")
+                print(f"Executing code with input: '{input_str}'")
+                
+                # Run the code using app.py's execution logic
+                success, output, error = run_code_using_app_api(
+                    solution_code, language, input_str, expected_output, question_id
+                )
+                
+                print(f"Execution result Test {i}: Output='{output}', Error={bool(error)}")
                 
                 if not success and error:
                     result[f'Compiler Output {i}'] = output
-                    result[f'Test Case {i} Status'] = "ERROR: " + error.split('\n')[0] if error else "ERROR"
+                    error_msg = error.split('\n')[0] if error else "ERROR"
+                    result[f'Test Case {i} Status'] = f"ERROR: {error_msg}"
                     
                     # Add detailed test result
                     test_result = format_test_result(input_str, expected_output, output, error, False)

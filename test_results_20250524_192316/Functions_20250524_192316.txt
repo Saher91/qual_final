@@ -162,14 +162,14 @@ questions.append({
     'test_case_4': "Input: lambda x: x * 2, -1 \u2192 Output: 4",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "7",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "12",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "2",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "-4",
-    'Test Case 4 Status': "FAILED: Expected \"4\", Got \"-4\"",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: 'str' object is not callable",
 })
 
 questions.append({
@@ -236,12 +236,12 @@ questions.append({
     'comments': '',
     'Compiler Output 1': "HelloWorld",
     'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "Hello",
-    'Test Case 2 Status': "PASSED",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "FAILED: Expected 'Hello', Got ''",
     'Compiler Output 3': "HelloTest",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "Hello123",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: can only concatenate str (not \"int\") to str",
 })
 
 questions.append({
@@ -282,14 +282,14 @@ questions.append({
     'test_case_4': "Input: 0 \u2192 Output: 10",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "11\nNone",
-    'Test Case 1 Status': "FAILED: Expected '11', Got '11\nNone'",
-    'Compiler Output 2': "11\nNone",
-    'Test Case 2 Status': "FAILED: Expected '12', Got '11\nNone'",
-    'Compiler Output 3': "11\nNone",
-    'Test Case 3 Status': "FAILED: Expected '5', Got '11\nNone'",
-    'Compiler Output 4': "11\nNone",
-    'Test Case 4 Status': "FAILED: Expected '10', Got '11\nNone'",
+    'Compiler Output 1': "11",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "11",
+    'Test Case 2 Status': "FAILED: Expected \"12\", Got \"11\"",
+    'Compiler Output 3': "11",
+    'Test Case 3 Status': "FAILED: Expected \"5\", Got \"11\"",
+    'Compiler Output 4': "11",
+    'Test Case 4 Status': "FAILED: Expected \"10\", Got \"11\"",
 })
 
 questions.append({
@@ -354,14 +354,14 @@ questions.append({
     'test_case_4': "Input: lambda x: x * 2, -1 \u2192 Output: -2",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "6",
-    'Test Case 1 Status': "PASSED",
-    'Compiler Output 2': "6",
-    'Test Case 2 Status': "PASSED",
-    'Compiler Output 3': "1",
-    'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "-2",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 1': "",
+    'Test Case 1 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 2': "",
+    'Test Case 2 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 3': "",
+    'Test Case 3 Status': "ERROR: Error: TypeError: 'str' object is not callable",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "ERROR: Error: TypeError: 'str' object is not callable",
 })
 
 questions.append({
@@ -408,8 +408,8 @@ questions.append({
     'Test Case 2 Status': "PASSED",
     'Compiler Output 3': "Hello",
     'Test Case 3 Status': "PASSED",
-    'Compiler Output 4': "Hello",
-    'Test Case 4 Status': "PASSED",
+    'Compiler Output 4': "",
+    'Test Case 4 Status': "FAILED: Expected 'Hello', Got ''",
 })
 
 questions.append({
@@ -474,14 +474,14 @@ questions.append({
     'test_case_4': "Input: \"123\" \u2192 Output: \"Hi123\"",
     'status': "Not Reviewed",
     'comments': '',
-    'Compiler Output 1': "HiThere\nHiThere",
-    'Test Case 1 Status': "FAILED: Expected '\"HiThere\"', Got 'HiThere\nHiThere'",
-    'Compiler Output 2': "HiThere\nHi",
-    'Test Case 2 Status': "FAILED: Expected '\"Hi\"', Got 'HiThere\nHi'",
-    'Compiler Output 3': "HiThere\nHiTest",
-    'Test Case 3 Status': "FAILED: Expected '\"HiTest\"', Got 'HiThere\nHiTest'",
-    'Compiler Output 4': "HiThere\nHi123",
-    'Test Case 4 Status': "FAILED: Expected '\"Hi123\"', Got 'HiThere\nHi123'",
+    'Compiler Output 1': "HiThere",
+    'Test Case 1 Status': "PASSED",
+    'Compiler Output 2': "HiThere",
+    'Test Case 2 Status': "FAILED: Expected \"Hi\", Got \"HiThere\"",
+    'Compiler Output 3': "HiThere",
+    'Test Case 3 Status': "FAILED: Expected \"HiTest\", Got \"HiThere\"",
+    'Compiler Output 4': "HiThere",
+    'Test Case 4 Status': "FAILED: Expected \"Hi123\", Got \"HiThere\"",
 })
 
 questions.append({
@@ -725,7 +725,7 @@ questions.append({
 })
 
 # Write to CSV
-output_file = 'Functions_20250524_173645.csv'
+output_file = 'Functions_20250524_192316.csv'
 print(f'Writing results to {output_file}...')
 
 # All columns to include in the CSV
@@ -738,4 +738,4 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f:
         row = {field: question.get(field, '') for field in fieldnames}
         writer.writerow(row)
 
-print(f'Successfully wrote {len(questions)} questions to Functions_20250524_173645.csv')
+print(f'Successfully wrote {len(questions)} questions to Functions_20250524_192316.csv')
