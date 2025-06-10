@@ -1,0 +1,81 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Complexity Analysis,Asymptotic Complexity (N) Big O,Easy,Complete Code,"Write a C++ function that takes an integer N and prints numbers from 1 to N in O(N) time.
+
+Input Format: One integer N.
+Output Format: Numbers from 1 to N, each on a new line.
+Constraints: 1 ≤ N ≤ 1000
+Example:
+Input: 3
+Output:
+1
+2
+3","#include <iostream>
+using namespace std;
+
+void printNumbers(int N) {
+    for (int i = 1; i <= N; i++) {
+        cout << i << endl;
+    }
+}
+
+int main() {
+    int N;
+    cin >> N;
+    printNumbers(N);
+    return 0;
+}","Input: 3 → Output: 1
+2
+3",Input: 1 → Output: 1,"Input: 5 → Output: 1
+2
+3
+4
+5","Input: 2 → Output: 1
+2"
+CSCI 207,C++,Complexity Analysis,Asymptotic Complexity (N) Big O,Easy,Debug and Correct,"The following C++ code is intended to sum numbers from 1 to N in O(N) time but contains an error making it O(N^2). Fix the code to achieve O(N) complexity.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+int sumToN(int N) {
+    int sum = 0;
+    for (int i = 1; i <= N; i++) {
+        for (int j = 1; j <= i; j++) {  // Incorrect nested loop
+            sum += 1;
+        }
+    }
+    return sum;
+}
+int main() {
+    int N;
+    cin >> N;
+    cout << sumToN(N) << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+int sumToN(int N) {
+    int sum = 0;
+    for (int i = 1; i <= N; i++) {
+        sum += i;  // Corrected to single loop
+    }
+    return sum;
+}
+int main() {
+    int N;
+    cin >> N;
+    cout << sumToN(N) << endl;
+    return 0;
+}",Input: 3 → Output: 6,Input: 1 → Output: 1,Input: 5 → Output: 15,Input: 0 → Output: 0
+CSCI 207,C++,Complexity Analysis,Asymptotic Complexity (N) Big O,Medium,Trace and Find Output,"Determine the time complexity of the following C++ function:
+#include <iostream>
+using namespace std;
+void function(int N) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << i << "" "" << j << endl;
+        }
+    }
+}
+int main() {
+    function(3);
+    return 0;
+}",O(N^2),None,None,None,None

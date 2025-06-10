@@ -1,677 +1,195 @@
-﻿Question ID,Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
-a5d4bdc2-a551-4e24-828a-69458d1fa542,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Implement an Array-Based Circular Queue
-Description: Write a C++ class for a circular queue using a fixed-size array. Support enqueue(int val), dequeue(), firstEl(), isEmpty(), and isFull(). enqueue adds to the rear if not full, dequeue removes and returns the front element (-1 if empty), firstEl returns the front element (-1 if empty), isEmpty checks if empty, isFull checks if full.
-Input Format: Class initialized with capacity; operations with parameters.
-Output Format: dequeue and firstEl return int; isEmpty and isFull return bool.
-Constraints: 1 <= capacity <= 10.
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Queues,FIFO,Medium,Complete Code,"Implement a queue in C++ with operations: enqueue, dequeue, and front. Read an integer N (1 ≤ N ≤ 100), followed by N lines of commands: ""enqueue X"" (X is an integer), ""dequeue"", or ""front"". For each ""dequeue"" or ""front"", print the result. If the queue is empty for ""dequeue"" or ""front"", print ""Empty"".
+
+Input Format:
+- First line: integer N
+- Next N lines: commands (""enqueue X"", ""dequeue"", ""front"")
+
+Output Format: Results of ""dequeue"" and ""front"" commands, one per line.
+Constraints: 1 ≤ N ≤ 100, -1000 ≤ X ≤ 1000
 Example:
-CircularQueue q(3);
-q.enqueue(1); q.enqueue(2);
-q.dequeue();  // returns 1
-q.firstEl();  // returns 2
-q.isEmpty();  // returns false
-q.isFull();   // returns false","class CircularQueue {
-private:
-    int* arr;
-    int front, rear, capacity;
-public:
-    CircularQueue(int cap) : capacity(cap), front(-1), rear(-1) {
-        arr = new int[cap];
-    }
-    ~CircularQueue() { delete[] arr; }
-    void enqueue(int val) {
-        if ((rear + 1) % capacity == front) return; // full
-        if (front == -1) front = 0;
-        rear = (rear + 1) % capacity;
-        arr[rear] = val;
-    }
-    int dequeue() {
-        if (front == -1) return -1; // empty
-        int val = arr[front];
-        if (front == rear) front = rear = -1;
-        else front = (front + 1) % capacity;
-        return val;
-    }
-    int firstEl() {
-        return front == -1 ? -1 : arr[front];
-    }
-    bool isEmpty() {
-        return front == -1;
-    }
-    bool isFull() {
-        return (rear + 1) % capacity == front;
-    }
-};","Input: q(3), q.enqueue(1), q.enqueue(2), q.dequeue() → Output: 1","Input: q(3), q.enqueue(1), q.dequeue() → Output: 1","Input: q(3), q.enqueue(1), q.enqueue(2), q.enqueue(3), q.isFull() → Output: true","Input: q(3), q.enqueue(1), q.dequeue(), q.enqueue(2), q.firstEl() → Output: 2"
-a4c25475-694b-42cf-b2b5-18b1accc9274,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Implement a Linked List Queue
-Description: Implement a queue using a linked list with head and tail pointers. Support enqueue(int val), dequeue(), firstEl(), and isEmpty(). enqueue adds to the tail, dequeue removes and returns the head (-1 if empty), firstEl returns the head value (-1 if empty), isEmpty checks if empty.
-Input Format: Operations with parameters.
-Output Format: dequeue and firstEl return int; isEmpty returns bool.
-Constraints: None (dynamic size).
-Example:
-Queue q;
-q.enqueue(1); q.enqueue(2);
-q.dequeue();  // returns 1
-q.firstEl();  // returns 2
-q.isEmpty();  // returns false","struct Node {
-    int data;
-    Node* next;
-    Node(int d) : data(d), next(nullptr) {}
-};
+Input:
+5
+enqueue 1
+enqueue 2
+dequeue
+enqueue 3
+front
+Output:
+1
+2","#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
 class Queue {
 private:
-    Node* head;
-    Node* tail;
+    queue<int> data;
 public:
-    Queue() : head(nullptr), tail(nullptr) {}
-    ~Queue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val) {
-        Node* newNode = new Node(val);
-        if (!head) head = tail = newNode;
-        else { tail->next = newNode; tail = newNode; }
+    void enqueue(int x) {
+        data.push(x);
     }
-    int dequeue() {
-        if (!head) return -1;
-        int val = head->data;
-        Node* temp = head;
-        head = head->next;
-        if (!head) tail = nullptr;
-        delete temp;
-        return val;
-    }
-    int firstEl() {
-        return head ? head->data : -1;
-    }
-    bool isEmpty() {
-        return head == nullptr;
-    }
-};","Input: q.enqueue(1), q.enqueue(2), q.dequeue() → Output: 1","Input: q.enqueue(3), q.firstEl() → Output: 3","Input: q.enqueue(1), q.enqueue(2), q.dequeue(), q.dequeue() → Output: 2","Input: q.enqueue(1), q.dequeue(), q.isEmpty() → Output: true"
-31a99208-a864-4a7c-bcf8-c541ba4fca7b,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Implement a Priority Queue with Linked List
-Description: Implement a priority queue using a linked list where each element has a value and priority (int). Lower priority numbers mean higher priority. Support enqueue(int val, int pri) and dequeue(). enqueue inserts based on priority, dequeue returns the value with highest priority (-1 if empty).
-Input Format: Operations with value and priority.
-Output Format: dequeue returns int.
-Constraints: 0 <= priority <= 10.
-Example:
-PriorityQueue pq;
-pq.enqueue(5, 3); pq.enqueue(2, 1);
-pq.dequeue();  // returns 2","struct Node {
-    int data;
-    int priority;
-    Node* next;
-    Node(int d, int p) : data(d), priority(p), next(nullptr) {}
-};
-class PriorityQueue {
-private:
-    Node* head;
-public:
-    PriorityQueue() : head(nullptr) {}
-    ~PriorityQueue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val, int pri) {
-        Node* newNode = new Node(val, pri);
-        if (!head || pri < head->priority) {
-            newNode->next = head;
-            head = newNode;
+    void dequeue() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+            data.pop();
         } else {
-            Node* curr = head;
-            while (curr->next && curr->next->priority <= pri) curr = curr->next;
-            newNode->next = curr->next;
-            curr->next = newNode;
+            cout << ""Empty"" << endl;
         }
     }
-    int dequeue() {
-        if (!head) return -1;
-        int val = head->data;
-        Node* temp = head;
-        head = head->next;
-        delete temp;
-        return val;
+    void front() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
     }
-};","Input: pq.enqueue(5, 3), pq.enqueue(2, 1), pq.dequeue() → Output: 2","Input: pq.enqueue(4, 2), pq.enqueue(3, 1), pq.dequeue() → Output: 3","Input: pq.enqueue(1, 1), pq.enqueue(2, 1), pq.dequeue() → Output: 1","Input: pq.enqueue(6, 4), pq.dequeue() → Output: 6"
-90de4ca1-6f12-4035-8dfe-ea1e7048b9b2,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Check if Circular Queue is Full
-Description: Write a function to check if an array-based circular queue is full, given front, rear, and capacity. The queue is full if the next enqueue would overwrite the front.
-Input Format: int front, int rear, int capacity
-Output Format: bool
-Constraints: capacity > 0
-Example: front=0, rear=4, capacity=5 → true","bool isFull(int front, int rear, int capacity) {
-    return (rear + 1) % capacity == front;
-}","Input: front=0, rear=4, capacity=5 → Output: true","Input: front=0, rear=0, capacity=5 → Output: false","Input: front=2, rear=1, capacity=5 → Output: true","Input: front=1, rear=4, capacity=5 → Output: false"
-85a7a9c4-8b11-4225-9d83-3b3b6b6c76aa,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Clear an Array-Based Queue
-Description: Write a function to clear an array-based queue by resetting front and rear pointers, and verify with isEmpty().
-Input Format: int& front, int& rear
-Output Format: bool (from isEmpty)
-Constraints: None
-Example: front=0, rear=2; after clear(), isEmpty() returns true","void clear(int& front, int& rear) {
-    front = rear = -1;
-}
-bool isEmpty(int front, int rear) {
-    return front == -1;
-}","Input: front=0, rear=2, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=1, rear=1, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=-1, rear=-1, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=2, rear=0, clear(front, rear), isEmpty(front, rear) → Output: true"
-5bed5843-18b2-4c56-882d-77ccf5c0ab6a,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Enqueue in Priority Queue
-Description: Write a function to enqueue an element into a priority queue implemented as a sorted linked list (lower priority = higher priority). Verify with dequeue().
-Input Format: Node*& head, int val, int pri
-Output Format: int (from dequeue)
-Constraints: 0 <= pri <= 10
-Example: enqueue(head, 5, 3); dequeue() returns 5","struct Node {
-    int data;
-    int priority;
-    Node* next;
-    Node(int d, int p) : data(d), priority(p), next(nullptr) {}
 };
-void enqueue(Node*& head, int val, int pri) {
-    Node* newNode = new Node(val, pri);
-    if (!head || pri < head->priority) {
-        newNode->next = head;
-        head = newNode;
-    } else {
-        Node* curr = head;
-        while (curr->next && curr->next->priority <= pri) curr = curr->next;
-        newNode->next = curr->next;
-        curr->next = newNode;
+
+int main() {
+    int N;
+    cin >> N;
+    Queue queue;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""enqueue"") {
+            int x;
+            cin >> x;
+            queue.enqueue(x);
+        } else if (command == ""dequeue"") {
+            queue.dequeue();
+        } else if (command == ""front"") {
+            queue.front();
+        }
     }
-}
-int dequeue(Node*& head) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    delete temp;
-    return val;
-}","Input: head=nullptr, enqueue(head, 5, 3), dequeue(head) → Output: 5","Input: head=nullptr, enqueue(head, 2, 1), enqueue(head, 5, 3), dequeue(head) → Output: 2","Input: head=nullptr, enqueue(head, 3, 2), enqueue(head, 4, 2), dequeue(head) → Output: 3","Input: head=nullptr, enqueue(head, 1, 1), enqueue(head, 2, 1), dequeue(head) → Output: 1"
-7dbb3cb8-bd36-4718-bac5-94b51448c867,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Dequeue from Priority Queue
-Description: Write a function to dequeue from a priority queue implemented as a sorted linked list, returning the value with highest priority (lowest priority number).
-Input Format: Node*& head
-Output Format: int (-1 if empty)
-Constraints: None
-Example: head=2(1)->5(3), dequeue returns 2","struct Node {
-    int data;
-    int priority;
-    Node* next;
-    Node(int d, int p) : data(d), priority(p), next(nullptr) {}
-};
-int dequeue(Node*& head) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    delete temp;
-    return val;
-}","Input: head=2(1), dequeue(head) → Output: 2","Input: head=nullptr, dequeue(head) → Output: -1","Input: head=1(1)->2(2), dequeue(head) → Output: 1","Input: head=3(3)->4(4), dequeue(head) → Output: 3"
-192fddc9-3ff3-4b9b-847e-617601b87797,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Get Size of Linked List Queue
-Description: Write a function to return the number of elements in a linked list queue.
-Input Format: Node* head
-Output Format: int
-Constraints: None
-Example: head=1->2->3 returns 3","struct Node {
-    int data;
-    Node* next;
-    Node(int d) : data(d), next(nullptr) {}
-};
-int size(Node* head) {
-    int count = 0;
-    Node* curr = head;
-    while (curr) {
-        count++;
-        curr = curr->next;
-    }
-    return count;
-}","Input: head=nullptr, enqueue(1), dequeue(), size(head) → Output: 0","Input: head=nullptr, enqueue(1), size(head) → Output: 1","Input: head=nullptr, enqueue(1), enqueue(2), enqueue(3), size(head) → Output: 3","Input: head=nullptr, enqueue(1), enqueue(2), size(head) → Output: 2"
-39cb70e7-9ddc-4085-bbe3-13b7e669ae87,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Implement Queue Using std::list
-Description: Implement a queue using std::list with enqueue(int val) and dequeue(). enqueue adds to the back, dequeue removes and returns the front (-1 if empty).
-Input Format: Operations with parameters
-Output Format: dequeue returns int
-Constraints: None
-Example:
-Queue q;
-q.enqueue(1); q.enqueue(2);
-q.dequeue();  // returns 1","#include <list>
+    return 0;
+}","Input: 3
+enqueue 1
+enqueue 2
+dequeue → Output: 1","Input: 2
+enqueue 5
+front → Output: 5","Input: 1
+dequeue → Output: Empty","Input: 4
+enqueue 10
+enqueue 20
+dequeue
+front → Output: 10
+20"
+CSCI 207,C++,Queues,FIFO,Hard,Debug and Correct,"The following C++ code is intended to implement a queue but contains an error in the dequeue operation. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <queue>
+using namespace std;
 class Queue {
 private:
-    std::list<int> lst;
+    queue<int> data;
 public:
-    void enqueue(int val) {
-        lst.push_back(val);
+    void enqueue(int x) {
+        data.push(x);
     }
-    int dequeue() {
-        if (lst.empty()) return -1;
-        int val = lst.front();
-        lst.pop_front();
-        return val;
+    void dequeue() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+            // Missing pop()
+        } else {
+            cout << ""Empty"" << endl;
+        }
     }
-};","Input: q.enqueue(1), q.enqueue(2), q.dequeue() → Output: 1","Input: q.enqueue(3), q.dequeue() → Output: 3","Input: q.enqueue(1), q.enqueue(2), q.dequeue(), q.dequeue() → Output: 2","Input: q.enqueue(0), q.enqueue(1), q.dequeue() → Output: 0"
-26703c4f-b8ca-4b18-a018-9673f75b0b2e,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Complete Code,"Title: Reverse a Linked List Queue
-Description: Write a function to reverse the elements in a linked list queue. Verify with firstEl().
-Input Format: Node*& head, Node*& tail
-Output Format: int (from firstEl)
-Constraints: None
-Example: head=1->2->3 becomes 3->2->1; firstEl() returns 3","struct Node {
-    int data;
-    Node* next;
-    Node(int d) : data(d), next(nullptr) {}
-};
-int firstEl(Node* head) {
-    return head ? head->data : -1;
-}
-void reverse(Node*& head, Node*& tail) {
-    if (!head || !head->next) return;
-    Node* prev = nullptr;
-    Node* curr = head;
-    Node* next = nullptr;
-    tail = head;
-    while (curr) {
-        next = curr->next;
-        curr->next = prev;
-        prev = curr;
-        curr = next;
+    void front() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
     }
-    head = prev;
-}","Input: head=1->2, reverse(head, tail), firstEl(head) → Output: 2","Input: head=1, reverse(head, tail), firstEl(head) → Output: 1","Input: head=1->2->3, reverse(head, tail), firstEl(head) → Output: 3","Input: head=1->2->3->4, reverse(head, tail), firstEl(head) → Output: 4"
-d09ed996-ed77-4b13-9e09-3426d7cf8c52,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Buggy Circular Queue Enqueue
-Description: The enqueue function for a circular queue doesn’t handle wrap-around correctly. Fix it to wrap around when rear reaches the end.
-Buggy Code:
-void enqueue(int* arr, int& front, int& rear, int capacity, int val) {
-    if (rear == capacity - 1) return;
-    if (front == -1) front = 0;
-    rear++;
-    arr[rear] = val;
-}
-Input Format: int* arr, int& front, int& rear, int capacity, int val
-Output Format: int (from arr[rear])
-Constraints: 1 <= capacity <= 10
-Example: capacity=3, after enqueue(2) at rear=2, rear wraps to 0 if space exists","void enqueue(int* arr, int& front, int& rear, int capacity, int val) {
-    if ((rear + 1) % capacity == front) return; // full
-    if (front == -1) front = 0;
-    rear = (rear + 1) % capacity;
-    arr[rear] = val;
-}","Input: capacity=3, front=1, rear=0, enqueue(arr, front, rear, 3, 2), arr[rear] → Output: 2","Input: capacity=3, front=-1, rear=-1, enqueue(arr, front, rear, 3, 1), arr[rear] → Output: 1","Input: capacity=3, front=0, rear=2, enqueue(arr, front, rear, 3, 4), isFull() → Output: true","Input: capacity=3, front=1, rear=2, enqueue(arr, front, rear, 3, 5), arr[rear] → Output: 5"
-bf8b0929-0c42-4173-b53e-3c2c404d1cea,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Memory Leak in Linked List Dequeue
-Description: The dequeue function has a memory leak. Fix it to free the removed node.
-Buggy Code:
-int dequeue(Node*& head, Node*& tail) {
-    if (!head) return -1;
-    int val = head->data;
-    head = head->next;
-    if (!head) tail = nullptr;
-    return val;
-}
-Input Format: Node*& head, Node*& tail
-Output Format: int
-Constraints: None
-Example: head=1->2, dequeue returns 1, frees node","struct Node {
-    int data;
-    Node* next;
-    Node(int d) : data(d), next(nullptr) {}
-};
-int dequeue(Node*& head, Node*& tail) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    if (!head) tail = nullptr;
-    delete temp;
-    return val;
-}","Input: head=1->2, dequeue(head, tail) → Output: 1","Input: head=nullptr, dequeue(head, tail) → Output: -1","Input: head=1, dequeue(head, tail) → Output: 1","Input: head=1->2->3, dequeue(head, tail) → Output: 1"
-ce158b9a-4a62-4260-94f3-4829e1905537,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Incorrect isEmpty Check
-Description: The isEmpty function always returns false. Fix it to correctly check if an array-based queue is empty.
-Buggy Code:
-bool isEmpty(int front, int rear) {
-    return false;
-}
-Input Format: int front, int rear
-Output Format: bool
-Constraints: None
-Example: front=-1, rear=-1 returns true","bool isEmpty(int front, int rear) {
-    return front == -1;
-}","Input: front=-1, rear=-1, isEmpty(front, rear) → Output: true","Input: front=0, rear=0, isEmpty(front, rear) → Output: false","Input: front=1, rear=2, isEmpty(front, rear) → Output: false","Input: front=0, rear=1, isEmpty(front, rear) → Output: false"
-d84f2623-60b4-44ad-b2e9-8088f90ef636,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Off-by-One Error in Enqueue
-Description: The enqueue function allows one extra element beyond capacity. Fix the full check.
-Buggy Code:
-void enqueue(int* arr, int& front, int& rear, int capacity, int val) {
-    if (rear >= capacity) return;
-    if (front == -1) front = 0;
-    rear++;
-    arr[rear] = val;
-}
-Input Format: int* arr, int& front, int& rear, int capacity, int val
-Output Format: int (from arr[rear])
-Constraints: 1 <= capacity <= 10
-Example: capacity=3, stops at rear=2","void enqueue(int* arr, int& front, int& rear, int capacity, int val) {
-    if ((rear + 1) % capacity == front) return;
-    if (front == -1) front = 0;
-    rear = (rear + 1) % capacity;
-    arr[rear] = val;
-}","Input: capacity=3, front=0, rear=2, enqueue(arr, front, rear, 3, 4), isFull() → Output: true","Input: capacity=3, front=-1, rear=-1, enqueue(arr, front, rear, 3, 1), arr[rear] → Output: 1","Input: capacity=3, front=1, rear=0, enqueue(arr, front, rear, 3, 2), arr[rear] → Output: 2","Input: capacity=2, front=0, rear=0, enqueue(arr, front, rear, 2, 3), arr[rear] → Output: 3"
-a26250cb-300d-4e4f-87bc-01f57b6a21df,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Priority Queue Enqueue Order
-Description: The enqueue function always inserts at the end, ignoring priority. Fix it to maintain priority order (lower number = higher priority).
-Buggy Code:
-void enqueue(Node*& head, int val, int pri) {
-    Node* newNode = new Node(val, pri);
-    if (!head) head = newNode;
-    else {
-        Node* curr = head;
-        while (curr->next) curr = curr->next;
-        curr->next = newNode;
-    }
-}
-Input Format: Node*& head, int val, int pri
-Output Format: int (from dequeue)
-Constraints: 0 <= pri <= 10
-Example: enqueue(5, 3), enqueue(2, 1); dequeue() returns 2","struct Node {
-    int data;
-    int priority;
-    Node* next;
-    Node(int d, int p) : data(d), priority(p), next(nullptr) {}
-};
-void enqueue(Node*& head, int val, int pri) {
-    Node* newNode = new Node(val, pri);
-    if (!head || pri < head->priority) {
-        newNode->next = head;
-        head = newNode;
-    } else {
-        Node* curr = head;
-        while (curr->next && curr->next->priority <= pri) curr = curr->next;
-        newNode->next = curr->next;
-        curr->next = newNode;
-    }
-}
-int dequeue(Node*& head) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    delete temp;
-    return val;
-}","Input: head=nullptr, enqueue(head, 5, 3), enqueue(head, 2, 1), dequeue(head) → Output: 2","Input: head=nullptr, enqueue(head, 2, 1), enqueue(head, 5, 3), dequeue(head) → Output: 2","Input: head=nullptr, enqueue(head, 3, 2), enqueue(head, 4, 2), dequeue(head) → Output: 3","Input: head=nullptr, enqueue(head, 1, 1), enqueue(head, 2, 1), dequeue(head) → Output: 1"
-c13c7f6a-0a06-438b-8938-69354eea0511,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Incorrect isFull Function
-Description: The isFull function only checks if rear is at the end, missing circular cases. Fix it for a circular queue.
-Buggy Code:
-bool isFull(int front, int rear, int capacity) {
-    return rear == capacity - 1;
-}
-Input Format: int front, int rear, int capacity
-Output Format: bool
-Constraints: capacity > 0
-Example: front=1, rear=0, capacity=5 returns true","bool isFull(int front, int rear, int capacity) {
-    return (rear + 1) % capacity == front;
-}","Input: front=1, rear=0, capacity=5, isFull(front, rear) → Output: true","Input: front=0, rear=4, capacity=5, isFull(front, rear) → Output: true","Input: front=-1, rear=-1, capacity=5, isFull(front, rear) → Output: false","Input: front=0, rear=3, capacity=5, isFull(front, rear) → Output: false"
-59397e6b-76cf-453b-a4e1-dc1efc4340d4,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Dequeue Not Updating Tail
-Description: The dequeue function doesn’t update tail correctly when the last element is removed. Fix it.
-Buggy Code:
-int dequeue(Node*& head, Node*& tail) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    delete temp;
-    return val;
-}
-Input Format: Node*& head, Node*& tail
-Output Format: int
-Constraints: None
-Example: head=1, tail=1, dequeue sets tail=nullptr, returns 1","struct Node {
-    int data;
-    Node* next;
-    Node(int d) : data(d), next(nullptr) {}
-};
-int dequeue(Node*& head, Node*& tail) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    if (!head) tail = nullptr;
-    delete temp;
-    return val;
-}","Input: head=1, tail=1, dequeue(head, tail) → Output: 1","Input: head=1->2, tail=2, dequeue(head, tail) → Output: 1","Input: head=nullptr, tail=nullptr, dequeue(head, tail) → Output: -1","Input: head=1->2->3, tail=3, dequeue(head, tail) → Output: 1"
-97206713-87e9-4692-8148-21dc92bc170b,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix firstEl Segmentation Fault
-Description: The firstEl function causes a segmentation fault on an empty queue. Fix it to return -1 if empty.
-Buggy Code:
-int firstEl(int* arr, int front) {
-    return arr[front];
-}
-Input Format: int* arr, int front
-Output Format: int
-Constraints: None
-Example: front=-1 returns -1","int firstEl(int* arr, int front) {
-    return front == -1 ? -1 : arr[front];
-}","Input: arr=[1,2], front=-1, firstEl(arr, front) → Output: -1","Input: arr=[1,2], front=0, firstEl(arr, front) → Output: 1","Input: arr=[0,1], front=1, firstEl(arr, front) → Output: 1","Input: arr=[5], front=0, firstEl(arr, front) → Output: 5"
-a4f56015-8198-490c-81c0-3ad608baa95f,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Incomplete Clear Function
-Description: The clear function only resets front, not rear. Fix it to fully clear the queue and verify with isEmpty().
-Buggy Code:
-void clear(int& front, int& rear) {
-    front = -1;
-}
-Input Format: int& front, int& rear
-Output Format: bool (from isEmpty)
-Constraints: None
-Example: front=0, rear=2; isEmpty() returns true after clear","void clear(int& front, int& rear) {
-    front = rear = -1;
-}
-bool isEmpty(int front, int rear) {
-    return front == -1;
-}","Input: front=0, rear=2, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=1, rear=1, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=-1, rear=-1, clear(front, rear), isEmpty(front, rear) → Output: true","Input: front=2, rear=0, clear(front, rear), isEmpty(front, rear) → Output: true"
-3e856f62-cdde-498e-9a8b-0c575776f674,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Debug and Correct,"Title: Fix Priority Queue Dequeue Memory Leak
-Description: The dequeue function doesn’t free memory. Fix it to prevent leaks.
-Buggy Code:
-int dequeue(Node*& head) {
-    if (!head) return -1;
-    int val = head->data;
-    head = head->next;
-    return val;
-}
-Input Format: Node*& head
-Output Format: int
-Constraints: None
-Example: head=1(1), dequeue frees node, returns 1","struct Node {
-    int data;
-    int priority;
-    Node* next;
-    Node(int d, int p) : data(d), priority(p), next(nullptr) {}
-};
-int dequeue(Node*& head) {
-    if (!head) return -1;
-    int val = head->data;
-    Node* temp = head;
-    head = head->next;
-    delete temp;
-    return val;
-}","Input: head=1(1), dequeue(head) → Output: 1","Input: head=nullptr, dequeue(head) → Output: -1","Input: head=1(1)->2(2), dequeue(head) → Output: 1","Input: head=3(3), dequeue(head) → Output: 3"
-f3f72cb9-b43c-4c74-946f-ebd09c08b73d,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Circular Queue Operations
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-class CircularQueue {
-private:
-    int* arr;
-    int front, rear, capacity;
-public:
-    CircularQueue(int cap) : capacity(cap), front(-1), rear(-1) { arr = new int[cap]; }
-    ~CircularQueue() { delete[] arr; }
-    void enqueue(int val) { if ((rear + 1) % capacity == front) return; if (front == -1) front = 0; rear = (rear + 1) % capacity; arr[rear] = val; }
-    int dequeue() { if (front == -1) return -1; int val = arr[front]; if (front == rear) front = rear = -1; else front = (front + 1) % capacity; return val; }
 };
 int main() {
-    CircularQueue q(3);
-    q.enqueue(1); q.enqueue(2); q.enqueue(3);
-    q.enqueue(4); // No effect, full
-    std::cout << q.dequeue() << "" "";
-    q.enqueue(5);
-    std::cout << q.dequeue() << std::endl;
+    int N;
+    cin >> N;
+    Queue queue;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""enqueue"") {
+            int x;
+            cin >> x;
+            queue.enqueue(x);
+        } else if (command == ""dequeue"") {
+            queue.dequeue();
+        } else if (command == ""front"") {
+            queue.front();
+        }
+    }
     return 0;
-}",1 2,None,None,None,None
-05aa9ce2-be7e-4d0c-9a18-9426374716fa,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Linked List Queue Operations
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-struct Node { int data; Node* next; Node(int d) : data(d), next(nullptr) {} };
+}","#include <iostream>
+#include <queue>
+using namespace std;
 class Queue {
 private:
-    Node* head; Node* tail;
+    queue<int> data;
 public:
-    Queue() : head(nullptr), tail(nullptr) {}
-    ~Queue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val) { Node* n = new Node(val); if (!head) head = tail = n; else { tail->next = n; tail = n; } }
-    int dequeue() { if (!head) return -1; int val = head->data; Node* temp = head; head = head->next; if (!head) tail = nullptr; delete temp; return val; }
+    void enqueue(int x) {
+        data.push(x);
+    }
+    void dequeue() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+            data.pop();  // Corrected: added pop()
+        } else {
+            cout << ""Empty"" << endl;
+        }
+    }
+    void front() {
+        if (!data.empty()) {
+            cout << data.front() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
+    }
 };
 int main() {
-    Queue q;
-    q.enqueue(5); q.enqueue(7);
-    std::cout << q.dequeue() << "" "";
-    q.enqueue(1);
-    std::cout << q.dequeue() << std::endl;
+    int N;
+    cin >> N;
+    Queue queue;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""enqueue"") {
+            int x;
+            cin >> x;
+            queue.enqueue(x);
+        } else if (command == ""dequeue"") {
+            queue.dequeue();
+        } else if (command == ""front"") {
+            queue.front();
+        }
+    }
     return 0;
-}",5 7,None,None,None,None
-d9c746e0-cb62-4474-90c8-f9b97c4a6666,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Priority Queue Operations
-Description: What is the output of the following code?
-Code Snippet:
+}","Input: 3
+enqueue 1
+enqueue 2
+dequeue → Output: 1","Input: 2
+enqueue 5
+front → Output: 5","Input: 1
+dequeue → Output: Empty","Input: 4
+enqueue 10
+enqueue 20
+dequeue
+front → Output: 10
+20"
+CSCI 207,C++,Queues,FIFO,Easy,Trace and Find Output,"What is the output of the following C++ code?
 #include <iostream>
-struct Node { int data; int priority; Node* next; Node(int d, int p) : data(d), priority(p), next(nullptr) {} };
-class PriorityQueue {
-private:
-    Node* head;
-public:
-    PriorityQueue() : head(nullptr) {}
-    ~PriorityQueue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val, int pri) { Node* n = new Node(val, pri); if (!head || pri < head->priority) { n->next = head; head = n; } else { Node* curr = head; while (curr->next && curr->next->priority <= pri) curr = curr->next; n->next = curr->next; curr->next = n; } }
-    int dequeue() { if (!head) return -1; int val = head->data; Node* temp = head; head = head->next; delete temp; return val; }
-};
+#include <queue>
+using namespace std;
 int main() {
-    PriorityQueue pq;
-    pq.enqueue(5, 3); pq.enqueue(2, 1); pq.enqueue(4, 2);
-    std::cout << pq.dequeue() << "" "";
-    std::cout << pq.dequeue() << std::endl;
+    queue<int> q;
+    q.push(1);
+    q.push(2);
+    cout << q.front() << endl;
+    q.pop();
+    cout << q.front() << endl;
     return 0;
-}",2 4,None,None,None,None
-978abc72-68c6-4857-b1d1-785ec08b1636,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Queue Using std::list
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-#include <list>
-class Queue {
-private:
-    std::list<int> lst;
-public:
-    void enqueue(int val) { lst.push_back(val); }
-    int dequeue() { if (lst.empty()) return -1; int val = lst.front(); lst.pop_front(); return val; }
-};
-int main() {
-    Queue q;
-    q.enqueue(1); q.enqueue(2); q.enqueue(3);
-    std::cout << q.dequeue() << "" "";
-    std::cout << q.dequeue() << std::endl;
-    return 0;
-}",1 2,None,None,None,None
-05d86da5-2175-49a2-bbd5-e76371f09b18,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Circular Queue Wrap-Around
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-class CircularQueue {
-private:
-    int* arr;
-    int front, rear, capacity;
-public:
-    CircularQueue(int cap) : capacity(cap), front(-1), rear(-1) { arr = new int[cap]; }
-    ~CircularQueue() { delete[] arr; }
-    void enqueue(int val) { if ((rear + 1) % capacity == front) return; if (front == -1) front = 0; rear = (rear + 1) % capacity; arr[rear] = val; }
-    int dequeue() { if (front == -1) return -1; int val = arr[front]; if (front == rear) front = rear = -1; else front = (front + 1) % capacity; return val; }
-};
-int main() {
-    CircularQueue q(3);
-    q.enqueue(1); q.enqueue(2); q.dequeue();
-    q.enqueue(3); q.enqueue(4);
-    std::cout << q.dequeue() << std::endl;
-    return 0;
-}",2,None,None,None,None
-a421b52f-9841-49e9-b2c4-0d896cd7cc9d,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Check if Queue is Empty After Operations
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-struct Node { int data; Node* next; Node(int d) : data(d), next(nullptr) {} };
-class Queue {
-private:
-    Node* head; Node* tail;
-public:
-    Queue() : head(nullptr), tail(nullptr) {}
-    ~Queue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val) { Node* n = new Node(val); if (!head) head = tail = n; else { tail->next = n; tail = n; } }
-    int dequeue() { if (!head) return -1; int val = head->data; Node* temp = head; head = head->next; if (!head) tail = nullptr; delete temp; return val; }
-    bool isEmpty() { return head == nullptr; }
-};
-int main() {
-    Queue q;
-    q.enqueue(1); q.dequeue();
-    std::cout << (q.isEmpty() ? ""true"" : ""false"") << std::endl;
-    return 0;
-}",true,None,None,None,None
-8c948eaa-064e-4740-85b5-e6477655d3d5,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Find First Element After Operations
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-class CircularQueue {
-private:
-    int* arr;
-    int front, rear, capacity;
-public:
-    CircularQueue(int cap) : capacity(cap), front(-1), rear(-1) { arr = new int[cap]; }
-    ~CircularQueue() { delete[] arr; }
-    void enqueue(int val) { if ((rear + 1) % capacity == front) return; if (front == -1) front = 0; rear = (rear + 1) % capacity; arr[rear] = val; }
-    int dequeue() { if (front == -1) return -1; int val = arr[front]; if (front == rear) front = rear = -1; else front = (front + 1) % capacity; return val; }
-    int firstEl() { return front == -1 ? -1 : arr[front]; }
-};
-int main() {
-    CircularQueue q(3);
-    q.enqueue(5); q.enqueue(7); q.dequeue();
-    q.enqueue(1);
-    std::cout << q.firstEl() << std::endl;
-    return 0;
-}",7,None,None,None,None
-6b6fffde-8f83-4692-99ba-a699e430bc59,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Priority Queue with Same Priorities
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-struct Node { int data; int priority; Node* next; Node(int d, int p) : data(d), priority(p), next(nullptr) {} };
-class PriorityQueue {
-private:
-    Node* head;
-public:
-    PriorityQueue() : head(nullptr) {}
-    ~PriorityQueue() { while (head) { Node* temp = head; head = head->next; delete temp; } }
-    void enqueue(int val, int pri) { Node* n = new Node(val, pri); if (!head || pri < head->priority) { n->next = head; head = n; } else { Node* curr = head; while (curr->next && curr->next->priority <= pri) curr = curr->next; n->next = curr->next; curr->next = n; } }
-    int dequeue() { if (!head) return -1; int val = head->data; Node* temp = head; head = head->next; delete temp; return val; }
-};
-int main() {
-    PriorityQueue pq;
-    pq.enqueue(1, 1); pq.enqueue(2, 1);
-    std::cout << pq.dequeue() << "" "";
-    std::cout << pq.dequeue() << std::endl;
-    return 0;
-}",1 2,None,None,None,None
-70046097-f032-45d1-b391-4e8af87569b4,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Size After Operations
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-struct Node { int data; Node* next; Node(int d) : data(d), next(nullptr) {} };
-int size(Node* head) {
-    int count = 0;
-    Node* curr = head;
-    while (curr) { count++; curr = curr->next; }
-    return count;
-}
-int main() {
-    Node* head = new Node(1);
-    head->next = new Node(2);
-    head->next->next = new Node(3);
-    Node* temp = head; head = head->next; delete temp;
-    std::cout << size(head) << std::endl;
-    delete head->next; delete head;
-    return 0;
-}",2,None,None,None,None
-e93b2531-01aa-4489-8ef8-0ac40dec1824,CSCI 207,C++,Lecture 7: Queues,"FIFO, Circular Queues, Linked List Queues, Priority Queues, std::list",Trace and Find Output,"Title: Trace Clear Operation
-Description: What is the output of the following code?
-Code Snippet:
-#include <iostream>
-void clear(int& front, int& rear) { front = rear = -1; }
-bool isEmpty(int front, int rear) { return front == -1; }
-int main() {
-    int front = 0, rear = 2;
-    clear(front, rear);
-    std::cout << (isEmpty(front, rear) ? ""true"" : ""false"") << std::endl;
-    return 0;
-}",true,None,None,None,None
+}","1
+2",None,None,None,None

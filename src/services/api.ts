@@ -126,7 +126,7 @@ export const studentServices = {
     }
   },
   
-  executeCode: async (mode: string, questionId: number, code: string, language: string, input?: string) => {
+  executeCode: async (mode: string, questionId: number, code: string, language: string, input?: string, execution_id?: string) => {
     try {
       const response = await api.post('/execute-code', {
         mode,
@@ -134,6 +134,7 @@ export const studentServices = {
         code,
         language,
         input,
+        execution_id,
         student_id: JSON.parse(localStorage.getItem('user') || '{}').id
       });
       return response.data;

@@ -1,0 +1,82 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Introduction to C Programming,Arithmetic Equality and Relational Operators,Easy,Complete Code,"Title: Compare Two Numbers
+Description: Write a C program that takes two integers and prints ""Equal"" if they are equal, ""Not Equal"" otherwise.
+
+Input Format: Two integers separated by a space.
+Output Format: One line: ""Equal"" or ""Not Equal"".
+Example:
+Input: 5 5
+Output:
+Equal","#include <stdio.h>
+int main() {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a == b) {
+        printf(""Equal\n"");
+    } else {
+        printf(""Not Equal\n"");
+    }
+    return 0;
+}",Input: 5 5 → Output: Equal,Input: 3 4 → Output: Not Equal,Input: -2 -2 → Output: Equal,Input: 0 1 → Output: Not Equal
+CSCI 112,C,Introduction to C Programming,Arithmetic Equality and Relational Operators,Easy,Complete Code,"Title: Sum and Product
+Description: Write a C program that takes two integers and prints their sum and product on separate lines.
+
+Input Format: Two integers separated by a space.
+Output Format: Two lines: sum, product.
+Example:
+Input: 3 4
+Output:
+7
+12","#include <stdio.h>
+int main() {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    printf(""%d\n"", a + b);
+    printf(""%d\n"", a * b);
+    return 0;
+}","Input: 3 4 → Output: 7
+12","Input: 5 2 → Output: 7
+10","Input: -1 3 → Output: 2
+-3","Input: 0 6 → Output: 6
+0"
+CSCI 112,C,Introduction to C Programming,Arithmetic Equality and Relational Operators,Easy,Debug and Correct,"Title: Fix the Relational Check
+Description: The code should check if the first number is greater than the second, but it’s incorrect. Fix it.
+
+Incorrect Code:
+#include <stdio.h>
+int main() {
+    int a, b
+    scanf(""%d %d"", a, b);
+    if (a > b) {
+        printf(""Greater\n"");
+    } else {
+        printf(""Not Greater\n"");
+    }
+    return 0;
+}
+
+Input Format: Two integers separated by a space.
+Output Format: One line: ""Greater"" or ""Not Greater"".
+Example:
+Input: 5 3
+Output:
+Greater","#include <stdio.h>
+int main() {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    if (a > b) {
+        printf(""Greater\n"");
+    } else {
+        printf(""Not Greater\n"");
+    }
+    return 0;
+}",Input: 5 3 → Output: Greater,Input: 2 5 → Output: Not Greater,Input: 4 4 → Output: Not Greater,Input: -1 0 → Output: Not Greater
+CSCI 112,C,Introduction to C Programming,Arithmetic Equality and Relational Operators,Easy,Trace and Find Output,"Title: Trace the Arithmetic
+Description: What is the output of the following code?
+#include <stdio.h>
+int main() {
+    int x = 5;
+    int y = 3;
+    printf(""%d\n"", x + y);
+    return 0;
+}",8,,,,

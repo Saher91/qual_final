@@ -1,0 +1,52 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Functions (Python),Functions VARIABLE SCOPE Return Vs. Print FUNCTIONS AS ARGUMENTS,Easy,Complete Code,"Title: Max of Two Numbers
+Description: Write a Python function that takes two integers as input, returns the maximum, and prints it.
+
+Input Format: Two integers separated by a space.
+Output Format: One integer (the maximum).
+Example:
+Input: 3 5
+Output:
+5","def find_max(a, b):
+    if a > b:
+        return a
+    return b
+a, b = map(int, input().split())
+print(find_max(a, b))",Input: 3 5 → Output: 5,Input: 10 2 → Output: 10,Input: -1 -5 → Output: -1,Input: 0 7 → Output: 7
+CSCI 102,Python,Functions (Python),Functions VARIABLE SCOPE Return Vs. Print FUNCTIONS AS ARGUMENTS,Easy,Complete Code,"Title: Double the Value
+Description: Write a Python function that takes an integer, doubles it, and returns the result. Print the result.
+
+Input Format: One integer.
+Output Format: One integer (doubled value).
+Example:
+Input: 4
+Output:
+8","def double(n):
+    return n * 2
+n = int(input())
+print(double(n))",Input: 4 → Output: 8,Input: 0 → Output: 0,Input: -3 → Output: -6,Input: 10 → Output: 20
+CSCI 102,Python,Functions (Python),Functions VARIABLE SCOPE Return Vs. Print FUNCTIONS AS ARGUMENTS,Easy,Debug and Correct,"Title: Fix the Function Output
+Description: The code should take a number, triple it using a function, and print the result, but it’s broken. Fix it.
+
+Incorrect Code:
+def triple(n):
+    n * 3
+x = int(input())
+print(triple(x))
+
+Input Format: One integer.
+Output Format: One integer (tripled value).
+Example:
+Input: 2
+Output:
+6","def triple(n):
+    return n * 3
+x = int(input())
+print(triple(x))",Input: 2 → Output: 6,Input: 5 → Output: 15,Input: -1 → Output: -3,Input: 0 → Output: 0
+CSCI 102,Python,Functions (Python),Functions VARIABLE SCOPE Return Vs. Print FUNCTIONS AS ARGUMENTS,Medium,Trace and Find Output,"Title: Trace the Scope
+Description: What is the output of the following code?
+x = 5
+def update():
+    x = 10
+update()
+print(x)",5,,,,

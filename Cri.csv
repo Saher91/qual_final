@@ -1,0 +1,31 @@
+Topic,Description,# Questions,Complete Code (E/M/H),Debug Code (E/M/H),Find/Trace Output (E/M/H),Easy,Medium,Hard,Best Question Type,Rationale for Minimum Knowledge
+Introduction to Python,"Variables, Expressions and Statements. (Scalar Objects, Arithmetic, CASTing, re-bind, Math)",4,2 (1/1/0),1 (1/0/0),1 (1/0/0),3,1,0,Complete Code,Writing simple expressions tests basic syntax.
+Making Choices,"Conditional Execution (string operations, Boolean, logical, branching, sorting)",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing conditionals tests control flow.
+Iterations (for) and Lists,"Iterations (for, nested loops, List Operations, List Methods)",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing loops tests iteration basics.
+Computing with Strings v3,"String Input, casting, Evaluating Strings, String Library",4,1 (1/0/0),2 (1/1/0),1 (1/0/0),3,1,0,Debug Code,Fixing string errors tests string handling.
+Functions (Python),"Functions, VARIABLE SCOPE, Return Vs. Print, FUNCTIONS AS ARGUMENTS",4,2 (1/1/0),1 (1/0/0),1 (1/0/0),3,1,0,Complete Code,Writing functions tests function basics.
+Data Collections,"Lists, Tuples, Dictionary, Set",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing collections tests collection basics.
+Introduction to C Programming,"Arithmetic, Equality and Relational Operators",4,2 (1/1/0),1 (1/0/0),1 (1/0/0),3,1,0,Complete Code,Writing C programs tests syntax.
+Structured Program Development,"Control Structures, Assignment Operators",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing code tests program flow.
+C Program Control,"Repetition (for, while), Logical Operators",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing control structures tests basics.
+Functions (C),"Math Library Functions, functions (call by value, call by reference), storage (static, external), Recursion",4,2 (1/1/0),1 (1/0/0),1 (1/0/0),3,1,0,Complete Code,Writing C functions tests mechanics.
+Arrays,"Passing Arrays to Functions, sorting arrays",4,1 (1/0/0),2 (1/1/0),1 (1/0/0),3,1,0,Debug Code,Fixing array errors tests array basics.
+Pointers,"Pointer Operators &, *, calling by reference, constant, Pointer Expressions and Pointer Arithmetic, relationship Between Pointers and Arrays",4,1 (0/0/1),2 (1/0/1),1 (1/0/0),2,1,1,Debug Code,Fixing pointer errors tests pointer basics.
+Characters and Strings,"Character libraries, string libraries, Standard Input/Output, Search Functions, Memory Functions",4,1 (1/0/0),2 (1/1/0),1 (1/0/0),3,1,0,Debug Code,Fixing string errors tests string handling.
+C Structs,"Initializing Structures, accessing members, typedef, Unions, Bitwise Operators, Bit Fields, Enumeration",4,2 (1/0/1),1 (1/0/0),1 (0/0/1),2,1,1,Complete Code,Writing structs tests struct basics.
+Data Structures,"Self-Referential Structures, Dynamic Memory Allocation, linked list",4,1 (1/0/0),1 (1/0/0),2 (0/1/1),2,1,1,Find/Trace Output,Tracing structures tests conceptual basics.
+"Classes, Objects, and References","C++ Standard Library, References and Reference Parameters, Function Overloading, Function Templates",4,2 (1/1/0),1 (1/0/0),1 (0/0/1),2,1,1,Complete Code,Writing classes tests OOP basics.
+C++ Program Structure and OO Concepts,"Class Scope, Controlling Access to Members, Constructors, Default Arguments with Constructors, Destructors",4,1 (1/0/0),1 (1/0/0),2 (1/1/0),3,1,0,Find/Trace Output,Tracing C++ code tests structure basics.
+"Review of OO Programming, Part I","Classes and objects, member functions",4,1 (1/0/0),1 (1/0/0),2 (0/1/1),2,1,1,Find/Trace Output,Tracing OOP tests core principles.
+"Review of OO Programming, Part II","Getter and Setter, Function Overloading, Function Templates, Generic Classes, Inheritance, function overriding",4,1 (1/0/0),1 (1/0/0),2 (0/1/1),2,1,1,Find/Trace Output,Tracing advanced OOP tests deeper principles.
+Linked Lists I,"Linked Lists (SLL), Stacks, Queues, Trees",3,1 (1/0/0),1 (1/0/0),1 (0/1/0),2,1,0,Complete Code,Writing list operations tests node basics.
+Linked Lists II,"DLL, Circular LL, Data class, Node class",3,1 (0/1/0),1 (1/0/0),1 (1/0/0),2,1,0,Debug Code,Fixing list errors tests pointer basics.
+Stacks,LIFO,3,1 (0/0/1),1 (1/0/0),1 (1/0/0),2,0,1,Complete Code,Writing stack operations tests stack basics.
+Queues,FIFO,3,1 (0/0/1),1 (1/0/0),1 (1/0/0),2,0,1,Complete Code,Writing queue operations tests queue basics.
+Complexity Analysis,"Asymptotic, Complexity (N), Big O",3,0 (0/0/0),1 (1/0/0),2 (1/0/1),2,0,1,Find/Trace Output,Tracing algorithm steps tests complexity basics.
+Recursion,"Recursive Functions, Search (Linear, Binary)",3,1 (0/0/1),1 (0/1/0),1 (1/0/0),1,1,1,Find/Trace Output,Tracing recursive calls tests recursion basics.
+Binary Trees,"Searching, Insertion, Deletion, BST trees, Preorder, in-order, post-order",3,1 (0/0/1),1 (0/1/0),1 (1/0/0),1,1,1,Complete Code,Writing tree traversals tests tree basics.
+Sorting,"Quadratic (Insertion Bubble Selection), Logarithmic (Quicksort), Linear (Counting)",3,1 (1/0/0),1 (0/0/1),1 (0/1/0),1,1,1,Find/Trace Output,Tracing sorting algorithms tests mechanics.
+Hashing,"Dictionary Operations, Hash Functions, Collision Resolution (Linear Probing, Chaining, Coalesced)",3,1 (1/0/0),1 (1/0/0),1 (0/0/1),2,0,1,Debug Code,Fixing hash errors tests hashing basics.
+Graphs,"Traversals (depth first, breadth first, Shortest Paths - Dijkstra)",3,1 (1/0/0),1 (0/0/1),1 (0/1/0),1,1,1,Find/Trace Output,Tracing graph algorithms tests graph basics.
+Total,-,100,33 (20/7/6),33 (20/7/6),34 (20/6/8),60,20,20,-,-

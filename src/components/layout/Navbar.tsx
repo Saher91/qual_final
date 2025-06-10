@@ -63,7 +63,6 @@ const Navbar = () => {
 
   const navItems = [
     { name: 'Home', path: '/' },
-    { name: 'Courses', path: '/courses' },
     { name: 'Exam Test', path: '/exam-test' },
     { name: 'Certificates', path: '/certificates' },
     { name: 'Blog', path: '/blog' },
@@ -74,7 +73,6 @@ const Navbar = () => {
 
   const profileMenuItems = [
     { icon: <User className="h-4 w-4" />, label: 'My Profile', path: '/profile' },
-    { icon: <BookOpen className="h-4 w-4" />, label: 'My Courses', path: '/dashboard' },
     { icon: <Award className="h-4 w-4" />, label: 'Certificates', path: '/certificates' },
     { icon: <Heart className="h-4 w-4" />, label: 'Wishlist', path: '/wishlist' },
     { icon: <MessageSquare className="h-4 w-4" />, label: 'Messages', path: '/messages' },
@@ -143,7 +141,7 @@ const Navbar = () => {
                   <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
                     <User className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                   </div>
-                  <span>{user?.name}</span>
+                  <span>{user?.full_name}</span>
                 </button>
 
                 <AnimatePresence>
@@ -156,7 +154,7 @@ const Navbar = () => {
                       className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-lg py-2 z-50"
                     >
                       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-                        <p className="text-sm font-medium text-gray-900 dark:text-white">{user?.name}</p>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">{user?.full_name}</p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
                       </div>
 

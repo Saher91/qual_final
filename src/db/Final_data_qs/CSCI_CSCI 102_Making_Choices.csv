@@ -1,0 +1,48 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Making Choices,Conditional Execution (string operations Boolean logical branching sorting),Easy,Complete Code,"Title: Check String Length
+Description: Write a Python program that takes a string and checks if its length is greater than 5. Print ""Long"" if true, ""Short"" otherwise.
+
+Input Format: A single string (no spaces).
+Output Format: One line: ""Long"" or ""Short"".
+Example:
+Input: python
+Output:
+Long","s = input()
+if len(s) > 5:
+    print(""Long"")
+else:
+    print(""Short"")",Input: python → Output: Long,Input: cat → Output: Short,Input: hello → Output: Short,Input: programming → Output: Long
+CSCI 102,Python,Making Choices,Conditional Execution (string operations Boolean logical branching sorting),Easy,Debug and Correct,"Title: Fix the Number Classifier
+Description: The code should classify a number as ""Positive"" or ""Negative"" based on its value, but it has errors. Fix it.
+
+Incorrect Code:
+n = input()
+if n > 0
+    print(""Positive"")
+else:
+    print(""Negative"")
+
+Input Format: A single integer.
+Output Format: One line: ""Positive"" or ""Negative"".
+Example:
+Input: 5
+Output:
+Positive","n = int(input())
+if n > 0:
+    print(""Positive"")
+else:
+    print(""Negative"")",Input: 5 → Output: Positive,Input: -3 → Output: Negative,Input: 0 → Output: Negative,Input: 10 → Output: Positive
+CSCI 102,Python,Making Choices,Conditional Execution (string operations Boolean logical branching sorting),Easy,Trace and Find Output,"Title: Trace the Branching Logic
+Description: What is the output of the following code if the input is ""abcde""?
+s = input()
+if len(s) >= 5:
+    print(""Yes"")
+else:
+    print(""No"")",Yes,,,,
+CSCI 102,Python,Making Choices,Conditional Execution (string operations Boolean logical branching sorting),Easy,Trace and Find Output,"Title: Trace the Boolean Check
+Description: What is the output of the following code if the input is 7?
+x = int(input())
+if x > 5 and x < 10:
+    print(""In Range"")
+else:
+    print(""Out of Range"")",In Range,,,,

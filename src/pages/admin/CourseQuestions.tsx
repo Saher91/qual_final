@@ -7,7 +7,8 @@ import {
   Plus, BarChart as BarChartIcon, FileText, AlertTriangle,
   CheckCircle, XCircle, Bookmark, ChevronRight,
   Code2, List, Copy, Eye, X, Tag, FolderOpen,
-  RefreshCw, Play, Loader2, Flag, Clock
+  RefreshCw, Play, Loader2, Flag, Clock,
+  Wrench // <-- Add Wrench icon for debug
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmDialog from './ConfirmDialog'; // Assume this component exists
@@ -25,6 +26,8 @@ import {
   PieChart, Pie, Cell, LineChart, Line, AreaChart, Area
 } from 'recharts';
 
+import AdminLayout from '../../components/AdminLayout';
+
 interface Question {
   id: number;
   type: 'complete-code' | 'debug' | 'trace' | 'mcq';
@@ -40,6 +43,10 @@ interface Question {
   status?: 'not reviewed' | 'verified' | 'flagged';
   comments?: string;
   language?: string; // Added for language-specific execution
+  level?: string; // Re-added Level field for filter
+  Level?: string; // Also support capitalized version for database compatibility
+  time?: number; // Added for time-based stats
+  last_edit?: string; // Who last edited/reviewed the question
 }
 
 // Get status badge color
@@ -75,7 +82,8 @@ const getTypeIcon = (type: Question['type'], className?: string) => {
     case 'complete-code':
       return <Code className={`${defaultClassName} text-blue-500 ${className || ''}`} />;
     case 'debug':
-      return <Bug className={`${defaultClassName} text-red-500 ${className || ''}`} />;
+      // Use Wrench icon and green color for debug
+      return <Wrench className={`${defaultClassName} text-green-500 ${className || ''}`} />;
     case 'trace':
       return <Terminal className={`${defaultClassName} text-green-500 ${className || ''}`} />;
     case 'mcq':
@@ -91,7 +99,7 @@ const getTypeName = (type: Question['type']) => {
     case 'complete-code':
       return 'Complete Code';
     case 'debug':
-      return 'Debug & Correct';
+      return 'Debug'; // Shorten to just 'Debug' for clarity
     case 'trace':
       return 'Trace & Find Output';
     case 'mcq':
@@ -156,6 +164,7 @@ const CourseQuestions = () => {
   const [selectedTypes, setSelectedTypes] = useState<Question['type'][]>([]);
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>([]);
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]); // Add state for status filter
+  const [selectedLevels, setSelectedLevels] = useState<string[]>([]); // Re-added level state
 
   // UI states
   const [expandedQuestionId, setExpandedQuestionId] = useState<number | null>(null);
@@ -245,57 +254,37 @@ const CourseQuestions = () => {
   // --- Data Fetching ---
   const fetchQuestions = useCallback(async () => {
     setIsLoading(true);
-    console.log('Fetching questions...');
     try {
       const endpoint = `http://localhost:5001/api/admin/course-questions?courseId=${courseId}`;
       const response = await fetch(endpoint);
-      
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
-      
       const data = await response.json();
-      console.log('Questions fetched:', data);
-      
       if (data.questions && Array.isArray(data.questions)) {
-        // Use the status directly from the database
-        setQuestions(data.questions);
-        setFilteredQuestions(data.questions);
-        toast.success(`Loaded ${data.questions.length} questions`);
-        // --- Reload runResults from localStorage after fetching questions ---
-        if (courseId) {
-          const stored = localStorage.getItem(`runResults_${courseId}`);
-          if (stored) {
-            try {
-              setRunResults(JSON.parse(stored));
-            } catch {}
-          }
-        }
+        // Map database data to frontend model
+        const mappedQuestions = data.questions.map((q: any) => {
+          // Ensure level field is properly mapped
+          return {
+            ...q,
+            level: q.level || q.Level || null, // Handle different case variations from DB
+            Level: q.level || q.Level || null  // For backward compatibility
+          };
+        });
+        setQuestions(mappedQuestions);
+        setFilteredQuestions(mappedQuestions);
+        toast.success(`Loaded ${mappedQuestions.length} questions`);
       } else {
-        // Handle case where API doesn't return an array
-        console.error('API did not return an array of questions:', data);
-        toast.error('Failed to load questions: Invalid data format');
         setQuestions([]);
         setFilteredQuestions([]);
+        toast.error('Failed to load questions: Invalid data format');
       }
     } catch (error) {
       console.error('Error fetching questions:', error);
       toast.error('Failed to load questions. Please try again.');
-      
-      // In development, use fallback data
       if (process.env.NODE_ENV === 'development') {
-        toast.success('Using fallback questions data for development');
         setQuestions(fallbackQuestions);
         setFilteredQuestions(fallbackQuestions);
-        // --- Reload runResults from localStorage for fallback too ---
-        if (courseId) {
-          const stored = localStorage.getItem(`runResults_${courseId}`);
-          if (stored) {
-            try {
-              setRunResults(JSON.parse(stored));
-            } catch {}
-          }
-        }
       } else {
         setQuestions([]);
         setFilteredQuestions([]);
@@ -319,70 +308,63 @@ const CourseQuestions = () => {
     fetchQuestions();
   }, [fetchQuestions, navigate]);
   
-  // Apply filters and search whenever questions or filter states change
-  useEffect(() => {
-    // If questions haven't loaded yet or questions is null/undefined, return
-    if (!questions || isLoading) return;
+  // Apply all filters and search to questions
+  const applyFilters = useCallback(() => {
+    if (!questions.length) return;
 
-    try {
-      let result = [...questions];
+    let filtered = [...questions];
 
-      // Apply topic filter (using category or topic)
-      if (selectedTopics.length > 0) {
-        result = result.filter(q => {
-          const questionTopic = q.category || q.topic;
-          return questionTopic && selectedTopics.includes(questionTopic);
-        });
-      }
-
-      // Apply type filter
-      if (selectedTypes.length > 0) {
-        result = result.filter(q => selectedTypes.includes(q.type));
-      }
-
-      // Apply difficulty filter - handles questions without difficulty
-      if (selectedDifficulties.length > 0) {
-        result = result.filter(q => {
-          // If question has no difficulty, it doesn't match any selected difficulty
-          if (!q.difficulty) return false;
-          return selectedDifficulties.includes(q.difficulty.toLowerCase());
-        });
-      }
-
-      // Apply status filter
-      if (selectedStatuses.length > 0) {
-        result = result.filter(q => {
-          const status = q.status || 'not reviewed'; // Default status if none is set
-          return selectedStatuses.includes(status);
-        });
-      }
-
-      // Apply search
-      if (searchTerm) {
-        const term = searchTerm.toLowerCase();
-        result = result.filter(q =>
-          (q.question && q.question.toLowerCase().includes(term)) ||
-          (q.category && q.category.toLowerCase().includes(term)) ||
-          (q.topic && q.topic.toLowerCase().includes(term)) || // Also search legacy topic
-          (q.code && q.code.toLowerCase().includes(term)) || // Search code
-          (q.solution && q.solution.toLowerCase().includes(term)) // Search solution
-        );
-      }
-
-      // Ensure filteredQuestions is never null or undefined
-      setFilteredQuestions(Array.isArray(result) ? result : []);
-
-    } catch (error) {
-      console.error("Error applying filters:", error);
-      // Fallback to all questions on error
-      setFilteredQuestions([...questions]);
+    // Apply topic filter if selected
+    if (selectedTopics.length > 0) {
+      filtered = filtered.filter(q => q.category && selectedTopics.includes(q.category));
     }
-  }, [questions, selectedTopics, selectedTypes, selectedDifficulties, selectedStatuses, searchTerm, isLoading]); // Depend on isLoading as well
 
-  // Reset expanded state when filters change
+    // Apply type filter if selected
+    if (selectedTypes.length > 0) {
+      filtered = filtered.filter(q => selectedTypes.includes(q.type));
+    }
+
+    // Apply difficulty filter if selected
+    if (selectedDifficulties.length > 0) {
+      filtered = filtered.filter(q => q.difficulty && selectedDifficulties.includes(q.difficulty.toLowerCase()));
+    }
+
+    // Apply status filter if selected
+    if (selectedStatuses.length > 0) {
+      filtered = filtered.filter(q => q.status && selectedStatuses.includes(q.status));
+    }
+    
+    // Apply level filter if selected
+    if (selectedLevels.length > 0) {
+      filtered = filtered.filter(q => {
+        const level = q.level || q.Level;
+        return level && selectedLevels.includes(level);
+      });
+    }
+
+    // Apply search term if present
+    if (searchTerm.trim()) {
+      const search = searchTerm.toLowerCase();
+      filtered = filtered.filter(q => 
+        (q.question && q.question.toLowerCase().includes(search)) ||
+        (q.category && q.category.toLowerCase().includes(search)) ||
+        (q.topic && q.topic.toLowerCase().includes(search)) ||
+        (q.code && q.code.toLowerCase().includes(search))
+      );
+    }
+
+    // Apply run status filter if applicable
+    if (runFilter !== 'all') {
+      filtered = filtered.filter(q => runResults[q.id] === runFilter);
+    }
+
+    setFilteredQuestions(filtered);
+  }, [questions, searchTerm, selectedTopics, selectedTypes, selectedDifficulties, selectedStatuses, selectedLevels, runFilter, runResults]);
+
+  // Apply filters whenever filter conditions change
   useEffect(() => {
-    setExpandedQuestionId(null);
-  }, [filteredQuestions]);
+    applyFilters();
+  }, [applyFilters]);
 
   // --- Add useEffect to load runResults from localStorage on mount or courseId change ---
   useEffect(() => {
@@ -479,8 +461,8 @@ const CourseQuestions = () => {
     setSelectedTypes([]);
     setSelectedDifficulties([]);
     setSelectedStatuses([]); // Reset status filter
+    setSelectedLevels([]); // Reset level filter
     setSearchTerm('');
-    // The useEffect hook watching filter states will handle updating filteredQuestions
     setExpandedQuestionId(null); // Collapse any expanded question
   };
 
@@ -578,6 +560,13 @@ const CourseQuestions = () => {
      return orderedDifficulties.filter(d => difficulties.includes(d));
   }, [questions]);
 
+  // Get unique levels from all questions
+  const allLevels = useMemo(() => {
+    const levels = Array.from(new Set(
+      questions.map(q => q.level || q.Level).filter(Boolean)
+    )) as string[];
+    return levels.sort();
+  }, [questions]);
 
   // --- Render Functions for Views ---
 
@@ -595,7 +584,8 @@ const CourseQuestions = () => {
         topics: selectedTopics,
         types: selectedTypes,
         difficulties: selectedDifficulties,
-        statuses: selectedStatuses
+        statuses: selectedStatuses,
+        levels: selectedLevels
       }
     });
 
@@ -712,6 +702,19 @@ const CourseQuestions = () => {
             <DifficultyByTypeChart questions={safeFilteredQuestions} />
           </motion.div>
 
+          <motion.div
+             initial={{ opacity: 0, y: 20 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.5, delay: 0.5 }}
+            className="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6"
+          >
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+              <Tag className="h-6 w-6 mr-2 text-blue-500" />
+              Level Distribution by Type
+            </h3>
+            <LevelByTypeChart questions={safeFilteredQuestions} />
+          </motion.div>
+
            {/* Add more stats charts as needed */}
         </div>
       );
@@ -826,6 +829,8 @@ const CourseQuestions = () => {
     // Default to List View
     return (
       <div className="p-6">
+        {/* The new, modern, animated search/filter/run-all UI is now handled in the main <main> block above. Remove the old block here. */}
+        {/* (No duplicate search/filter/run-all UI here) */}
         <motion.div
           key="question-list"
           initial="hidden"
@@ -881,6 +886,24 @@ const CourseQuestions = () => {
                           {(!question.status || question.status === 'not reviewed') && <Clock className="h-3.5 w-3.5 mr-0.5 text-yellow-500" />}
                           {getStatusText(question.status)}
                         </span>
+                        
+                        {/* Level badge */}
+                        {(question.level || question.Level) && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shadow-sm border ml-2
+                            bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800/50">
+                            <BarChartIcon className="h-3.5 w-3.5 mr-0.5 text-blue-500" />
+                            {question.level || question.Level}
+                          </span>
+                        )}
+                        
+                        {/* Time badge */}
+                        {typeof question.time === 'number' && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shadow-sm border ml-2
+                            bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-800/50">
+                            <Clock className="h-3.5 w-3.5 mr-0.5 text-purple-500" />
+                            {question.time} min
+                          </span>
+                        )}
                       </p>
                       <p className="text-gray-600 dark:text-gray-300 mt-1 text-sm leading-relaxed">
                         {question.question?.substring(0, 150)}{question.question && question.question.length > 150 ? '...' : ''}
@@ -961,6 +984,15 @@ const CourseQuestions = () => {
                                 </div>
                               ))}
                             </div>
+                          </div>
+                        )}
+
+                        {/* Last edit information */}
+                        {question.last_edit && (
+                          <div className="mt-3">
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                              <span className="font-medium">Last reviewer:</span> {question.last_edit}
+                            </p>
                           </div>
                         )}
 
@@ -1085,15 +1117,25 @@ const CourseQuestions = () => {
     return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-500">Not Run</span>;
   };
 
+  // Toggle level selection
+  const toggleLevel = (level: string) => {
+    try {
+      setSelectedLevels(prev => {
+        const newLevels = prev.includes(level)
+          ? prev.filter(l => l !== level)
+          : [...prev, level];
+        console.log(`Level ${level} toggled, new levels:`, newLevels);
+        return newLevels;
+      });
+    } catch (error) {
+      console.error("Error toggling level:", error);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
-      {/* Header */}
-      <motion.header
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-white dark:bg-gray-800 shadow z-10 relative"
-      >
+    <>
+      {/* Header (outside AdminLayout for consistent top bar) */}
+      <div className="bg-white dark:bg-gray-800 shadow z-10 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center mb-4 md:mb-0">
             <button
@@ -1108,7 +1150,6 @@ const CourseQuestions = () => {
               {courseId} Question Bank
             </h1>
           </div>
-
           {/* View mode toggles */}
           <div className="flex space-x-2 rounded-md bg-gray-100 dark:bg-gray-700 p-1 text-sm">
             <motion.button
@@ -1149,149 +1190,175 @@ const CourseQuestions = () => {
             </motion.button>
           </div>
         </div>
-      </motion.header>
+              </div>
+      {/* Main content inside AdminLayout for profile bar */}
+      <AdminLayout>
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Search and Filter Bar */}
+          {/* Only show search/filters if there are questions to filter */}
+          {viewMode !== 'stats' && questions.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 mb-6"
+            >
+              <div className="flex flex-col md:flex-row gap-4">
+                {/* Search Input */}
+                <div className="relative flex-grow">
+                  <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-500" />
+                  <input
+                    type="text"
+                    placeholder="Search questions by text, topic, or code..."
+                    value={searchTerm}
+                    onChange={handleSearchChange}
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Search and Filter Bar */}
-        {/* Only show search/filters if there are questions to filter */}
-        {viewMode !== 'stats' && questions.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 mb-6"
-          >
-            <div className="flex flex-col md:flex-row gap-4">
-              {/* Search Input */}
-              <div className="relative flex-grow">
-                <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-500" />
-                <input
-                  type="text"
-                  placeholder="Search questions by text, topic, or code..."
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+                {/* Filter Toggle Button */}
+                {(allTopics.length > 0 || allTypes.length > 0 || allDifficulties.length > 0) && (
+                    <button
+                      onClick={toggleFilterPanel}
+                      className="flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+                    >
+                      <Filter className="h-5 w-5 mr-2" />
+                      Filters {showFilterPanel ? <ChevronUp className="h-4 w-4 ml-1" /> : <ChevronDown className="h-4 w-4 ml-1" />}
+                    </button>
+                )}
+
+                {/* Reset Button */}
+                {(searchTerm || selectedTopics.length > 0 || selectedTypes.length > 0 || selectedDifficulties.length > 0) && (
+                   <motion.button
+                      initial={{ opacity: 0, x: 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 10 }}
+                      transition={{ duration: 0.2 }}
+                      onClick={resetFilters}
+                      className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+                    >
+                      Reset
+                    </motion.button>
+                )}
               </div>
 
-              {/* Filter Toggle Button */}
-              {(allTopics.length > 0 || allTypes.length > 0 || allDifficulties.length > 0) && (
-                  <button
-                    onClick={toggleFilterPanel}
-                    className="flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+              {/* Filter Panel with Animation */}
+              <AnimatePresence>
+                {showFilterPanel && (
+                  <motion.div
+                    key="filter-panel"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                    onAnimationStart={() => {
+                      console.log('Filter panel animation started');
+                    }}
+                    onAnimationComplete={() => {
+                      console.log('Filter panel animation completed');
+                    }}
                   >
-                    <Filter className="h-5 w-5 mr-2" />
-                    Filters {showFilterPanel ? <ChevronUp className="h-4 w-4 ml-1" /> : <ChevronDown className="h-4 w-4 ml-1" />}
-                  </button>
-              )}
-
-
-              {/* Reset Button */}
-              {(searchTerm || selectedTopics.length > 0 || selectedTypes.length > 0 || selectedDifficulties.length > 0) && (
-                 <motion.button
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={resetFilters}
-                    className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
-                  >
-                    Reset
-                  </motion.button>
-              )}
-            </div>
-
-            {/* Filter Panel with Animation */}
-            <AnimatePresence>
-              {showFilterPanel && (
-                <motion.div
-                  key="filter-panel"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden"
-                  onAnimationStart={() => {
-                    console.log('Filter panel animation started');
-                  }}
-                  onAnimationComplete={() => {
-                    console.log('Filter panel animation completed');
-                  }}
-                >
-                  <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6 p-4 border-t border-gray-200 dark:border-gray-700">
-                    {/* Topic Filters */}
-                    {allTopics.length > 0 && (
-                       <div>
-                        <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Tag className="h-4 w-4 mr-2 text-purple-500" /> Filter by Topic</h3>
-                        <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-2">
-                          {allTopics.map(topic => (
-                            <motion.div
-                              key={topic}
-                              className="flex items-center"
-                              initial={{ opacity: 0, x: -5 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.2 }}
-                            >
-                              <input
-                                type="checkbox"
-                                id={`topic-${topic}`}
-                                checked={selectedTopics.includes(topic)}
-                                onChange={() => toggleTopic(topic)}
-                                className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                              />
-                              <label
-                                htmlFor={`topic-${topic}`}
-                                className="ml-2 text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer truncate flex-1"
-                                title={topic}
+                    <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6 p-4 border-t border-gray-200 dark:border-gray-700">
+                      {/* Topic Filters */}
+                      {allTopics.length > 0 && (
+                         <div>
+                          <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Tag className="h-4 w-4 mr-2 text-purple-500" /> Filter by Topic</h3>
+                          <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-2">
+                            {allTopics.map(topic => (
+                              <motion.div
+                                key={topic}
+                                className="flex items-center"
+                                initial={{ opacity: 0, x: -5 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.2 }}
                               >
-                                {topic}
-                              </label>
-                            </motion.div>
-                          ))}
+                                <input
+                                  type="checkbox"
+                                  id={`topic-${topic}`}
+                                  checked={selectedTopics.includes(topic)}
+                                  onChange={() => toggleTopic(topic)}
+                                  className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                />
+                                <label
+                                  htmlFor={`topic-${topic}`}
+                                  className="ml-2 text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer truncate flex-1"
+                                  title={topic}
+                                >
+                                  {topic}
+                                </label>
+                              </motion.div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-
-                    {/* Type Filters */}
-                    {allTypes.length > 0 && (
-                       <div>
-                        <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Code2 className="h-4 w-4 mr-2 text-green-500" /> Question Types</h3>
-                        <div className="space-y-2">
-                          {allTypes.map(type => (
-                            <motion.div
-                              key={type}
-                              className="flex items-center"
-                              initial={{ opacity: 0, x: -5 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.2 }}
-                            >
-                              <input
-                                type="checkbox"
-                                id={`type-${type}`}
-                                checked={selectedTypes.includes(type)}
-                                onChange={() => toggleType(type)}
-                                className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                              />
-                              <label htmlFor={`type-${type}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
-                                {getTypeIcon(type, 'h-4 w-4 mr-1')}
-                                <span className="ml-1">{getTypeName(type)}</span>
-                              </label>
-                            </motion.div>
-                          ))}
+                      {/* Type Filters */}
+                      {allTypes.length > 0 && (
+                         <div>
+                          <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Code2 className="h-4 w-4 mr-2 text-green-500" /> Question Types</h3>
+                          <div className="space-y-2">
+                            {allTypes.map(type => (
+                              <motion.div
+                                key={type}
+                                className="flex items-center"
+                                initial={{ opacity: 0, x: -5 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  id={`type-${type}`}
+                                  checked={selectedTypes.includes(type)}
+                                  onChange={() => toggleType(type)}
+                                  className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                />
+                                <label htmlFor={`type-${type}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                                  {getTypeIcon(type, 'h-4 w-4 mr-1')}
+                                  <span className="ml-1">{getTypeName(type)}</span>
+                                </label>
+                              </motion.div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    {/* Difficulty Filters */}
-                    {allDifficulties.length > 0 && (
-                       <div>
-                        <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><BarChartIcon className="h-4 w-4 mr-2 text-orange-500" /> Difficulty</h3>
+                      {/* Difficulty Filters */}
+                      {allDifficulties.length > 0 && (
+                         <div>
+                          <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><BarChartIcon className="h-4 w-4 mr-2 text-orange-500" /> Difficulty</h3>
+                          <div className="space-y-2">
+                            {['easy', 'medium', 'hard'].filter(d => allDifficulties.includes(d)).map(difficulty => (
+                              <motion.div
+                                key={difficulty}
+                                className="flex items-center"
+                                initial={{ opacity: 0, x: 5 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  id={`difficulty-${difficulty}`}
+                                  checked={selectedDifficulties.includes(difficulty)}
+                                  onChange={() => toggleDifficulty(difficulty)}
+                                  className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                />
+                                <label htmlFor={`difficulty-${difficulty}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                                  <span className="capitalize">{difficulty}</span>
+                                </label>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Status Filters */}
+                      <div>
+                        <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><CheckCircle className="h-4 w-4 mr-2 text-green-500" /> Status</h3>
                         <div className="space-y-2">
-                          {['easy', 'medium', 'hard'].filter(d => allDifficulties.includes(d)).map(difficulty => (
+                          {['not reviewed', 'verified', 'flagged'].map(status => (
                             <motion.div
-                              key={difficulty}
+                              key={status}
                               className="flex items-center"
                               initial={{ opacity: 0, x: 5 }}
                               animate={{ opacity: 1, x: 0 }}
@@ -1299,174 +1366,149 @@ const CourseQuestions = () => {
                             >
                               <input
                                 type="checkbox"
-                                id={`difficulty-${difficulty}`}
-                                checked={selectedDifficulties.includes(difficulty)}
-                                onChange={() => toggleDifficulty(difficulty)}
+                                id={`status-${status}`}
+                                checked={selectedStatuses.includes(status)}
+                                onChange={() => toggleStatus(status)}
                                 className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                               />
-                              <label htmlFor={`difficulty-${difficulty}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
-                                <span className="capitalize">{difficulty}</span>
+                              <label htmlFor={`status-${status}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                                <span className="capitalize">{getStatusText(status)}</span>
                               </label>
                             </motion.div>
                           ))}
                         </div>
                       </div>
-                    )}
 
-                    {/* Status Filters */}
-                    <div>
-                      <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><CheckCircle className="h-4 w-4 mr-2 text-green-500" /> Status</h3>
-                      <div className="space-y-2">
-                        {['not reviewed', 'verified', 'flagged'].map(status => (
-                          <motion.div
-                            key={status}
-                            className="flex items-center"
-                            initial={{ opacity: 0, x: 5 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <input
-                              type="checkbox"
-                              id={`status-${status}`}
-                              checked={selectedStatuses.includes(status)}
-                              onChange={() => toggleStatus(status)}
-                              className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                            />
-                            <label htmlFor={`status-${status}`} className="ml-2 flex items-center text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
-                              <span className="capitalize">{getStatusText(status)}</span>
-                            </label>
-                          </motion.div>
-                        ))}
-                      </div>
+                      {/* Level Filters */}
+                      {allLevels.length > 0 && (
+                        <div>
+                          <h3 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><BarChartIcon className="h-4 w-4 mr-2 text-blue-500" /> Level</h3>
+                          <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-2">
+                            {allLevels.map(level => (
+                              <motion.div
+                                key={level}
+                                className="flex items-center"
+                                initial={{ opacity: 0, x: 5 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  id={`level-${level}`}
+                                  checked={selectedLevels.includes(level)}
+                                  onChange={() => toggleLevel(level)}
+                                  className="h-4 w-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                />
+                                <label
+                                  htmlFor={`level-${level}`}
+                                  className="ml-2 text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer truncate flex-1"
+                                  title={level}
+                                >
+                                  {level}
+                                </label>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
+
+          {/* Question Count Summary Bar (visible only in List/Topic view if questions exist) */}
+          {viewMode !== 'stats' && questions.length > 0 && (
+               <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 mb-6"
+                >
+                  <div className="flex flex-wrap justify-between items-center">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex-shrink-0 mr-4">
+                      Questions ({filteredQuestions.length} of {questions.length})
+                    </h2>
+
+                    {/* Type breakdown */}
+                    <div className="flex flex-wrap gap-3 mt-2 sm:mt-0">
+                      {allTypes.map(type => {
+                          const count = filteredQuestions.filter(q => q.type === type).length;
+                          if (count === 0) return null; // Only show types that are present in filtered results
+                          return (
+                              <motion.div
+                                  key={type}
+                                  initial={{ opacity: 0, scale: 0.9 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="flex items-center px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300"
+                              >
+                                  {getTypeIcon(type, 'h-4 w-4 mr-1')}
+                                  {count}
+                              </motion.div>
+                          );
+                       })}
                     </div>
                   </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        )}
+          )}
 
-        {/* Question Count Summary Bar (visible only in List/Topic view if questions exist) */}
-        {viewMode !== 'stats' && questions.length > 0 && (
-             <motion.div
+          {/* Add New Question Button (visible only in List/Topic view) */}
+           {viewMode !== 'stats' && (
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 mb-6"
+                transition={{ duration: 0.5, delay: questions.length > 0 ? 0.4 : 0.3 }} // Adjust delay if no questions yet
+                className={`flex justify-end mb-6 ${questions.length === 0 ? 'mt-6' : ''}`} // Add margin if no questions yet
               >
-                <div className="flex flex-wrap justify-between items-center">
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex-shrink-0 mr-4">
-                    Questions ({filteredQuestions.length} of {questions.length})
-                  </h2>
-
-                  {/* Type breakdown */}
-                  <div className="flex flex-wrap gap-3 mt-2 sm:mt-0">
-                    {allTypes.map(type => {
-                        const count = filteredQuestions.filter(q => q.type === type).length;
-                        if (count === 0) return null; // Only show types that are present in filtered results
-                        return (
-                            <motion.div
-                                key={type}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.2 }}
-                                className="flex items-center px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300"
-                            >
-                                {getTypeIcon(type, 'h-4 w-4 mr-1')}
-                                {count}
-                            </motion.div>
-                        );
-                     })}
-                  </div>
-                </div>
+                <motion.button
+                  whileHover={{
+                    scale: 1.05,
+                    boxShadow: "0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.15)"
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleCreateQuestion}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 shadow-lg transition-all duration-300 flex items-center font-medium text-base"
+                >
+                  <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
+                  Add New Question
+                </motion.button>
               </motion.div>
-        )}
+           )}
 
-
-        {/* Add New Question Button (visible only in List/Topic view) */}
-         {viewMode !== 'stats' && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: questions.length > 0 ? 0.4 : 0.3 }} // Adjust delay if no questions yet
-              className={`flex justify-end mb-6 ${questions.length === 0 ? 'mt-6' : ''}`} // Add margin if no questions yet
-            >
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.15)"
-                }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleCreateQuestion}
-                className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 shadow-lg transition-all duration-300 flex items-center font-medium text-base"
+          {viewMode !== 'stats' && (
+            <div className="flex flex-wrap gap-2 justify-end mb-4">
+              <button
+                onClick={handleRunAll}
+                disabled={runLoading || filteredQuestions.length === 0}
+                className="flex items-center px-5 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg shadow hover:from-green-600 hover:to-green-700 font-medium disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
-                Add New Question
-              </motion.button>
-            </motion.div>
-         )}
-
-        {viewMode !== 'stats' && (
-          <div className="flex flex-wrap gap-2 justify-end mb-4">
-            <button
-              onClick={handleRunAll}
-              disabled={runLoading || filteredQuestions.length === 0}
-              className="flex items-center px-5 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg shadow hover:from-green-600 hover:to-green-700 font-medium disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {runLoading ? <Loader2 className="h-5 w-5 mr-2 animate-spin" /> : <Play className="h-5 w-5 mr-2" />}
-              {runLoading ? 'Running...' : 'Run All'}
-            </button>
-            {/* Run Status Filter Buttons */}
-            <div className="flex items-center gap-1 ml-4">
-              <button onClick={() => setRunFilter('all')} className={`px-3 py-1 rounded ${runFilter==='all'?'bg-blue-500 text-white':'bg-gray-200 text-gray-700'}`}>All</button>
-              <button onClick={() => setRunFilter('passed')} className={`px-3 py-1 rounded ${runFilter==='passed'?'bg-green-500 text-white':'bg-gray-200 text-gray-700'}`}>Passed</button>
-              <button onClick={() => setRunFilter('failed')} className={`px-3 py-1 rounded ${runFilter==='failed'?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>Failed</button>
-              <button onClick={() => setRunFilter('partially-failed')} className={`px-3 py-1 rounded ${runFilter==='partially-failed'?'bg-yellow-500 text-white':'bg-gray-200 text-gray-700'}`}>Partial</button>
+                {runLoading ? <Loader2 className="h-5 w-5 mr-2 animate-spin" /> : <Play className="h-5 w-5 mr-2" />}
+                {runLoading ? 'Running...' : 'Run All'}
+              </button>
+              {/* Run Status Filter Buttons */}
+              <div className="flex items-center gap-1 ml-4">
+                <button onClick={() => setRunFilter('all')} className={`px-3 py-1 rounded ${runFilter==='all'?'bg-blue-500 text-white':'bg-gray-200 text-gray-700'}`}>All</button>
+                <button onClick={() => setRunFilter('passed')} className={`px-3 py-1 rounded ${runFilter==='passed'?'bg-green-500 text-white':'bg-gray-200 text-gray-700'}`}>Passed</button>
+                <button onClick={() => setRunFilter('failed')} className={`px-3 py-1 rounded ${runFilter==='failed'?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>Failed</button>
+                <button onClick={() => setRunFilter('partially-failed')} className={`px-3 py-1 rounded ${runFilter==='partially-failed'?'bg-yellow-500 text-white':'bg-gray-200 text-gray-700'}`}>Partial</button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Question List, Topic View, or Stats View Container */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: viewMode === 'stats' ? 0.1 : (questions.length > 0 ? 0.5 : 0.4) }} // Adjust delay based on view and if initial questions exist
-          className={`bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden ${viewMode !== 'stats' ? 'p-0 md:p-0' : 'p-0'}`} // Padding handled by renderUI
-        >
+          {/* Question List, Topic View, or Stats View Container */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: viewMode === 'stats' ? 0.1 : (questions.length > 0 ? 0.5 : 0.4) }} // Adjust delay based on view and if initial questions exist
+            className={`bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden ${viewMode !== 'stats' ? 'p-0 md:p-0' : 'p-0'}`} // Padding handled by renderUI
+          >
           {renderUI()}
-        </motion.div>
+          </motion.div>
       </main>
-
-      {/* Confirm Dialog */}
-      <AnimatePresence>
-        {showDeleteConfirm && (
-          <ConfirmDialog
-            isOpen={showDeleteConfirm}
-            title="Delete Question"
-            message="Are you sure you want to delete this question? This action cannot be undone."
-            confirmText="Delete"
-            onConfirm={confirmDelete}
-            onCancel={() => {
-              setShowDeleteConfirm(false);
-              setQuestionToDelete(null);
-            }}
-            isLoading={isDeleting}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Question Detail View */}
-      <AnimatePresence>
-        {showQuestionDetail && selectedQuestion && (
-          <QuestionDetailView
-            question={selectedQuestion}
-            onClose={() => setShowQuestionDetail(false)}
-            onDelete={handleDeleteQuestion}
-            onStatusChange={handleStatusChange}
-          />
-        )}
-      </AnimatePresence>
-    </div>
+      </AdminLayout>
+    </>
   );
 };
 
@@ -1780,5 +1822,80 @@ const DifficultyByTypeChart = ({ questions }: { questions: Question[] }) => {
    );
 };
 
+// Level by Type Chart
+const LevelByTypeChart = ({ questions }: { questions: Question[] }) => {
+  // Get levels from questions that have level data
+  const questionsWithLevel = questions.filter(q => q.level || q.Level);
+  
+  // If not enough data, show a message
+  if (questionsWithLevel.length === 0) {
+    return <div className="text-center py-10 text-gray-500 dark:text-gray-400">No level data available for comparison.</div>;
+  }
+
+  // Group by type and count levels
+  const typeGroups = {} as Record<string, Record<string, number>>;
+  
+  questionsWithLevel.forEach(q => {
+    const type = getTypeName(q.type);
+    const level = q.level || q.Level || 'Unknown';
+    
+    if (!typeGroups[type]) {
+      typeGroups[type] = {};
+    }
+    
+    if (!typeGroups[type][level]) {
+      typeGroups[type][level] = 0;
+    }
+    
+    typeGroups[type][level]++;
+  });
+
+  // Create data for stacked bar chart
+  const allLevels = Array.from(new Set(questionsWithLevel.map(q => q.level || q.Level))).filter(Boolean) as string[];
+  
+  const data = Object.entries(typeGroups).map(([type, levels]) => {
+    const result: Record<string, any> = { type };
+    allLevels.forEach(level => {
+      result[level] = levels[level] || 0;
+    });
+    return result;
+  });
+
+  return (
+    <div className="h-80 w-full">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={data}
+          margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" opacity={0.5} vertical={false} />
+          <XAxis dataKey="type" />
+          <YAxis label={{ value: 'Question Count', angle: -90, position: 'insideLeft' }} allowDecimals={false} />
+          <Tooltip content={<CustomTooltip />} />
+          <Legend formatter={renderColorfulLegendText} />
+          
+          {allLevels.map((level, index) => (
+            <Bar 
+              key={`level-${level}`} 
+              dataKey={level} 
+              name={`Level: ${level}`} 
+              stackId="a" 
+              fill={`url(#colorLevel-${index % GRADIENT_COLORS.length})`}
+            />
+          ))}
+          
+          <defs>
+            {GRADIENT_COLORS.map((color, index) => (
+              <linearGradient key={`gradLevel-${index}`} id={`colorLevel-${index}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor={color} stopOpacity={0.8}/>
+                <stop offset="95%" stopColor={color} stopOpacity={0.4}/>
+              </linearGradient>
+            ))}
+          </defs>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
 
 export default CourseQuestions;

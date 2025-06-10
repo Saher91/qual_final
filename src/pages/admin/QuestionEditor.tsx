@@ -25,6 +25,8 @@ import rehypeSanitize from 'rehype-sanitize';
 import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../../contexts/AuthContext';
+import AdminLayout from '../../components/AdminLayout';
 
 interface TestCase {
   id?: number;
@@ -45,6 +47,9 @@ interface QuestionData {
   description?: string;
   status?: 'not reviewed' | 'verified' | 'flagged';
   comments?: string;
+  level?: string;
+  modified_by?: string;
+  last_modified?: string;
 }
 
 interface QuestionEditorProps {
@@ -56,6 +61,7 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
 }) => {
   const navigate = useNavigate();
   const { courseId, questionId } = useParams<{ courseId: string, questionId: string }>();
+  const { user } = useAuth();
   
   const [formData, setFormData] = useState<QuestionData>({
     type: 'complete-code',
@@ -68,7 +74,10 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
     language: 'python',
     description: '',
     status: 'not reviewed',
-    comments: ''
+    comments: '',
+    level: '',
+    modified_by: user?.full_name || 'Unknown',
+    last_modified: new Date().toISOString()
   });
   
   const [isSaving, setIsSaving] = useState(false);
@@ -95,7 +104,15 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
     if (initialLoad) {
       setInitialLoad(false);
     }
-  }, [questionId, courseId, initialLoad, isNew]);
+    
+    // Update user information whenever it changes
+    if (user?.full_name) {
+      setFormData(prev => ({
+        ...prev,
+        modified_by: user.full_name
+      }));
+    }
+  }, [questionId, courseId, initialLoad, isNew, user]);
 
   const fetchQuestionData = async (id: string) => {
     try {
@@ -124,7 +141,10 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
         question: data.question || '',
         description: data.description || '',
         status: data.status || 'not reviewed',
-        comments: data.comments || ''
+        comments: data.comments || '',
+        level: data.level || '',
+        modified_by: data.modified_by || 'Unknown',
+        last_modified: data.last_modified || new Date().toISOString()
       });
       
       setIsFlagged(data.status === 'flagged');
@@ -288,36 +308,42 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
         return;
       }
       
-      const url = isNew 
-        ? 'http://localhost:5001/api/admin/question'
-        : `http://localhost:5001/api/admin/question/${formData.id}`;
-        
-      const method = isNew ? 'POST' : 'PUT';
-      
-      // Include status and comments since database now has these columns
-      
-      const dataToSend = {
-        ...formData
+      // Add current user and timestamp
+      const updatedFormData = {
+        ...formData,
+        modified_by: user?.full_name || 'Unknown',
+        last_modified: new Date().toISOString()
       };
       
-      const response = await fetch(url, {
+      // API endpoint and method based on whether this is a new question
+      const endpoint = isNew 
+        ? `http://localhost:5001/api/admin/question/create`
+        : `http://localhost:5001/api/admin/question/${questionId}/update`;
+      
+      const method = isNew ? 'POST' : 'PUT';
+      
+      const response = await fetch(endpoint, {
         method,
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify(dataToSend)
+        body: JSON.stringify(updatedFormData)
       });
       
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || `Failed to ${isNew ? 'create' : 'update'} question`);
+        throw new Error(`Failed to ${isNew ? 'create' : 'update'} question: ${response.status}`);
       }
       
-      toast.success(isNew ? 'Question created successfully' : 'Question updated successfully');
+      const data = await response.json();
+      
+      // Display success message
+      toast.success(`Question ${isNew ? 'created' : 'updated'} successfully`);
+      
+      // Navigate back to course questions page
       navigate(`/admin/courses/${courseId}`);
     } catch (error) {
-      console.error('Error saving question:', error);
-      toast.error(error instanceof Error ? error.message : 'Failed to save question');
+      console.error(`Error ${isNew ? 'creating' : 'updating'} question:`, error);
+      toast.error(`Failed to ${isNew ? 'create' : 'update'} question. Please try again.`);
     } finally {
       setIsSaving(false);
     }
@@ -349,167 +375,245 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-6 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <motion.button
-            whileHover={{ x: -5 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => navigate(`/admin/courses/${courseId}`)}
-            className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          >
-            <ArrowLeft className="h-5 w-5 mr-2" />
-            <span>Back to Questions</span>
-          </motion.button>
+    <AdminLayout>
+      <div className="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center">
+            <button 
+              onClick={() => navigate(`/admin/courses/${courseId}`)}
+              className="mr-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+            >
+              <ArrowLeft className="h-5 w-5 text-gray-500 dark:text-gray-400" />
+            </button>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+              {isNew ? 'Create New Question' : 'Edit Question'}
+            </h1>
+          </div>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2">
             {!isNew && (
               <>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleToggleVerify}
-                  className={`flex items-center px-4 py-2 rounded-md ${
-                    isVerified 
-                      ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
-                      : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
-                  }`}
-                >
-                  <CheckCircle className={`h-4 w-4 mr-2 ${isVerified ? 'fill-green-500' : ''}`} />
-                  {isVerified ? 'Verified' : 'Verify'}
-                </motion.button>
-                
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <button 
                   onClick={handleToggleFlag}
-                  className={`flex items-center px-4 py-2 rounded-md ${
+                  className={`flex items-center px-3 py-2 rounded-md text-sm font-medium ${
                     isFlagged 
-                      ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' 
-                      : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
+                      ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200' 
+                      : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  <Flag className={`h-4 w-4 mr-2 ${isFlagged ? 'fill-red-500' : ''}`} />
+                  <Flag className={`h-4 w-4 mr-1 ${isFlagged ? 'text-red-500' : 'text-gray-500 dark:text-gray-400'}`} />
                   {isFlagged ? 'Flagged' : 'Flag Issue'}
-                </motion.button>
+                </button>
+                
+                <button 
+                  onClick={handleToggleVerify}
+                  className={`flex items-center px-3 py-2 rounded-md text-sm font-medium ${
+                    isVerified 
+                      ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200' 
+                      : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+                  }`}
+                >
+                  <CheckCircle className={`h-4 w-4 mr-1 ${isVerified ? 'text-green-500' : 'text-gray-500 dark:text-gray-400'}`} />
+                  {isVerified ? 'Verified' : 'Verify'}
+                </button>
               </>
             )}
-            
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleSubmit}
-              disabled={isSaving}
-              className="flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow transition-colors"
-            >
-              {isSaving ? (
-                <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <Save className="h-4 w-4 mr-2" />
-              )}
-              {isSaving ? 'Saving...' : 'Save Question'}
-            </motion.button>
           </div>
         </div>
         
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg overflow-hidden">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-750">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30 mr-3">
-                {getTypeIcon(formData.type)}
-              </div>
-              <span>{isNew ? 'Create New Question' : 'Edit Question'}</span>
-            </h2>
+        {/* Last modified info */}
+        {!isNew && formData.modified_by && formData.last_modified && (
+          <div className="mb-6 text-sm text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/30 rounded-md p-2">
+            <p>Last modified by: <span className="font-medium">{formData.modified_by}</span></p>
+            <p>Last modified: <span className="font-medium">
+              {new Date(formData.last_modified).toLocaleString()}
+            </span></p>
           </div>
-          
-          <form onSubmit={handleSubmit} className="p-6 space-y-6">
-            <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
-              <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Basic Information</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        )}
+        
+        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+          <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Basic Information</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="mb-4">
+                <label htmlFor="type" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Question Type*
+                </label>
+                <select
+                  id="type"
+                  name="type"
+                  value={formData.type}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="complete-code">Complete Code</option>
+                  <option value="debug">Debug & Correct</option>
+                  <option value="trace">Trace & Find Output</option>
+                  <option value="mcq">Multiple Choice</option>
+                </select>
+              </div>
+              
+              {(formData.type === 'complete-code' || formData.type === 'debug' || formData.type === 'trace') && (
                 <div className="mb-4">
-                  <label htmlFor="type" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Question Type*
+                  <label htmlFor="language" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Programming Language
                   </label>
                   <select
-                    id="type"
-                    name="type"
-                    value={formData.type}
+                    id="language"
+                    name="language"
+                    value={formData.language || 'python'}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   >
-                    <option value="complete-code">Complete Code</option>
-                    <option value="debug">Debug & Correct</option>
-                    <option value="trace">Trace & Find Output</option>
-                    <option value="mcq">Multiple Choice</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="javascript">JavaScript</option>
                   </select>
                 </div>
-                
-                {(formData.type === 'complete-code' || formData.type === 'debug' || formData.type === 'trace') && (
-                  <div className="mb-4">
-                    <label htmlFor="language" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Programming Language
-                    </label>
-                    <select
-                      id="language"
-                      name="language"
-                      value={formData.language || 'python'}
-                      onChange={handleChange}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                    >
-                      <option value="python">Python</option>
-                      <option value="java">Java</option>
-                      <option value="cpp">C++</option>
-                      <option value="javascript">JavaScript</option>
-                    </select>
-                  </div>
-                )}
-              </div>
-              
-              <div className="mb-4">
-                <label htmlFor="topic" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Topic*
-                </label>
-                <input
-                  type="text"
-                  id="topic"
-                  name="topic"
-                  value={formData.topic}
-                  onChange={handleChange}
-                  placeholder="e.g., Computing with Strings v3, Variables, Functions"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                  required
-                />
-              </div>
-              
-              <div className="mb-4">
-                <label htmlFor="description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Short Description <span className="text-xs text-gray-500">(Used for question listings)</span>
-                </label>
-                <input
-                  type="text"
-                  id="description"
-                  name="description"
-                  value={formData.description || ''}
-                  onChange={handleChange}
-                  placeholder="Brief description of the question..."
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                />
-              </div>
+              )}
             </div>
+            
+            <div className="mb-4">
+              <label htmlFor="topic" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Topic*
+              </label>
+              <input
+                type="text"
+                id="topic"
+                name="topic"
+                value={formData.topic}
+                onChange={handleChange}
+                placeholder="e.g., Computing with Strings v3, Variables, Functions"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                required
+              />
+            </div>
+            
+            <div className="mb-4">
+              <label htmlFor="level" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Level
+              </label>
+              <input
+                type="text"
+                id="level"
+                name="level"
+                value={formData.level || ''}
+                onChange={handleChange}
+                placeholder="e.g., 1, 2, 3"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+            
+            <div className="mb-4">
+              <label htmlFor="description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Short Description <span className="text-xs text-gray-500">(Used for question listings)</span>
+              </label>
+              <input
+                type="text"
+                id="description"
+                name="description"
+                value={formData.description || ''}
+                onChange={handleChange}
+                placeholder="Brief description of the question..."
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+          </div>
 
-            <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
-              <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Question Content</h3>
-              <div className="mb-4">
-                <div className="flex justify-between items-center mb-2">
-                  <label htmlFor="question" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Question Text* <span className="text-xs text-gray-500">(Supports Markdown)</span>
-                  </label>
+          <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Question Content</h3>
+            <div className="mb-4">
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="question" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Question Text* <span className="text-xs text-gray-500">(Supports Markdown)</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setPreviewMarkdown(!previewMarkdown)}
+                  className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center"
+                >
+                  {previewMarkdown ? (
+                    <>
+                      <ChevronUp className="h-4 w-4 mr-1" />
+                      Hide Preview
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="h-4 w-4 mr-1" />
+                      Show Preview
+                    </>
+                  )}
+                </button>
+              </div>
+              <textarea
+                id="question"
+                name="question"
+                value={formData.question}
+                onChange={handleChange}
+                rows={4}
+                placeholder="Enter the question description here..."
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                required
+              />
+              
+              <AnimatePresence>
+                {previewMarkdown && formData.question && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="mt-3 border-t border-gray-200 dark:border-gray-700 pt-3 overflow-hidden"
+                  >
+                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Preview:</p>
+                    <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
+                      <ReactMarkdown
+                        rehypePlugins={[rehypeSanitize, rehypeRaw]}
+                        remarkPlugins={[remarkGfm]}
+                      >
+                        {formData.question}
+                      </ReactMarkdown>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+          
+          <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Solution & Implementation</h3>
+            <div className="mb-4">
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="solution" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Solution/Answer <span className="text-xs text-gray-500">(Supports Markdown)</span>
+                </label>
+                <div className="flex items-center space-x-2">
+                  {(formData.type === 'complete-code' || formData.type === 'debug') && (
+                    <button
+                      type="button"
+                      onClick={handleCompileSolution}
+                      disabled={isCompiling || !formData.solution}
+                      className={`text-sm flex items-center px-3 py-1 rounded ${
+                        isCompiling 
+                          ? 'bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400' 
+                          : 'bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/30 dark:text-green-400'
+                      }`}
+                    >
+                      {isCompiling ? (
+                        <RefreshCw className="h-4 w-4 mr-1 animate-spin" />
+                      ) : (
+                        <Terminal className="h-4 w-4 mr-1" />
+                      )}
+                      {isCompiling ? 'Compiling...' : 'Test Solution'}
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => setPreviewMarkdown(!previewMarkdown)}
+                    onClick={() => setPreviewSolution(!previewSolution)}
                     className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center"
                   >
-                    {previewMarkdown ? (
+                    {previewSolution ? (
                       <>
                         <ChevronUp className="h-4 w-4 mr-1" />
                         Hide Preview
@@ -522,309 +626,221 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
                     )}
                   </button>
                 </div>
-                <textarea
-                  id="question"
-                  name="question"
-                  value={formData.question}
-                  onChange={handleChange}
-                  rows={4}
-                  placeholder="Enter the question description here..."
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                  required
-                />
-                
-                <AnimatePresence>
-                  {previewMarkdown && formData.question && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="mt-3 border-t border-gray-200 dark:border-gray-700 pt-3 overflow-hidden"
-                    >
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Preview:</p>
-                      <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
-                        <ReactMarkdown
-                          rehypePlugins={[rehypeSanitize, rehypeRaw]}
-                          remarkPlugins={[remarkGfm]}
-                        >
-                          {formData.question}
-                        </ReactMarkdown>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
-            </div>
-            
-            <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
-              <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Solution & Implementation</h3>
-              <div className="mb-4">
-                <div className="flex justify-between items-center mb-2">
-                  <label htmlFor="solution" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Solution/Answer <span className="text-xs text-gray-500">(Supports Markdown)</span>
-                  </label>
-                  <div className="flex items-center space-x-2">
-                    {(formData.type === 'complete-code' || formData.type === 'debug') && (
-                      <button
-                        type="button"
-                        onClick={handleCompileSolution}
-                        disabled={isCompiling || !formData.solution}
-                        className={`text-sm flex items-center px-3 py-1 rounded ${
-                          isCompiling 
-                            ? 'bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400' 
-                            : 'bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/30 dark:text-green-400'
-                        }`}
+              <textarea
+                id="solution"
+                name="solution"
+                value={formData.solution || ''}
+                onChange={handleChange}
+                rows={6}
+                placeholder="Enter the solution or expected answer..."
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono"
+              />
+              
+              <AnimatePresence>
+                {previewSolution && formData.solution && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="mt-3 border-t border-gray-200 dark:border-gray-700 pt-3 overflow-hidden"
+                  >
+                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Preview:</p>
+                    <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
+                      <ReactMarkdown
+                        rehypePlugins={[rehypeSanitize, rehypeRaw]}
+                        remarkPlugins={[remarkGfm]}
                       >
-                        {isCompiling ? (
-                          <RefreshCw className="h-4 w-4 mr-1 animate-spin" />
-                        ) : (
-                          <Terminal className="h-4 w-4 mr-1" />
-                        )}
-                        {isCompiling ? 'Compiling...' : 'Test Solution'}
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setPreviewSolution(!previewSolution)}
-                      className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center"
-                    >
-                      {previewSolution ? (
-                        <>
-                          <ChevronUp className="h-4 w-4 mr-1" />
-                          Hide Preview
-                        </>
-                      ) : (
-                        <>
-                          <ChevronDown className="h-4 w-4 mr-1" />
-                          Show Preview
-                        </>
-                      )}
-                    </button>
+                        {formData.solution}
+                      </ReactMarkdown>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              
+              <AnimatePresence>
+                {compileResult && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="mt-4 border rounded-md overflow-hidden"
+                  >
+                    <div className="bg-gray-100 dark:bg-gray-700 border-b px-4 py-2 text-sm font-medium">
+                      Compilation Results
+                    </div>
+                    <pre className="p-4 bg-black text-green-400 font-mono text-sm overflow-x-auto max-h-60">
+                      {compileResult}
+                    </pre>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          
+            {(formData.type === 'complete-code' || formData.type === 'debug' || formData.type === 'trace') && (
+              <div className="mb-4 mt-6">
+                <label htmlFor="code" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  {formData.type === 'debug' ? 'Buggy Code' : formData.type === 'trace' ? 'Code to Trace' : 'Starter Code'}
+                </label>
+                <div className="relative">
+                  <textarea
+                    id="code"
+                    name="code"
+                    value={formData.code || ''}
+                    onChange={handleChange}
+                    rows={8}
+                    placeholder={`Enter ${formData.type === 'debug' ? 'buggy code' : formData.type === 'trace' ? 'code to trace' : 'starter code'}...`}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono"
+                  />
+                  <div className="absolute right-2 top-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                      {formData.language || 'python'}
+                    </span>
                   </div>
                 </div>
-                <textarea
-                  id="solution"
-                  name="solution"
-                  value={formData.solution || ''}
-                  onChange={handleChange}
-                  rows={6}
-                  placeholder="Enter the solution or expected answer..."
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono"
-                />
-                
-                <AnimatePresence>
-                  {previewSolution && formData.solution && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="mt-3 border-t border-gray-200 dark:border-gray-700 pt-3 overflow-hidden"
-                    >
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Preview:</p>
-                      <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
-                        <ReactMarkdown
-                          rehypePlugins={[rehypeSanitize, rehypeRaw]}
-                          remarkPlugins={[remarkGfm]}
-                        >
-                          {formData.solution}
-                        </ReactMarkdown>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                
-                <AnimatePresence>
-                  {compileResult && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="mt-4 border rounded-md overflow-hidden"
-                    >
-                      <div className="bg-gray-100 dark:bg-gray-700 border-b px-4 py-2 text-sm font-medium">
-                        Compilation Results
-                      </div>
-                      <pre className="p-4 bg-black text-green-400 font-mono text-sm overflow-x-auto max-h-60">
-                        {compileResult}
-                      </pre>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
-            
-              {(formData.type === 'complete-code' || formData.type === 'debug' || formData.type === 'trace') && (
-                <div className="mb-4 mt-6">
-                  <label htmlFor="code" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    {formData.type === 'debug' ? 'Buggy Code' : formData.type === 'trace' ? 'Code to Trace' : 'Starter Code'}
-                  </label>
-                  <div className="relative">
-                    <textarea
-                      id="code"
-                      name="code"
-                      value={formData.code || ''}
-                      onChange={handleChange}
-                      rows={8}
-                      placeholder={`Enter ${formData.type === 'debug' ? 'buggy code' : formData.type === 'trace' ? 'code to trace' : 'starter code'}...`}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono"
-                    />
-                    <div className="absolute right-2 top-2">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
-                        {formData.language || 'python'}
-                      </span>
-                    </div>
-                  </div>
+            )}
+          </div>
+          
+          {(formData.type === 'complete-code' || formData.type === 'debug') && (
+            <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
+              <div className="flex justify-between items-center mb-3">
+                <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                  {getTestCaseLabel(formData.type)}
+                </h3>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  onClick={handleAddTestCase}
+                  className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center"
+                >
+                  <Plus className="h-4 w-4 mr-1" />
+                  Add Test Case
+                </motion.button>
+              </div>
+              
+              {testCaseError && (
+                <div className="mb-3 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-400 flex items-start">
+                  <AlertCircle className="h-5 w-5 mr-2 flex-shrink-0 mt-0.5" />
+                  <span>{testCaseError}</span>
                 </div>
               )}
-            </div>
-            
-            {(formData.type === 'complete-code' || formData.type === 'debug') && (
-              <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
-                <div className="flex justify-between items-center mb-3">
-                  <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300">
-                    {getTestCaseLabel(formData.type)}
-                  </h3>
+              
+              {formData.test_cases && formData.test_cases.length > 0 ? (
+                <div className="space-y-4">
+                  {formData.test_cases.map((testCase, index) => (
+                    <motion.div 
+                      key={index}
+                      initial={initialLoad ? {} : { opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg relative"
+                    >
+                      <div className="absolute top-2 right-2">
+                        <motion.button
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.9 }}
+                          type="button"
+                          onClick={() => handleRemoveTestCase(index)}
+                          className="text-gray-400 hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
+                        >
+                          <Trash className="h-4 w-4" />
+                        </motion.button>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor={`input-${index}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Input
+                          </label>
+                          <textarea
+                            id={`input-${index}`}
+                            value={testCase.input}
+                            onChange={(e) => handleTestCaseChange(index, 'input', e.target.value)}
+                            rows={3}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
+                            placeholder="Input for test case..."
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor={`output-${index}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            Expected Output
+                          </label>
+                          <textarea
+                            id={`output-${index}`}
+                            value={testCase.expected_output}
+                            onChange={(e) => handleTestCaseChange(index, 'expected_output', e.target.value)}
+                            rows={3}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
+                            placeholder="Expected output..."
+                          />
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                  <p className="text-gray-500 dark:text-gray-400 mb-3">No test cases added yet</p>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     type="button"
                     onClick={handleAddTestCase}
-                    className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center"
+                    className="px-4 py-2 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 rounded-md hover:bg-blue-200 dark:hover:bg-blue-800/30 inline-flex items-center"
                   >
-                    <Plus className="h-4 w-4 mr-1" />
-                    Add Test Case
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add First Test Case
                   </motion.button>
                 </div>
-                
-                {testCaseError && (
-                  <div className="mb-3 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-400 flex items-start">
-                    <AlertCircle className="h-5 w-5 mr-2 flex-shrink-0 mt-0.5" />
-                    <span>{testCaseError}</span>
-                  </div>
-                )}
-                
-                {formData.test_cases && formData.test_cases.length > 0 ? (
-                  <div className="space-y-4">
-                    {formData.test_cases.map((testCase, index) => (
-                      <motion.div 
-                        key={index}
-                        initial={initialLoad ? {} : { opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg relative"
-                      >
-                        <div className="absolute top-2 right-2">
-                          <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
-                            type="button"
-                            onClick={() => handleRemoveTestCase(index)}
-                            className="text-gray-400 hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
-                          >
-                            <Trash className="h-4 w-4" />
-                          </motion.button>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <label htmlFor={`input-${index}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                              Input
-                            </label>
-                            <textarea
-                              id={`input-${index}`}
-                              value={testCase.input}
-                              onChange={(e) => handleTestCaseChange(index, 'input', e.target.value)}
-                              rows={3}
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
-                              placeholder="Input for test case..."
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor={`output-${index}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                              Expected Output
-                            </label>
-                            <textarea
-                              id={`output-${index}`}
-                              value={testCase.expected_output}
-                              onChange={(e) => handleTestCaseChange(index, 'expected_output', e.target.value)}
-                              rows={3}
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
-                              placeholder="Expected output..."
-                            />
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
-                    <p className="text-gray-500 dark:text-gray-400 mb-3">No test cases added yet</p>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      type="button"
-                      onClick={handleAddTestCase}
-                      className="px-4 py-2 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 rounded-md hover:bg-blue-200 dark:hover:bg-blue-800/30 inline-flex items-center"
-                    >
-                      <Plus className="h-4 w-4 mr-2" />
-                      Add First Test Case
-                    </motion.button>
-                  </div>
-                )}
-              </div>
-            )}
-            
-            <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
-              <div className="flex items-center mb-4">
-                <MessageSquare className="h-4 w-4 mr-2 text-gray-500 dark:text-gray-400" />
-                <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300">
-                  Comments/Notes <span className="text-xs text-gray-500">(Internal use only)</span>
-                </h3>
-              </div>
-              <textarea
-                id="comments"
-                name="comments"
-                value={formData.comments || ''}
-                onChange={handleChange}
-                rows={4}
-                placeholder="Add any comments, notes, or feedback about this question..."
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              )}
             </div>
-            
-            <div className="flex justify-end space-x-3 border-t border-gray-200 dark:border-gray-700 pt-6">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="button"
-                onClick={() => navigate(`/admin/courses/${courseId}`)}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 shadow-sm transition-colors"
-              >
-                Cancel
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={isSaving}
-                className={`px-5 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 transition-colors flex items-center ${
-                  isSaving ? 'opacity-75 cursor-not-allowed' : ''
-                }`}
-              >
-                {isSaving ? (
+          )}
+          
+          <div className="bg-gray-50 dark:bg-gray-750 p-4 rounded-lg mb-6">
+            <div className="flex items-center mb-4">
+              <MessageSquare className="h-4 w-4 mr-2 text-gray-500 dark:text-gray-400" />
+              <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                Comments/Notes <span className="text-xs text-gray-500">(Internal use only)</span>
+              </h3>
+            </div>
+            <textarea
+              id="comments"
+              name="comments"
+              value={formData.comments || ''}
+              onChange={handleChange}
+              rows={4}
+              placeholder="Add any comments, notes, or feedback about this question..."
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          
+          <div className="mt-8 flex justify-end">
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={isSaving}
+              className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50"
+            >
+              {isSaving ? (
+                <>
                   <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-                ) : (
+                  Saving...
+                </>
+              ) : (
+                <>
                   <Save className="h-4 w-4 mr-2" />
-                )}
-                {isSaving ? 'Saving...' : 'Save Question'}
-              </motion.button>
-            </div>
-          </form>
-        </div>
+                  {isNew ? 'Create Question' : 'Save Changes'}
+                </>
+              )}
+            </button>
+          </div>
+        </form>
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

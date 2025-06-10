@@ -11,6 +11,7 @@ interface MarkdownRendererProps {
   fontSize?: 'normal' | 'large' | 'xl';
   isQuestion?: boolean;
   isCodeBlock?: boolean;
+  allowCopy?: boolean;
 }
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ 
@@ -19,7 +20,8 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   className = '',
   fontSize = 'normal',
   isQuestion = false,
-  isCodeBlock = false
+  isCodeBlock = false,
+  allowCopy = false
 }) => {
   // Determine font size classes based on the fontSize prop
   const fontSizeClass = React.useMemo(() => {
@@ -36,20 +38,27 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
     
     let processed = content;
     
+    // Ensure line breaks are preserved
+    processed = processed.replace(/\n/g, '  \n');
+    
     // Replace escaped asterisks with actual asterisks for emphasis
     processed = processed.replace(/\\\*/g, '*');
     
     // Process special formatting in problem descriptions
-    if (isQuestion) {
-      // Convert **text** format to markdown bold
+    if (isQuestion || true) { // Always apply these improvements
+      // Convert **text** format to markdown bold (if not already formatted)
       processed = processed.replace(/\*\*(.*?)\*\*/g, '**$1**');
       
-      // Process specially formatted sections like Input Format, Output Format
-      processed = processed.replace(/\*\*(Input Format|Output Format|Constraints|Example)\*\*:/g, '### $1:');
-      
-      // Process sections like **Debug: Wrong Eval**
+      // Process specially formatted sections
+      processed = processed.replace(/\*\*(Input Format|Output Format|Constraints|Example|Input|Output)\*\*:/g, '### $1:');
       processed = processed.replace(/\*\*(Debug|Buggy Code|Input Format|Output Format|Example)\*\*:/g, '### $1:');
       processed = processed.replace(/\*\*(Debug|Buggy Code|Input Format|Output Format|Example)\*\*([^:])/g, '### $1:$2');
+      
+      // Format - Input: and - Output: lines better
+      processed = processed.replace(/- (Input|Output):/g, '**$1**:');
+      
+      // Improve output formatting (often uses ->)
+      processed = processed.replace(/->/g, '→');
     }
     
     // Add proper language tag to code blocks without one
@@ -60,9 +69,6 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
     // Fix bullet points that might be missing spaces
     processed = processed.replace(/^\*(?!\s)/gm, '* ');
     processed = processed.replace(/^-(?!\s)/gm, '- ');
-    
-    // Format properly code examples in problems that use - Input and - Output
-    processed = processed.replace(/- (Input|Output):/g, '**$1**:');
     
     // Fix indentation in code blocks
     processed = processed.replace(/```([\w]*)\n(.*?)```/gs, (match, lang, code) => {
@@ -100,70 +106,78 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                 style={document.documentElement.classList.contains('dark') ? vscDarkPlus : vs}
                 language={lang}
                 PreTag="div"
-                className="rounded-md"
+                className="rounded-md my-4 whitespace-pre-wrap break-words"
                 customStyle={{
                   margin: '1em 0',
-                  padding: '1em',
+                  padding: '1.25em',
                   fontSize: fontSize === 'normal' ? '1rem' : fontSize === 'large' ? '1.125rem' : '1.25rem',
                   backgroundColor: document.documentElement.classList.contains('dark') 
                     ? '#1E1E1E' 
-                    : '#F8F8F8'
+                    : '#F8F8F8',
+                  lineHeight: 1.6,
+                  boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)',
+                  border: document.documentElement.classList.contains('dark') 
+                    ? '1px solid #333'
+                    : '1px solid #e5e7eb',
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
                 }}
+                showLineNumbers={true}
+                wrapLines={true}
                 {...props}
               >
                 {String(children).replace(/\n$/, '')}
               </SyntaxHighlighter>
             ) : (
-              <code className={`${className} bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5 ${fontSizeClass}`} {...props}>
+              <code className={`${className} bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5 ${fontSizeClass}`} {...props}>
                 {children}
               </code>
             );
           },
+          h1({node, ...props}) {
+            return <h1 className={`text-2xl font-bold my-4 ${isQuestion ? 'text-blue-700 dark:text-blue-300' : ''}`} {...props} />
+          },
+          h2({node, ...props}) {
+            return <h2 className={`text-xl font-bold my-3 ${isQuestion ? 'text-blue-600 dark:text-blue-400' : ''}`} {...props} />
+          },
+          h3({node, ...props}) {
+            return <h3 className={`text-lg font-bold my-3 ${isQuestion ? 'text-purple-600 dark:text-purple-400 border-b pb-1.5 border-purple-200 dark:border-purple-800' : ''}`} {...props} />
+          },
+          p({node, ...props}) {
+            return <p className={`my-2 leading-relaxed whitespace-pre-line`} {...props} />
+          },
+          ul({node, ...props}) {
+            return <ul className="list-disc list-inside pl-2 my-2 space-y-1" {...props} />
+          },
+          ol({node, ...props}) {
+            return <ol className="list-decimal list-inside pl-2 my-2 space-y-1" {...props} />
+          },
+          li({node, ...props}) {
+            return <li className="my-1" {...props} />
+          },
+          strong({node, ...props}) {
+            return <strong className={`font-bold ${isQuestion ? 'text-purple-700 dark:text-purple-400' : ''}`} {...props} />
+          },
+          em({node, ...props}) {
+            return <em className="italic text-gray-700 dark:text-gray-300" {...props} />
+          },
+          blockquote({node, ...props}) {
+            return <blockquote className="border-l-4 border-gray-300 dark:border-gray-600 pl-4 py-2 my-4 text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 rounded-r-md" {...props} />
+          },
+          pre({node, ...props}) {
+            return <pre className="my-4 overflow-auto" {...props} />
+          },
           table({node, ...props}) {
-            return (
-              <div className="overflow-x-auto">
-                <table className={`min-w-full border-collapse border border-gray-300 dark:border-gray-700 ${fontSizeClass}`} {...props} />
-              </div>
-            )
+            return <div className="overflow-x-auto my-4"><table className="min-w-full divide-y divide-gray-300 dark:divide-gray-700" {...props} /></div>
           },
           thead({node, ...props}) {
             return <thead className="bg-gray-100 dark:bg-gray-800" {...props} />
           },
-          tr({node, ...props}) {
-            return <tr className="border-b border-gray-300 dark:border-gray-700" {...props} />
-          },
           th({node, ...props}) {
-            return <th className={`px-4 py-2 text-left font-medium ${fontSizeClass}`} {...props} />
+            return <th className="px-3 py-2 text-left text-sm font-semibold text-gray-900 dark:text-gray-100" {...props} />
           },
           td({node, ...props}) {
-            return <td className={`px-4 py-2 ${fontSizeClass}`} {...props} />
-          },
-          p({node, ...props}) {
-            return <p className={`mb-4 ${fontSizeClass}`} {...props} />
-          },
-          h1({node, ...props}) {
-            return <h1 className={`text-2xl font-bold mb-4 ${isQuestion ? 'text-blue-700 dark:text-blue-300' : ''}`} {...props} />
-          },
-          h2({node, ...props}) {
-            return <h2 className={`text-xl font-bold mb-3 ${isQuestion ? 'text-blue-600 dark:text-blue-400' : ''}`} {...props} />
-          },
-          h3({node, ...props}) {
-            return <h3 className={`text-lg font-bold mb-2 ${isQuestion ? 'text-purple-600 dark:text-purple-400 border-b pb-1 border-purple-200 dark:border-purple-800' : ''}`} {...props} />
-          },
-          ul({node, ...props}) {
-            return <ul className={`list-disc pl-6 mb-4 ${fontSizeClass}`} {...props} />
-          },
-          ol({node, ...props}) {
-            return <ol className={`list-decimal pl-6 mb-4 ${fontSizeClass}`} {...props} />
-          },
-          li({node, ...props}) {
-            return <li className={`mb-2 ${fontSizeClass}`} {...props} />
-          },
-          blockquote({node, ...props}) {
-            return <blockquote className={`pl-4 border-l-4 border-gray-300 dark:border-gray-700 italic ${fontSizeClass}`} {...props} />
-          },
-          strong({node, ...props}) {
-            return <strong className={`font-bold ${isQuestion ? 'text-purple-700 dark:text-purple-400' : ''}`} {...props} />
+            return <td className="px-3 py-2 text-sm text-gray-700 dark:text-gray-300 border-t border-gray-200 dark:border-gray-800" {...props} />
           }
         }}
       >

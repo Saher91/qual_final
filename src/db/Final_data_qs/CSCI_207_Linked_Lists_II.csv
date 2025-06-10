@@ -1,0 +1,145 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Linked Lists II,DLL Circular LL Data class Node class,Medium,Complete Code,"Write a C++ program that defines a doubly linked list node class with an integer value, reads N integers, creates a doubly linked list, and prints the values forward.
+
+Input Format:
+- First line: integer N (1 <= N <= 100)
+- Second line: N space-separated integers.
+
+Output Format: N space-separated integers.
+Constraints: 1 <= N <= 100, -1000 <= integers <= 1000
+Example:
+Input:
+3
+1 2 3
+Output:
+1 2 3","#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* prev;
+    Node(int d) : data(d), next(nullptr), prev(nullptr) {}
+};
+
+int main() {
+    int N, value;
+    cin >> N;
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    for (int i = 0; i < N; i++) {
+        cin >> value;
+        Node* newNode = new Node(value);
+        if (!head) {
+            head = tail = newNode;
+        } else {
+            tail->next = newNode;
+            newNode->prev = tail;
+            tail = newNode;
+        }
+    }
+    Node* current = head;
+    while (current) {
+        cout << current->data << "" "";
+        current = current->next;
+    }
+    cout << endl;
+    // Free memory (omitted for brevity)
+    return 0;
+}","Input: 3
+1 2 3 → Output: 1 2 3","Input: 2
+5 10 → Output: 5 10","Input: 1
+7 → Output: 7","Input: 4
+-1 0 2 3 → Output: -1 0 2 3"
+CSCI 207,C++,Linked Lists II,DLL Circular LL Data class Node class,Hard,Debug and Correct,"The following C++ code creates a circular linked list but has an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    int N, value;
+    cin >> N;
+    Node* head = nullptr;
+    Node* last = nullptr;
+    for (int i = 0; i < N; i++) {
+        cin >> value;
+        Node* newNode = new Node(value);
+        if (!head) {
+            head = newNode;
+            last = newNode;
+        } else {
+            last->next = newNode;
+            last = newNode;
+        }
+        last->next = head  // Error: missing semicolon
+    }
+    Node* current = head;
+    for (int i = 0; i < N; i++) {
+        cout << current->data << "" "";
+        current = current->next;
+    }
+    cout << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    int N, value;
+    cin >> N;
+    Node* head = nullptr;
+    Node* last = nullptr;
+    for (int i = 0; i < N; i++) {
+        cin >> value;
+        Node* newNode = new Node(value);
+        if (!head) {
+            head = newNode;
+            last = newNode;
+        } else {
+            last->next = newNode;
+            last = newNode;
+        }
+        last->next = head;  // Corrected: added semicolon
+    }
+    Node* current = head;
+    for (int i = 0; i < N; i++) {
+        cout << current->data << "" "";
+        current = current->next;
+    }
+    cout << endl;
+    // Free memory (omitted for brevity)
+    return 0;
+}","Input: 3
+1 2 3 → Output: 1 2 3","Input: 2
+10 20 → Output: 10 20","Input: 1
+5 → Output: 5","Input: 4
+4 3 2 1 → Output: 4 3 2 1"
+CSCI 207,C++,Linked Lists II,DLL Circular LL Data class Node class,Easy,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* prev;
+    Node(int d) : data(d), next(nullptr), prev(nullptr) {}
+};
+int main() {
+    Node* n1 = new Node(10);
+    Node* n2 = new Node(20);
+    n1->next = n2;
+    n2->prev = n1;
+    cout << n1->data << "" "" << n1->next->data << endl;
+    return 0;
+}",10 20,None,None,None,None

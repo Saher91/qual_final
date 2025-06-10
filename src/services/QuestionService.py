@@ -6,7 +6,7 @@ import sys
 
 # Add parent directory to path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from config.db_config import DB_CONFIG, SQL_CONFIG
+from config.db_config import DB_CONFIG
 
 @dataclass
 class Question:
@@ -23,6 +23,8 @@ class Question:
     test_case_3: Optional[str] = None
     test_case_4: Optional[str] = None
     status: Optional[str] = None
+    level: Optional[str] = None
+    time: Optional[int] = 2  # Default to 2 minutes
 
 class QuestionService:
     def __init__(self, db_path: str = None):
@@ -111,7 +113,10 @@ class QuestionService:
                     test_case_1=row.get('test_case_1'),
                     test_case_2=row.get('test_case_2'),
                     test_case_3=row.get('test_case_3'),
-                    test_case_4=row.get('test_case_4')
+                    test_case_4=row.get('test_case_4'),
+                    status=row.get('status'),
+                    level=row.get('level'),
+                    time=row.get('time', 2)  # Get time from database with default of 2
                 )
                 for row in rows
             ]
@@ -155,7 +160,10 @@ class QuestionService:
                         test_case_1=row.get('test_case_1'),
                         test_case_2=row.get('test_case_2'),
                         test_case_3=row.get('test_case_3'),
-                        test_case_4=row.get('test_case_4')
+                        test_case_4=row.get('test_case_4'),
+                        status=row.get('status'),
+                        level=row.get('level'),
+                        time=row.get('time', 2)  # Get time from database with default of 2
                     )
                     for row in rows
                 ]
@@ -196,7 +204,10 @@ class QuestionService:
                         test_case_1=row.get('test_case_1'),
                         test_case_2=row.get('test_case_2'),
                         test_case_3=row.get('test_case_3'),
-                        test_case_4=row.get('test_case_4')
+                        test_case_4=row.get('test_case_4'),
+                        status=row.get('status'),
+                        level=row.get('level'),
+                        time=row.get('time', 2)  # Get time from database with default of 2
                     )
                     for row in rows
                 ]
@@ -237,7 +248,9 @@ class QuestionService:
                     test_case_2=row.get('test_case_2'),
                     test_case_3=row.get('test_case_3'),
                     test_case_4=row.get('test_case_4'),
-                    status=row.get('status')
+                    status=row.get('status'),
+                    level=row.get('level'),
+                    time=row.get('time', 2)  # Get time from database with default of 2
                 )
                 for row in rows
             ]
@@ -279,7 +292,9 @@ class QuestionService:
                             test_case_2=row.get('test_case_2'),
                             test_case_3=row.get('test_case_3'),
                             test_case_4=row.get('test_case_4'),
-                            status=row.get('status')
+                            status=row.get('status'),
+                            level=row.get('level'),
+                            time=row.get('time', 2)  # Get time from database with default of 2
                         )
                         for row in rows
                     ]
@@ -319,7 +334,10 @@ class QuestionService:
                     test_case_1=row.get('test_case_1'),
                     test_case_2=row.get('test_case_2'),
                     test_case_3=row.get('test_case_3'),
-                    test_case_4=row.get('test_case_4')
+                    test_case_4=row.get('test_case_4'),
+                    status=row.get('status'),
+                    level=row.get('level'),
+                    time=row.get('time', 2)  # Get time from database with default of 2
                 )
                 for row in rows
             ]
@@ -364,7 +382,10 @@ class QuestionService:
                 test_case_1=row.get('test_case_1'),
                 test_case_2=row.get('test_case_2'),
                 test_case_3=row.get('test_case_3'),
-                test_case_4=row.get('test_case_4')
+                test_case_4=row.get('test_case_4'),
+                status=row.get('status'),
+                level=row.get('level'),
+                time=row.get('time', 2)  # Get time from database with default of 2
             )
         except mysql.connector.Error as e:
             print(f"Database error getting question by ID: {e}")
@@ -571,3 +592,8 @@ class QuestionService:
         stats["languages"] = sorted(list(languages))
         
         return stats 
+
+    def force_reload(self):
+        """Force the service to reload questions from the database on next access."""
+        self.questions_loaded = False
+        self.questions = [] 

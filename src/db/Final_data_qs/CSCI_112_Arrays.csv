@@ -1,0 +1,114 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Arrays,Passing Arrays to Functions sorting arrays,Easy,Complete Code,"Write a C program that reads an integer N (1 <= N <= 100), then reads N integers into an array, and prints their sum.
+
+Input Format: First line: integer N. Second line: N space-separated integers.
+Output Format: A single integer (the sum).
+Constraints: -100 <= each integer <= 100
+Example:
+Input:
+5
+1 2 3 4 5
+Output: 15","#include <stdio.h>
+int main() {
+    int N, i, sum = 0;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (i = 0; i < N; i++) {
+        scanf(""%d"", &arr[i]);
+        sum += arr[i];
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}","Input: 3
+10 20 30 → Output: 60","Input: 4
+-5 0 5 10 → Output: 10","Input: 2
+-10 -20 → Output: -30","Input: 5
+1 2 3 4 5 → Output: 15"
+CSCI 112,C,Arrays,Passing Arrays to Functions sorting arrays,Easy,Debug and Correct,"The following C code is intended to find the maximum element in an array of N integers, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+int main() {
+    int N, i, max;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    max = 0;
+    for (i = 0; i < N; i++) {
+        if (arr[i] > max) max = arr[i];
+    }
+    printf(""%d\n"", max);
+    return 0;
+}","#include <stdio.h>
+int main() {
+    int N, i, max;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    max = arr[0];
+    for (i = 1; i < N; i++) {
+        if (arr[i] > max) max = arr[i];
+    }
+    printf(""%d\n"", max);
+    return 0;
+}","Input: 3
+5 12 8 → Output: 12","Input: 4
+-3 -1 -5 -2 → Output: -1","Input: 2
+15 7 → Output: 15","Input: 5
+10 20 30 40 50 → Output: 50"
+CSCI 112,C,Arrays,Passing Arrays to Functions sorting arrays,Medium,Debug and Correct,"The following C code is intended to reverse an array of N integers, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+void reverse(int arr[], int size) {
+    int i, temp;
+    for (i = 0; i < size; i++) {
+        temp = arr[i];
+        arr[i] = arr[size - i - 1];
+        arr[size - i - 1] = temp;
+    }
+}
+int main() {
+    int N, i;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    reverse(arr, N);
+    for (i = 0; i < N; i++) printf(""%d "", arr[i]);
+    printf(""\n"");
+    return 0;
+}","#include <stdio.h>
+void reverse(int arr[], int size) {
+    int i, temp;
+    for (i = 0; i < size / 2; i++) {
+        temp = arr[i];
+        arr[i] = arr[size - i - 1];
+        arr[size - i - 1] = temp;
+    }
+}
+int main() {
+    int N, i;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    reverse(arr, N);
+    for (i = 0; i < N; i++) printf(""%d "", arr[i]);
+    printf(""\n"");
+    return 0;
+}","Input: 3
+1 2 3 → Output: 3 2 1 ","Input: 4
+10 20 30 40 → Output: 40 30 20 10 ","Input: 2
+5 -5 → Output: -5 5 ","Input: 5
+1 3 5 7 9 → Output: 9 7 5 3 1 "
+CSCI 112,C,Arrays,Passing Arrays to Functions sorting arrays,Hard,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+void increment(int arr[], int size) {
+    for (int i = 0; i < size; i++) arr[i]++;
+}
+int main() {
+    int a[3] = {1, 2, 3};
+    increment(a, 3);
+    for (int i = 0; i < 3; i++) printf(""%d "", a[i]);
+    printf(""\n"");
+    return 0;
+}",2 3 4 ,None,None,None,None

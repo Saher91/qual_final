@@ -1,0 +1,84 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C++,Classes Objects and References,C++ Standard Library References and Reference Parameters Function Overloading Function Templates,Easy,Complete Code,"Define a C++ class 'Rectangle' with private integer members length and width, a constructor to initialize them, and a method to calculate the area. Write a program that reads length and width from input, creates a Rectangle object, and prints its area.
+
+Input Format: Two space-separated integers.
+Output Format: A single integer (the area).
+Constraints: 1 <= length, width <= 100
+Example:
+Input: 5 3
+Output: 15","#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    int length;
+    int width;
+public:
+    Rectangle(int l, int w) : length(l), width(w) {}
+    int getArea() const {
+        return length * width;
+    }
+};
+
+int main() {
+    int l, w;
+    cin >> l >> w;
+    Rectangle rect(l, w);
+    cout << rect.getArea() << endl;
+    return 0;
+}",Input: 5 3 → Output: 15,Input: 1 1 → Output: 1,Input: 10 2 → Output: 20,Input: 4 6 → Output: 24
+CSCI 112,C++,Classes Objects and References,C++ Standard Library References and Reference Parameters Function Overloading Function Templates,Easy,Debug and Correct,"The following C++ code is intended to define a class 'Box' and compute its volume, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+class Box {
+private:
+    int height;
+    int width;
+    int depth;
+public:
+    Box(int h, int w, int d) height(h), width(w), depth(d) {}  // Error: missing :
+    int volume() {
+        return height * width * depth;
+    }
+};
+int main() {
+    int h, w, d;
+    cin >> h >> w >> d;
+    Box b(h, w, d);
+    cout << b.volume() << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+class Box {
+private:
+    int height;
+    int width;
+    int depth;
+public:
+    Box(int h, int w, int d) : height(h), width(w), depth(d) {}  // Corrected: added :
+    int volume() {
+        return height * width * depth;
+    }
+};
+int main() {
+    int h, w, d;
+    cin >> h >> w >> d;
+    Box b(h, w, d);
+    cout << b.volume() << endl;
+    return 0;
+}",Input: 2 3 4 → Output: 24,Input: 1 1 1 → Output: 1,Input: 5 2 3 → Output: 30,Input: 4 5 2 → Output: 40
+CSCI 112,C++,Classes Objects and References,C++ Standard Library References and Reference Parameters Function Overloading Function Templates,Hard,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+void increment(int &x, int y = 1) {
+    x += y;
+}
+int main() {
+    int a = 5;
+    increment(a);
+    increment(a, 2);
+    cout << a << endl;
+    return 0;
+}",8,None,None,None,None

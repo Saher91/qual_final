@@ -1,0 +1,198 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Hashing,Dictionary Operations Hash Functions Collision Resolution (Linear Probing Chaining Coalesced),Hard,Complete Code,"Implement a hash table in C++ using chaining for collision resolution. Support insert and search operations. Read N (1 ≤ N ≤ 100), followed by N lines of commands: ""insert X"" or ""search X"" (X is an integer). For each ""search"", print ""Found"" or ""Not Found"". Use table size 10 and hash function h(x) = x % 10.
+
+Input Format:
+- First line: integer N
+- Next N lines: commands (""insert X"" or ""search X"")
+Output Format: ""Found"" or ""Not Found"" for each search, one per line
+Constraints: 1 ≤ N ≤ 100, 0 ≤ X ≤ 10^9
+Example:
+Input:
+5
+insert 1
+insert 11
+search 1
+insert 21
+search 2
+Output:
+Found
+Not Found","#include <iostream>
+#include <vector>
+#include <list>
+#include <string>
+using namespace std;
+
+class HashTable {
+private:
+    static const int SIZE = 10;
+    vector<list<int>> table;
+    int hash(int x) {
+        return x % SIZE;
+    }
+public:
+    HashTable() : table(SIZE) {}
+    void insert(int x) {
+        int index = hash(x);
+        table[index].push_back(x);
+    }
+    bool search(int x) {
+        int index = hash(x);
+        for (int val : table[index]) {
+            if (val == x) return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    int N;
+    cin >> N;
+    HashTable ht;
+    for (int i = 0; i < N; i++) {
+        string command;
+        int x;
+        cin >> command >> x;
+        if (command == ""insert"") {
+            ht.insert(x);
+        } else if (command == ""search"") {
+            cout << (ht.search(x) ? ""Found"" : ""Not Found"") << endl;
+        }
+    }
+    return 0;
+}","Input: 5
+insert 1
+insert 11
+search 1
+insert 21
+search 2 → Output: Found
+Not Found","Input: 3
+insert 5
+search 5
+search 15 → Output: Found
+Not Found","Input: 1
+search 0 → Output: Not Found","Input: 4
+insert 10
+insert 20
+search 10
+search 30 → Output: Found
+Not Found"
+CSCI 207,C++,Hashing,Dictionary Operations Hash Functions Collision Resolution (Linear Probing Chaining Coalesced),Hard,Debug and Correct,"The following C++ hash table code using linear probing has an error in the insert function causing infinite loops. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+    static const int SIZE = 10;
+    vector<int> table;
+    int hash(int x) {
+        return x % SIZE;
+    }
+public:
+    HashTable() : table(SIZE, -1) {}
+    void insert(int x) {
+        int index = hash(x);
+        while (table[index] != -1) {  // Incorrect: no index increment
+            index = (index + 1) % SIZE;
+        }
+        table[index] = x;
+    }
+    bool search(int x) {
+        int index = hash(x);
+        int start = index;
+        while (table[index] != -1) {
+            if (table[index] == x) return true;
+            index = (index + 1) % SIZE;
+            if (index == start) break;
+        }
+        return false;
+    }
+};
+int main() {
+    int N;
+    cin >> N;
+    HashTable ht;
+    for (int i = 0; i < N; i++) {
+        string command;
+        int x;
+        cin >> command >> x;
+        if (command == ""insert"") ht.insert(x);
+        else if (command == ""search"") cout << (ht.search(x) ? ""Found"" : ""Not Found"") << endl;
+    }
+    return 0;
+}","#include <iostream>
+#include <vector>
+using namespace std;
+class HashTable {
+private:
+    static const int SIZE = 10;
+    vector<int> table;
+    int hash(int x) {
+        return x % SIZE;
+    }
+public:
+    HashTable() : table(SIZE, -1) {}
+    void insert(int x) {
+        int index = hash(x);
+        int start = index;
+        while (table[index] != -1) {  // Corrected: proper loop with boundary check
+            index = (index + 1) % SIZE;
+            if (index == start) return;  // Table full
+        }
+        table[index] = x;
+    }
+    bool search(int x) {
+        int index = hash(x);
+        int start = index;
+        while (table[index] != -1) {
+            if (table[index] == x) return true;
+            index = (index + 1) % SIZE;
+            if (index == start) break;
+        }
+        return false;
+    }
+};
+int main() {
+    int N;
+    cin >> N;
+    HashTable ht;
+    for (int i = 0; i < N; i++) {
+        string command;
+        int x;
+        cin >> command >> x;
+        if (command == ""insert"") ht.insert(x);
+        else if (command == ""search"") cout << (ht.search(x) ? ""Found"" : ""Not Found"") << endl;
+    }
+    return 0;
+}","Input: 5
+insert 1
+insert 11
+search 1
+insert 21
+search 2 → Output: Found
+Not Found","Input: 3
+insert 5
+search 5
+search 15 → Output: Found
+Not Found","Input: 1
+search 0 → Output: Not Found","Input: 4
+insert 10
+insert 20
+search 10
+search 30 → Output: Found
+Not Found"
+CSCI 207,C++,Hashing,Dictionary Operations Hash Functions Collision Resolution (Linear Probing Chaining Coalesced),Easy,Trace and Find Output,"What is the output of the following C++ code using a hash table with chaining?
+#include <iostream>
+#include <vector>
+#include <list>
+using namespace std;
+int main() {
+    vector<list<int>> table(3);
+    auto hash = [](int x) { return x % 3; };
+    table[hash(1)].push_back(1);
+    table[hash(4)].push_back(4);
+    table[hash(7)].push_back(7);
+    for (int x : table[1]) cout << x << "" "";
+    return 0;
+}",1 4 7,None,None,None,None

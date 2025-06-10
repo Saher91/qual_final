@@ -11,13 +11,29 @@ import {
   AlertTriangle,
   Code,
   Play,
-  Send
+  Send,
+  Clock,
+  Plus
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
 import rehypeSanitize from 'rehype-sanitize';
 import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
+import { 
+  Button, 
+  Dialog, 
+  DialogTitle, 
+  DialogContent, 
+  DialogActions, 
+  Select, 
+  MenuItem, 
+  FormControl, 
+  InputLabel, 
+  Snackbar, 
+  Alert,
+  SelectChangeEvent 
+} from '@mui/material';
 
 interface TestCase {
   input: string;
@@ -43,6 +59,9 @@ interface Question {
   status?: 'not reviewed' | 'verified' | 'flagged';
   comments?: string;
   language?: string;
+  level?: string;
+  Level?: string;
+  time?: number;
 }
 
 interface CodeEvaluationResult {
@@ -133,6 +152,11 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
   const [activeTab, setActiveTab] = useState('question');
   const [isExecuting, setIsExecuting] = useState(false);
   const [executionResults, setExecutionResults] = useState<CodeEvaluationResult | null>(null);
+  const [addToExamOpen, setAddToExamOpen] = useState(false);
+  const [exams, setExams] = useState<any[]>([]);
+  const [selectedExamId, setSelectedExamId] = useState<number | null>(null);
+  const [addToExamLoading, setAddToExamLoading] = useState(false);
+  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({ open: false, message: '', severity: 'success' });
 
   // Determine visible tabs based on question data
   const tabs = useMemo(() => {
@@ -150,6 +174,16 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
       setActiveTab(tabs[0]?.key || 'question');
     }
   }, [tabs, activeTab]);
+
+  // Fetch exams on mount
+  useEffect(() => {
+    if (addToExamOpen) {
+      fetch('/api/admin/exams')
+        .then(res => res.json())
+        .then(data => setExams(data.exams || []))
+        .catch(() => setExams([]));
+    }
+  }, [addToExamOpen]);
 
   // Function to execute solution against test cases - using same approach as ExamTest.tsx
   const handleExecuteCode = async () => {
@@ -203,6 +237,25 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
       toast.error('Failed to execute solution. Check console for details.');
     } finally {
       setIsExecuting(false);
+    }
+  };
+
+  const handleAddToExam = async () => {
+    if (!selectedExamId) return;
+    setAddToExamLoading(true);
+    try {
+      const res = await fetch(`/api/admin/exams/${selectedExamId}/questions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question_id: question.id })
+      });
+      if (!res.ok) throw new Error('Failed to add question to exam');
+      setSnackbar({ open: true, message: 'Question added to exam!', severity: 'success' });
+      setAddToExamOpen(false);
+    } catch (e) {
+      setSnackbar({ open: true, message: 'Failed to add question to exam', severity: 'error' });
+    } finally {
+      setAddToExamLoading(false);
     }
   };
 
@@ -338,6 +391,20 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(question.status)}`}>
                   {getStatusText(question.status)}
                 </span>
+                {/* Display level if available */}
+                {(question.level || question.Level) && (
+                  <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50">
+                    Level: {question.level || question.Level}
+                  </span>
+                )}
+                
+                {/* Display time if available */}
+                {question.time !== undefined && (
+                  <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 border border-purple-200 dark:border-purple-800/50">
+                    <Clock className="h-3.5 w-3.5 inline-block mr-0.5 text-purple-500" />
+                    {question.time} min
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -540,6 +607,16 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => setAddToExamOpen(true)}
+              className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Add to Exam
+            </motion.button>
+            
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => onDelete(question.id)}
               className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors"
             >
@@ -549,6 +626,37 @@ const QuestionDetailView: React.FC<QuestionDetailViewProps> = ({
           </div>
         </div>
       </motion.div>
+
+      {/* Add to Exam Dialog */}
+      <Dialog open={addToExamOpen} onClose={() => setAddToExamOpen(false)}>
+        <DialogTitle>Add Question to Exam</DialogTitle>
+        <DialogContent>
+          <FormControl fullWidth sx={{ mt: 2 }}>
+            <InputLabel id="select-exam-label">Select Exam</InputLabel>
+            <Select
+              labelId="select-exam-label"
+              value={selectedExamId || ''}
+              label="Select Exam"
+              onChange={(e: SelectChangeEvent) => setSelectedExamId(Number(e.target.value))}
+            >
+              {exams.map(exam => (
+                <MenuItem key={exam.exam_id} value={exam.exam_id}>{exam.exam_name}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setAddToExamOpen(false)}>Cancel</Button>
+          <Button onClick={handleAddToExam} disabled={!selectedExamId || addToExamLoading} variant="contained">
+            {addToExamLoading ? 'Adding...' : 'Add'}
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Snackbar open={snackbar.open} autoHideDuration={3000} onClose={() => setSnackbar(s => ({ ...s, open: false }))}>
+        <Alert onClose={() => setSnackbar(s => ({ ...s, open: false }))} severity={snackbar.severity} sx={{ width: '100%' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 };

@@ -1,0 +1,85 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Linked Lists I,Linked Lists (SLL) Stacks Queues Trees,Easy,Complete Code,"Write a C++ program that defines a singly linked list node class with an integer value, reads two integers, creates two nodes, links them, and prints their values.
+
+Input Format: Two space-separated integers.
+Output Format: Two space-separated integers.
+Constraints: -1000 <= integers <= 1000
+Example:
+Input: 5 10
+Output: 5 10","#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    Node* head = new Node(a);
+    head->next = new Node(b);
+    Node* current = head;
+    while (current != nullptr) {
+        cout << current->data << "" "";
+        current = current->next;
+    }
+    cout << endl;
+    // Free memory (omitted for brevity)
+    return 0;
+}",Input: 5 10 → Output: 5 10,Input: 0 0 → Output: 0 0,Input: -5 7 → Output: -5 7,Input: 100 -200 → Output: 100 -200
+CSCI 207,C++,Linked Lists I,Linked Lists (SLL) Stacks Queues Trees,Easy,Debug and Correct,"The following C++ code creates a linked list node but has an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d) next(nullptr) {}  // Error: missing comma
+};
+int main() {
+    int x;
+    cin >> x;
+    Node* node = new Node(x);
+    cout << node->data << endl;
+    delete node;
+    return 0;
+}","#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}  // Corrected: added comma
+};
+int main() {
+    int x;
+    cin >> x;
+    Node* node = new Node(x);
+    cout << node->data << endl;
+    delete node;
+    return 0;
+}",Input: 5 → Output: 5,Input: 0 → Output: 0,Input: -10 → Output: -10,Input: 100 → Output: 100
+CSCI 207,C++,Linked Lists I,Linked Lists (SLL) Stacks Queues Trees,Medium,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node* head = new Node(1);
+    head->next = new Node(2);
+    Node* temp = head;
+    head = head->next;
+    head->next = temp;
+    head->next->next = nullptr;
+    cout << head->data << "" "" << head->next->data << endl;
+    return 0;
+}",2 1,None,None,None,None

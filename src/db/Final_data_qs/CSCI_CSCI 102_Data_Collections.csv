@@ -1,0 +1,53 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Data Collections,Lists Tuples Dictionary Set,Easy,Complete Code,"Title: Unique Elements
+Description: Write a Python program that takes a space-separated list of integers and prints the number of unique elements using a set.
+
+Input Format: Space-separated integers.
+Output Format: One integer (count of unique elements).
+Example:
+Input: 1 2 2 3
+Output:
+3","numbers = list(map(int, input().split()))
+unique = set(numbers)
+print(len(unique))",Input: 1 2 2 3 → Output: 3,Input: 5 5 5 → Output: 1,Input: 1 2 3 4 → Output: 4,Input: -1 -1 0 → Output: 2
+CSCI 102,Python,Data Collections,Lists Tuples Dictionary Set,Easy,Debug and Correct,"Title: Fix the Dictionary Counter
+Description: The code should count occurrences of a number in a list using a dictionary, but it’s incorrect. Fix it.
+
+Incorrect Code:
+numbers = input().split()
+target = int(input())
+count = {}
+for n in numbers:
+    if n == target:
+        count[n] += 1
+print(count[target])
+
+Input Format: First line: space-separated integers. Second line: one integer (target).
+Output Format: One integer (count of target).
+Example:
+Input:
+1 2 2 3
+2
+Output:
+2","numbers = list(map(int, input().split()))
+target = int(input())
+count = {}
+for n in numbers:
+    if n in count:
+        count[n] += 1
+    else:
+        count[n] = 1
+print(count.get(target, 0))","Input: 1 2 2 3
+2 → Output: 2","Input: 5 5 6
+7 → Output: 0","Input: -1 -1 0
+-1 → Output: 2","Input: 1 1 1
+1 → Output: 3"
+CSCI 102,Python,Data Collections,Lists Tuples Dictionary Set,Easy,Trace and Find Output,"Title: Trace the Tuple
+Description: What is the output of the following code?
+t = (1, 2, 3)
+print(t[1])",2,,,,
+CSCI 102,Python,Data Collections,Lists Tuples Dictionary Set,Medium,Trace and Find Output,"Title: Trace the Dictionary
+Description: What is the output of the following code?
+d = {""a"": 1, ""b"": 2}
+d[""a""] = d[""b""]
+print(d[""a""])",2,,,,

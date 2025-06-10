@@ -1,0 +1,129 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,C Structs,Initializing Structures accessing members typedef Unions Bitwise Operators Bit Fields Enumeration,Easy,Complete Code,"Define a struct called 'Point' with two integer fields: x and y. Write a program that reads two integers from input, assigns them to a Point variable, and prints the values in the format 'x = [value], y = [value]'.
+
+Input Format: Two space-separated integers.
+Output Format: A string in the format 'x = [value], y = [value]'.
+Constraints: -100 <= x, y <= 100
+Example:
+Input: 3 4
+Output: x = 3, y = 4","#include <stdio.h>
+
+typedef struct {
+    int x;
+    int y;
+} Point;
+
+int main() {
+    Point p;
+    scanf(""%d %d"", &p.x, &p.y);
+    printf(""x = %d, y = %d\n"", p.x, p.y);
+    return 0;
+}","Input: 3 4 → Output: x = 3, y = 4","Input: 0 0 → Output: x = 0, y = 0","Input: -1 5 → Output: x = -1, y = 5","Input: 10 -2 → Output: x = 10, y = -2"
+CSCI 112,C,C Structs,Initializing Structures accessing members typedef Unions Bitwise Operators Bit Fields Enumeration,Hard,Complete Code,"Write a C program that:
+1. Defines a struct called 'Employee' with two fields: ID (int) and salary (float).
+2. Reads an integer N (1 <= N <= 100), representing the number of employees.
+3. Reads N lines, each containing an ID and a salary.
+4. Finds the employee with the highest salary and prints their ID and salary.
+If there are multiple employees with the same highest salary, print the one with the smallest ID.
+
+Input Format:
+- First line: integer N
+- Next N lines: two space-separated values, an integer ID and a float salary.
+
+Output Format: A single line with the ID and salary, separated by a space.
+Constraints: 1 <= N <= 100, 1 <= ID <= 1000, 0.0 <= salary <= 100000.0
+Example:
+Input:
+3
+101 5000.0
+102 6000.0
+103 5500.0
+Output:
+102 6000.0","#include <stdio.h>
+
+typedef struct {
+    int ID;
+    float salary;
+} Employee;
+
+int main() {
+    int N;
+    scanf(""%d"", &N);
+    Employee employees[100];
+    for (int i = 0; i < N; i++) {
+        scanf(""%d %f"", &employees[i].ID, &employees[i].salary);
+    }
+    Employee maxEmp = employees[0];
+    for (int i = 1; i < N; i++) {
+        if (employees[i].salary > maxEmp.salary || 
+           (employees[i].salary == maxEmp.salary && employees[i].ID < maxEmp.ID)) {
+            maxEmp = employees[i];
+        }
+    }
+    printf(""%d %.1f\n"", maxEmp.ID, maxEmp.salary);
+    return 0;
+}","Input: 3
+101 5000.0
+102 6000.0
+103 5500.0 → Output: 102 6000.0","Input: 2
+201 7000.0
+202 7000.0 → Output: 201 7000.0","Input: 1
+301 8000.0 → Output: 301 8000.0","Input: 4
+401 4500.0
+402 5500.0
+403 5000.0
+404 6000.0 → Output: 404 6000.0"
+CSCI 112,C,C Structs,Initializing Structures accessing members typedef Unions Bitwise Operators Bit Fields Enumeration,Hard,Debug and Correct,"The following C code is intended to read three integers into a struct's array and print their sum, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+typedef struct {
+    int data[3];
+} MyStruct;
+int main() {
+    MyStruct s;
+    for (int i = 0; i < 3; i++) {
+        scanf(""%d"", s.data[i]);  // Error: missing &
+    }
+    int sum = 0;
+    for (int i = 0; i < 3; i++) {
+        sum += s.data[i];
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}","#include <stdio.h>
+typedef struct {
+    int data[3];
+} MyStruct;
+int main() {
+    MyStruct s;
+    for (int i = 0; i < 3; i++) {
+        scanf(""%d"", &s.data[i]);  // Corrected: added &
+    }
+    int sum = 0;
+    for (int i = 0; i < 3; i++) {
+        sum += s.data[i];
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}",Input: 1 2 3 → Output: 6,Input: 0 0 0 → Output: 0,Input: -1 5 3 → Output: 7,Input: 10 20 30 → Output: 60
+CSCI 112,C,C Structs,Initializing Structures accessing members typedef Unions Bitwise Operators Bit Fields Enumeration,Medium,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+typedef struct {
+    int x;
+    int y;
+} Point;
+void swapPoints(Point *p1, Point *p2) {
+    Point temp = *p1;
+    *p1 = *p2;
+    *p2 = temp;
+}
+int main() {
+    Point p1 = {1, 2};
+    Point p2 = {3, 4};
+    swapPoints(&p1, &p2);
+    printf(""p1: %d %d\n"", p1.x, p1.y);
+    printf(""p2: %d %d\n"", p2.x, p2.y);
+    return 0;
+}","p1: 3 4
+p2: 1 2",None,None,None,None

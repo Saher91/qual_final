@@ -1,0 +1,69 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Pointers,Pointers pointer arithmetic arrays and pointers,Easy,Complete Code,"Write a C program that uses a pointer to increment an integer value. The program reads an integer, increments it using a pointer, and prints the result.
+
+Input Format: A single integer.
+Output Format: A single integer (incremented value).
+Constraints: -1000 <= n <= 1000
+Example:
+Input: 5
+Output: 6","#include <stdio.h>
+int main() {
+    int n;
+    scanf(""%d"", &n);
+    int *p = &n;
+    (*p)++;
+    printf(""%d\n"", n);
+    return 0;
+}",Input: 10 → Output: 11,Input: -5 → Output: -4,Input: 0 → Output: 1,Input: 999 → Output: 1000
+CSCI 112,C,Pointers,Pointers pointer arithmetic arrays and pointers,Medium,Debug and Correct,"The following C code is intended to use pointer arithmetic to sum N integers in an array, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+int main() {
+    int N, sum = 0;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (int i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    int *p = arr;
+    for (int i = 0; i < N; i++) {
+        sum += p[i];
+        p++;  // Error: Incrementing after use
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}","#include <stdio.h>
+int main() {
+    int N, sum = 0;
+    scanf(""%d"", &N);
+    int arr[100];
+    for (int i = 0; i < N; i++) scanf(""%d"", &arr[i]);
+    int *p = arr;
+    for (int i = 0; i < N; i++) {
+        sum += *p;
+        p++;
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}","Input: 3
+1 2 3 → Output: 6","Input: 4
+-1 0 1 2 → Output: 2","Input: 2
+10 20 → Output: 30","Input: 5
+5 5 5 5 5 → Output: 25"
+CSCI 112,C,Pointers,Pointers pointer arithmetic arrays and pointers,Easy,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+int main() {
+    int x = 5;
+    int *p = &x;
+    *p = 10;
+    printf(""%d\n"", x);
+    return 0;
+}",10,None,None,None,None
+CSCI 112,C,Pointers,Pointers pointer arithmetic arrays and pointers,Hard,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+int main() {
+    int arr[3] = {1, 2, 3};
+    int *p = arr;
+    printf(""%d "", *(p + 1));
+    printf(""%d\n"", *p + 1);
+    return 0;
+}",2 2,None,None,None,None

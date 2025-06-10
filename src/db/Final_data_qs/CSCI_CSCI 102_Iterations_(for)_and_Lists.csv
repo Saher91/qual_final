@@ -1,0 +1,53 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Iterations (for) and Lists,Iterations (for nested loops List Operations List Methods),Easy,Complete Code,"Title: Sum List Elements
+Description: Write a Python program that takes a list of integers (space-separated) and prints their sum using a for loop.
+
+Input Format: Space-separated integers on one line.
+Output Format: One integer (the sum).
+Example:
+Input: 1 2 3 4
+Output:
+10","numbers = list(map(int, input().split()))
+total = 0
+for num in numbers:
+    total += num
+print(total)",Input: 1 2 3 4 → Output: 10,Input: 5 5 → Output: 10,Input: -1 2 -3 → Output: -2,Input: 0 0 0 → Output: 0
+CSCI 102,Python,Iterations (for) and Lists,Iterations (for nested loops List Operations List Methods),Easy,Debug and Correct,"Title: Fix the List Counter
+Description: The code should count positive numbers in a list, but it’s broken. Fix it.
+
+Incorrect Code:
+numbers = input().split()
+count = 0
+for num in numbers
+    if num > 0:
+        count += 1
+print(count)
+
+Input Format: Space-separated integers.
+Output Format: One integer (count of positives).
+Example:
+Input: 1 -2 3 0
+Output:
+2","numbers = list(map(int, input().split()))
+count = 0
+for num in numbers:
+    if num > 0:
+        count += 1
+print(count)",Input: 1 -2 3 0 → Output: 2,Input: 5 5 -1 → Output: 2,Input: -3 -2 -1 → Output: 0,Input: 10 0 2 → Output: 2
+CSCI 102,Python,Iterations (for) and Lists,Iterations (for nested loops List Operations List Methods),Easy,Trace and Find Output,"Title: Trace the Loop
+Description: What is the output of the following code if the input is ""1 2 3""?
+numbers = list(map(int, input().split()))
+total = 0
+for n in numbers:
+    total += n
+print(total)",6,,,,
+CSCI 102,Python,Iterations (for) and Lists,Iterations (for nested loops List Operations List Methods),Medium,Trace and Find Output,"Title: Trace the Nested Loop
+Description: What is the output of the following code?
+outer = [1, 2]
+inner = [3, 4]
+for x in outer:
+    for y in inner:
+        print(x * y)","3
+4
+6
+8",,,,

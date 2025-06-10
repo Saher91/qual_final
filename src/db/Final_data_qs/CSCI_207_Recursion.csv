@@ -1,0 +1,77 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Recursion,Recursive Functions Search (Linear Binary),Hard,Complete Code,"Write a recursive C++ function to perform binary search on a sorted array. Read N (array size), followed by N integers (sorted in ascending order), and an integer K to search for. Output the index of K (0-based) or -1 if not found.
+
+Input Format:
+- First line: N K
+- Second line: N integers
+Output Format: One integer (index or -1)
+Constraints: 1 ≤ N ≤ 1000, -10^9 ≤ array elements, K ≤ 10^9
+Example:
+Input:
+5 3
+1 2 3 4 5
+Output: 2","#include <iostream>
+#include <vector>
+using namespace std;
+
+int binarySearch(vector<int>& arr, int left, int right, int K) {
+    if (left > right) return -1;
+    int mid = left + (right - left) / 2;
+    if (arr[mid] == K) return mid;
+    if (arr[mid] > K) return binarySearch(arr, left, mid - 1, K);
+    return binarySearch(arr, mid + 1, right, K);
+}
+
+int main() {
+    int N, K;
+    cin >> N >> K;
+    vector<int> arr(N);
+    for (int i = 0; i < N; i++) {
+        cin >> arr[i];
+    }
+    cout << binarySearch(arr, 0, N - 1, K) << endl;
+    return 0;
+}","Input: 5 3
+1 2 3 4 5 → Output: 2","Input: 3 0
+1 2 3 → Output: -1","Input: 1 1
+1 → Output: 0","Input: 4 4
+2 4 6 8 → Output: 1"
+CSCI 207,C++,Recursion,Recursive Functions Search (Linear Binary),Hard,Debug and Correct,"The following recursive C++ function to compute Fibonacci numbers has an error causing infinite recursion. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+int fibonacci(int N) {
+    if (N == 0) return 0;
+    return fibonacci(N - 1) + fibonacci(N - 2);  // Missing base case for N == 1
+}
+int main() {
+    int N;
+    cin >> N;
+    cout << fibonacci(N) << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+int fibonacci(int N) {
+    if (N == 0) return 0;
+    if (N == 1) return 1;  // Corrected: added base case
+    return fibonacci(N - 1) + fibonacci(N - 2);
+}
+int main() {
+    int N;
+    cin >> N;
+    cout << fibonacci(N) << endl;
+    return 0;
+}",Input: 5 → Output: 5,Input: 0 → Output: 0,Input: 1 → Output: 1,Input: 10 → Output: 55
+CSCI 207,C++,Recursion,Recursive Functions Search (Linear Binary),Easy,Trace and Find Output,"What is the output of the following recursive function when called with N=3?
+#include <iostream>
+using namespace std;
+void print(int N) {
+    if (N == 0) return;
+    print(N - 1);
+    cout << N << "" "";
+}
+int main() {
+    print(3);
+    return 0;
+}",1 2 3,None,None,None,None

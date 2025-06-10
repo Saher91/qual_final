@@ -1,765 +1,195 @@
-Course ID,Language,Topic,Description,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Array-Based Stack Implementation
-Description: Implement a stack using a `std::vector<int>` with operations: `push`, `pop`, `topEl`, `isEmpty`, and `clear`. Handle dynamic resizing.
-Input Format: Operations with parameters (e.g., `push(5)`, `pop()`).
-Output Format: For `pop` and `topEl`, return int or -1 if empty. For `isEmpty`, return bool.
-Constraints: Stack size <= 1000.
-Example: Input: push(1), push(2), topEl() → Output: 2","#include <vector>
-#include <stdexcept>
-class ArrayStack {
-private:
-    std::vector<int> data;
-public:
-    void push(int value) { data.push_back(value); }
-    int pop() {
-        if (isEmpty()) return -1;
-        int top = data.back();
-        data.pop_back();
-        return top;
-    }
-    int topEl() const { return isEmpty() ? -1 : data.back(); }
-    bool isEmpty() const { return data.empty(); }
-    void clear() { data.clear(); }
-};","Input: push(1), push(2), pop() → Output: 2",Input: pop() on empty stack → Output: -1,"Input: push(1), push(2), topEl(), pop(), isEmpty() → Output: 2, 2, false","Input: push(999), push(1000), pop() → Output: 1000"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Linked List Stack Implementation
-Description: Implement a stack using a singly linked list with operations: `push`, `pop`, `topEl`, `isEmpty`, and `clear`.
-Input Format: Operations with parameters.
-Output Format: For `pop` and `topEl`, return int or -1 if empty. For `isEmpty`, return bool.
-Constraints: Stack size <= 1000.
-Example: Input: push(1), push(2), pop() → Output: 2","#include <iostream>
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int val) : data(val), next(nullptr) {}
-};
-class LinkedStack {
-private:
-    Node* topNode;
-public:
-    LinkedStack() : topNode(nullptr) {}
-    ~LinkedStack() { clear(); }
-    void push(int value) {
-        Node* newNode = new Node(value);
-        newNode->next = topNode;
-        topNode = newNode;
-    }
-    int pop() {
-        if (isEmpty()) return -1;
-        int value = topNode->data;
-        Node* temp = topNode;
-        topNode = topNode->next;
-        delete temp;
-        return value;
-    }
-    int topEl() const { return isEmpty() ? -1 : topNode->data; }
-    bool isEmpty() const { return topNode == nullptr; }
-    void clear() {
-        while (!isEmpty()) pop();
-    }
-};","Input: push(1), push(2), pop() → Output: 2",Input: pop() on empty stack → Output: -1,"Input: push(1), clear(), isEmpty() → Output: true","Input: push(1), push(2), topEl(), pop(), topEl() → Output: 2, 2, 1"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Delimiter Matching
-Description: Implement a function to check if delimiters in a string are balanced using a stack. Handle (, ), [, ], {, }. Ignore non-delimiter characters.
-Input Format: std::string
-Output Format: bool
-Constraints: String length <= 1000.
-Example: Input: ""({[]})"" → Output: true","#include <stack>
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Stacks,LIFO,Medium,Complete Code,"Implement a stack in C++ with operations: push, pop, and peek. Read an integer N (1 ≤ N ≤ 100), followed by N lines of commands: ""push X"" (X is an integer), ""pop"", or ""peek"". For each ""pop"" or ""peek"", print the result. If the stack is empty for ""pop"" or ""peek"", print ""Empty"".
+
+Input Format:
+- First line: integer N
+- Next N lines: commands (""push X"", ""pop"", ""peek"")
+
+Output Format: Results of ""pop"" and ""peek"" commands, one per line.
+Constraints: 1 ≤ N ≤ 100, -1000 ≤ X ≤ 1000
+Example:
+Input:
+5
+push 1
+push 2
+pop
+push 3
+peek
+Output:
+2
+3","#include <iostream>
+#include <vector>
 #include <string>
-bool isBalanced(const std::string& s) {
-    std::stack<char> stk;
-    for (char c : s) {
-        if (c == '(' || c == '[' || c == '{') stk.push(c);
-        else if (c == ')' && !stk.empty() && stk.top() == '(') stk.pop();
-        else if (c == ']' && !stk.empty() && stk.top() == '[') stk.pop();
-        else if (c == '}' && !stk.empty() && stk.top() == '{') stk.pop();
-        else if (c == ')' || c == ']' || c == '}') return false;
-    }
-    return stk.empty();
-}","Input: ""({[]})"" → Output: true","Input: ""([)]"" → Output: false","Input: """" → Output: true","Input: ""{"" → Output: false"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Reverse Stack
-Description: Implement a function to reverse a stack using only stack operations.
-Input Format: std::stack<int>&
-Output Format: None (modifies stack)
-Constraints: Stack size <= 1000
-Example: Input: [1, 2, 3] (top to bottom) → Output: [3, 2, 1]","#include <stack>
-void insertAtBottom(std::stack<int>& stk, int value) {
-    if (stk.empty()) {
-        stk.push(value);
-    } else {
-        int top = stk.top();
-        stk.pop();
-        insertAtBottom(stk, value);
-        stk.push(top);
-    }
-}
-void reverseStack(std::stack<int>& stk) {
-    if (!stk.empty()) {
-        int top = stk.top();
-        stk.pop();
-        reverseStack(stk);
-        insertAtBottom(stk, top);
-    }
-}","Input: [1, 2, 3] → Output: [3, 2, 1]",Input: [] → Output: [],Input: [1] → Output: [1],"Input: [1, 2] → Output: [2, 1]"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Stack with Min
-Description: Implement a stack that supports `push`, `pop`, and `min` (returns the minimum element) in O(1) time.
-Input Format: Operations with parameters.
-Output Format: For `min`, return int or -1 if empty.
-Constraints: Stack size <= 1000
-Example: Input: push(3), push(1), min() → Output: 1","#include <stack>
-#include <utility>
-class MinStack {
-private:
-    std::stack<std::pair<int, int>> stk;
-public:
-    void push(int value) {
-        int newMin = stk.empty() ? value : std::min(value, stk.top().second);
-        stk.push({value, newMin});
-    }
-    int pop() {
-        if (stk.empty()) return -1;
-        int value = stk.top().first;
-        stk.pop();
-        return value;
-    }
-    int min() const { return stk.empty() ? -1 : stk.top().second; }
-};","Input: push(3), push(1), min() → Output: 1","Input: push(2), pop(), min() → Output: -1","Input: push(1), push(2), min() → Output: 1","Input: push(-1), push(0), min() → Output: -1"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Large Number Addition
-Description: Implement a function to add two large numbers represented as strings using stacks.
-Input Format: Two std::string
-Output Format: std::string (sum)
-Constraints: Numbers are non-negative, length <= 1000
-Example: Input: ""123"", ""456"" → Output: ""579""","#include <stack>
-#include <string>
-std::string addLargeNumbers(const std::string& a, const std::string& b) {
-    std::stack<int> s1, s2;
-    for (char c : a) s1.push(c - '0');
-    for (char c : b) s2.push(c - '0');
-    std::stack<int> result;
-    int carry = 0;
-    while (!s1.empty() || !s2.empty() || carry) {
-        int sum = carry;
-        if (!s1.empty()) { sum += s1.top(); s1.pop(); }
-        if (!s2.empty()) { sum += s2.top(); s2.pop(); }
-        carry = sum / 10;
-        result.push(sum % 10);
-    }
-    std::string res;
-    while (!result.empty()) {
-        res += std::to_string(result.top());
-        result.pop();
-    }
-    return res;
-}","Input: ""123"", ""456"" → Output: ""579""","Input: ""999"", ""1"" → Output: ""1000""","Input: ""0"", ""0"" → Output: ""0""","Input: ""123456789"", ""987654321"" → Output: ""1111111110"""
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Stack-Based Postfix Evaluator
-Description: Implement a function to evaluate a postfix expression using a stack. Numbers and operators are space-separated.
-Input Format: std::string (postfix expression with integers and operators +, -, *, /)
-Output Format: int
-Constraints: Expression length <= 1000, integers <= 1000
-Example: Input: ""2 3 +"" → Output: 5","#include <stack>
-#include <string>
-#include <sstream>
-int evaluatePostfix(const std::string& expr) {
-    std::stack<int> stk;
-    std::stringstream ss(expr);
-    std::string token;
-    while (ss >> token) {
-        if (std::isdigit(token[0]) || (token[0] == '-' && token.size() > 1)) {
-            stk.push(std::stoi(token));
-        } else {
-            int b = stk.top(); stk.pop();
-            int a = stk.top(); stk.pop();
-            if (token == ""+"") stk.push(a + b);
-            else if (token == ""-"") stk.push(a - b);
-            else if (token == ""*"") stk.push(a * b);
-            else if (token == ""/"") stk.push(a / b);
-        }
-    }
-    return stk.top();
-}","Input: ""2 3 +"" → Output: 5","Input: ""10 2 /"" → Output: 5","Input: ""100"" → Output: 100","Input: ""20 4 * 2 /"" → Output: 40"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Stack with Limited Size
-Description: Implement a stack with a fixed maximum size, throwing an exception on overflow.
-Input Format: Operations with parameters.
-Output Format: For `push`, throw std::overflow_error if full.
-Constraints: Max size = 100
-Example: Input: push(1), push(2), ..., push(101) → Exception on 101st push","#include <vector>
-#include <stdexcept>
-class LimitedStack {
-private:
-    std::vector<int> data;
-    size_t maxSize;
-public:
-    LimitedStack(size_t size) : maxSize(size) {}
-    void push(int value) {
-        if (data.size() >= maxSize) throw std::overflow_error(""Stack full"");
-        data.push_back(value);
-    }
-    int pop() {
-        if (data.empty()) return -1;
-        int value = data.back();
-        data.pop_back();
-        return value;
-    }
-    int topEl() const { return data.empty() ? -1 : data.back(); }
-    bool isEmpty() const { return data.empty(); }
-    void clear() { data.clear(); }
-};","Input: push(1), push(2), pop() → Output: 2","Input: push(100 times), push(101st) → Exception",Input: pop() on empty → Output: -1,"Input: push(1), clear(), isEmpty() → Output: true"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Stack to Queue Adapter
-Description: Implement a queue using two stacks.
-Input Format: Operations: enqueue, dequeue, front.
-Output Format: For dequeue and front, return int or -1 if empty.
-Constraints: Queue size <= 1000
-Example: Input: enqueue(1), enqueue(2), front() → Output: 1","#include <stack>
-class Queue {
-private:
-    std::stack<int> s1, s2;
-public:
-    void enqueue(int value) { s1.push(value); }
-    int dequeue() {
-        if (s2.empty()) {
-            while (!s1.empty()) {
-                s2.push(s1.top());
-                s1.pop();
-            }
-        }
-        if (s2.empty()) return -1;
-        int value = s2.top();
-        s2.pop();
-        return value;
-    }
-    int front() {
-        if (s2.empty()) {
-            while (!s1.empty()) {
-                s2.push(s1.top());
-                s1.pop();
-            }
-        }
-        return s2.empty() ? -1 : s2.top();
-    }
-};","Input: enqueue(1), enqueue(2), front() → Output: 1",Input: dequeue() on empty → Output: -1,"Input: enqueue(1), dequeue(), front() → Output: -1","Input: enqueue(1), enqueue(2), dequeue(), front() → Output: 2"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Complete Code,"Title: Stack-Based Postfix Calculator
-Description: Implement a calculator for postfix expressions with +, -, *, /. Numbers and operators are space-separated.
-Input Format: std::string (postfix expression)
-Output Format: int
-Constraints: Expression length <= 100, integers <= 1000
-Example: Input: ""2 3 +"" → Output: 5","#include <stack>
-#include <string>
-#include <sstream>
-int evaluatePostfix(const std::string& expr) {
-    std::stack<int> stk;
-    std::stringstream ss(expr);
-    std::string token;
-    while (ss >> token) {
-        if (std::isdigit(token[0]) || (token[0] == '-' && token.size() > 1)) {
-            stk.push(std::stoi(token));
-        } else {
-            int b = stk.top(); stk.pop();
-            int a = stk.top(); stk.pop();
-            if (token == ""+"") stk.push(a + b);
-            else if (token == ""-"") stk.push(a - b);
-            else if (token == ""*"") stk.push(a * b);
-            else if (token == ""/"") stk.push(a / b);
-        }
-    }
-    return stk.top();
-}","Input: ""2 3 +"" → Output: 5","Input: ""10 5 -"" → Output: 5","Input: ""15 3 /"" → Output: 5","Input: ""2 3 * 1 +"" → Output: 7"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This stack implementation has a memory leak in `pop`. Fix it.
-Buggy Code:
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int val) : data(val), next(nullptr) {}
-};
+using namespace std;
+
 class Stack {
 private:
-    Node* topNode;
+    vector<int> data;
 public:
-    Stack() : topNode(nullptr) {}
-    void push(int value) {
-        Node* newNode = new Node(value);
-        newNode->next = topNode;
-        topNode = newNode;
+    void push(int x) {
+        data.push_back(x);
     }
-    int pop() {
-        if (topNode == nullptr) return -1;
-        int value = topNode->data;
-        topNode = topNode->next;
-        // Missing delete
-        return value;
+    void pop() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+            data.pop_back();
+        } else {
+            cout << ""Empty"" << endl;
+        }
+    }
+    void peek() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
     }
 };
-Input Format: Operations
-Output Format: int
-Example: Input: push(1), pop() → Output: 1","#include <iostream>
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int val) : data(val), next(nullptr) {}
-};
+
+int main() {
+    int N;
+    cin >> N;
+    Stack stack;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""push"") {
+            int x;
+            cin >> x;
+            stack.push(x);
+        } else if (command == ""pop"") {
+            stack.pop();
+        } else if (command == ""peek"") {
+            stack.peek();
+        }
+    }
+    return 0;
+}","Input: 3
+push 1
+push 2
+pop → Output: 2","Input: 2
+push 5
+peek → Output: 5","Input: 1
+pop → Output: Empty","Input: 4
+push 10
+push 20
+pop
+peek → Output: 20
+10"
+CSCI 207,C++,Stacks,LIFO,Hard,Debug and Correct,"The following C++ code is intended to implement a stack but contains an error in the pop operation. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <vector>
+using namespace std;
 class Stack {
 private:
-    Node* topNode;
+    vector<int> data;
 public:
-    Stack() : topNode(nullptr) {}
-    ~Stack() { while (!isEmpty()) pop(); }
-    void push(int value) {
-        Node* newNode = new Node(value);
-        newNode->next = topNode;
-        topNode = newNode;
+    void push(int x) {
+        data.push_back(x);
     }
-    int pop() {
-        if (topNode == nullptr) return -1;
-        int value = topNode->data;
-        Node* temp = topNode;
-        topNode = topNode->next;
-        delete temp;
-        return value;
-    }
-    bool isEmpty() const { return topNode == nullptr; }
-};","Input: push(1), pop() → Output: 1",Input: pop() on empty → Output: -1,"Input: push(1), push(2), pop(), pop() → Output: 2, 1","Input: push(0), pop() → Output: 0"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This delimiter matching function always returns true. Fix it.
-Buggy Code:
-bool isBalanced(const std::string& s) {
-    std::stack<char> stk;
-    for (char c : s) {
-        if (c == '(') stk.push(c);
-        else if (c == ')') stk.pop();
-    }
-    return true;
-}
-Input Format: std::string
-Output Format: bool
-Example: Input: ""()"" → Output: true","#include <stack>
-#include <string>
-bool isBalanced(const std::string& s) {
-    std::stack<char> stk;
-    for (char c : s) {
-        if (c == '(' || c == '[' || c == '{') stk.push(c);
-        else if (c == ')' && !stk.empty() && stk.top() == '(') stk.pop();
-        else if (c == ']' && !stk.empty() && stk.top() == '[') stk.pop();
-        else if (c == '}' && !stk.empty() && stk.top() == '{') stk.pop();
-        else if (c == ')' || c == ']' || c == '}') return false;
-    }
-    return stk.empty();
-}","Input: ""()"" → Output: true","Input: ""("" → Output: false","Input: ""{]"" → Output: false","Input: ""({[]})"" → Output: true"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This stack implementation uses incorrect logic for `topEl`. Fix it.
-Buggy Code:
-class ArrayStack {
-private:
-    std::vector<int> data;
-public:
-    int topEl() const {
-        return data.empty() ? -1 : data[0];
-    }
-    // Other operations
-};
-Input Format: Operations
-Output Format: int
-Example: Input: push(1), push(2), topEl() → Output: 2","#include <vector>
-class ArrayStack {
-private:
-    std::vector<int> data;
-public:
-    int topEl() const {
-        return data.empty() ? -1 : data.back();
-    }
-    void push(int value) { data.push_back(value); }
-    int pop() { if (data.empty()) return -1; int val = data.back(); data.pop_back(); return val; }
-    bool isEmpty() const { return data.empty(); }
-    void clear() { data.clear(); }
-};","Input: push(1), push(2), topEl() → Output: 2",Input: topEl() on empty → Output: -1,"Input: push(0), topEl() → Output: 0","Input: push(-1), push(1), topEl() → Output: 1"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This postfix evaluator has incorrect operator handling. Fix it.
-Buggy Code:
-int evaluatePostfix(const std::string& expr) {
-    std::stack<int> stk;
-    for (char c : expr) {
-        if (std::isdigit(c)) stk.push(c - '0');
-        else {
-            int a = stk.top(); stk.pop();
-            int b = stk.top(); stk.pop();
-            if (c == '+') stk.push(a + b);
-            // Incorrect for other operators
-        }
-    }
-    return stk.top();
-}
-Input Format: std::string
-Output Format: int
-Example: Input: ""2 3 +"" → Output: 5","#include <stack>
-#include <string>
-#include <sstream>
-int evaluatePostfix(const std::string& expr) {
-    std::stack<int> stk;
-    std::stringstream ss(expr);
-    std::string token;
-    while (ss >> token) {
-        if (std::isdigit(token[0]) || (token[0] == '-' && token.size() > 1)) {
-            stk.push(std::stoi(token));
+    void pop() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+            // Missing pop_back()
         } else {
-            int b = stk.top(); stk.pop();
-            int a = stk.top(); stk.pop();
-            if (token == ""+"") stk.push(a + b);
-            else if (token == ""-"") stk.push(a - b);
-            else if (token == ""*"") stk.push(a * b);
-            else if (token == ""/"") stk.push(a / b);
+            cout << ""Empty"" << endl;
         }
     }
-    return stk.top();
-}","Input: ""2 3 +"" → Output: 5","Input: ""10 2 -"" → Output: 8","Input: ""5 4 *"" → Output: 20","Input: ""15 5 /"" → Output: 3"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This min stack implementation does not update min correctly. Fix it.
-Buggy Code:
-class MinStack {
-private:
-    std::stack<int> stk;
-    int minVal;
-public:
-    MinStack() : minVal(std::numeric_limits<int>::max()) {}
-    void push(int value) {
-        stk.push(value);
-        if (value < minVal) minVal = value;
-    }
-    int pop() {
-        if (stk.empty()) return -1;
-        int value = stk.top();
-        stk.pop();
-        return value;
-    }
-    int min() const { return minVal; }
-};
-Input Format: Operations
-Output Format: int
-Example: Input: push(3), push(1), min() → Output: 1","#include <stack>
-#include <utility>
-class MinStack {
-private:
-    std::stack<std::pair<int, int>> stk;
-public:
-    void push(int value) {
-        int newMin = stk.empty() ? value : std::min(value, stk.top().second);
-        stk.push({value, newMin});
-    }
-    int pop() {
-        if (stk.empty()) return -1;
-        int value = stk.top().first;
-        stk.pop();
-        return value;
-    }
-    int min() const { return stk.empty() ? -1 : stk.top().second; }
-};","Input: push(3), push(1), min() → Output: 1","Input: push(2), pop(), min() → Output: -1","Input: push(1), push(2), min() → Output: 1","Input: push(-1), push(0), min() → Output: -1"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This large number addition has incorrect carry handling. Fix it.
-Buggy Code:
-std::string addLargeNumbers(const std::string& a, const std::string& b) {
-    std::stack<int> s1, s2;
-    for (char c : a) s1.push(c - '0');
-    for (char c : b) s2.push(c - '0');
-    std::stack<int> result;
-    int carry = 0;
-    while (!s1.empty() || !s2.empty()) {
-        int sum = carry;
-        if (!s1.empty()) sum += s1.top(); s1.pop();
-        if (!s2.empty()) sum += s2.top(); s2.pop();
-        carry = sum / 10;
-        result.push(sum % 10);
-    }
-    std::string res;
-    while (!result.empty()) {
-        res += std::to_string(result.top());
-        result.pop();
-    }
-    return res;
-}
-Input Format: Two std::string
-Output Format: std::string
-Example: Input: ""999"", ""1"" → Output: ""1000""","#include <stack>
-#include <string>
-std::string addLargeNumbers(const std::string& a, const std::string& b) {
-    std::stack<int> s1, s2;
-    for (char c : a) s1.push(c - '0');
-    for (char c : b) s2.push(c - '0');
-    std::stack<int> result;
-    int carry = 0;
-    while (!s1.empty() || !s2.empty() || carry) {
-        int sum = carry;
-        if (!s1.empty()) { sum += s1.top(); s1.pop(); }
-        if (!s2.empty()) { sum += s2.top(); s2.pop(); }
-        carry = sum / 10;
-        result.push(sum % 10);
-    }
-    std::string res;
-    while (!result.empty()) {
-        res += std::to_string(result.top());
-        result.pop();
-    }
-    return res;
-}","Input: ""999"", ""1"" → Output: ""1000""","Input: ""123"", ""456"" → Output: ""579""","Input: ""0"", ""0"" → Output: ""0""","Input: ""9999"", ""1"" → Output: ""10000"""
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This stack clear function does not free memory. Fix it.
-Buggy Code:
-class LinkedStack {
-private:
-    Node* topNode;
-public:
-    LinkedStack() : topNode(nullptr) {}
-    void clear() { topNode = nullptr; }
-};
-Input Format: Operations
-Output Format: None
-Example: Input: push(1), clear(), isEmpty() → Output: true","#include <iostream>
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int val) : data(val), next(nullptr) {}
-};
-class LinkedStack {
-private:
-    Node* topNode;
-public:
-    LinkedStack() : topNode(nullptr) {}
-    ~LinkedStack() { clear(); }
-    void clear() {
-        while (!isEmpty()) pop();
-    }
-    void push(int value) {
-        Node* newNode = new Node(value);
-        newNode->next = topNode;
-        topNode = newNode;
-    }
-    int pop() {
-        if (isEmpty()) return -1;
-        int value = topNode->data;
-        Node* temp = topNode;
-        topNode = topNode->next;
-        delete temp;
-        return value;
-    }
-    bool isEmpty() const { return topNode == nullptr; }
-};","Input: push(1), clear(), isEmpty() → Output: true",Input: clear() on empty → No action,"Input: push(1), push(2), clear(), push(3), topEl() → Output: 3","Input: push(1), pop(), clear(), isEmpty() → Output: true"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This stack implementation uses incorrect logic for `isEmpty`. Fix it.
-Buggy Code:
-class ArrayStack {
-private:
-    std::vector<int> data;
-public:
-    bool isEmpty() const { return data.size() == 0; }
-    void clear() { data.resize(0); }
-};
-Input Format: Operations
-Output Format: bool
-Example: Input: isEmpty() on empty stack → Output: true","#include <vector>
-class ArrayStack {
-private:
-    std::vector<int> data;
-public:
-    bool isEmpty() const { return data.empty(); }
-    void push(int value) { data.push_back(value); }
-    int pop() { if (data.empty()) return -1; int val = data.back(); data.pop_back(); return val; }
-    int topEl() const { return data.empty() ? -1 : data.back(); }
-    void clear() { data.clear(); }
-};",Input: isEmpty() on empty → Output: true,"Input: push(1), isEmpty() → Output: false","Input: push(1), pop(), isEmpty() → Output: true","Input: clear(), isEmpty() → Output: true"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This stack implementation has incorrect `pop` logic. Fix it.
-Buggy Code:
-class LinkedStack {
-private:
-    Node* topNode;
-public:
-    LinkedStack() : topNode(nullptr) {}
-    int pop() {
-        if (topNode == nullptr) return -1;
-        int value = topNode->data;
-        delete topNode;
-        topNode = topNode->next;
-        return value;
+    void peek() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
     }
 };
-Input Format: Operations
-Output Format: int
-Example: Input: push(1), pop() → Output: 1","#include <iostream>
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int val) : data(val), next(nullptr) {}
-};
-class LinkedStack {
-private:
-    Node* topNode;
-public:
-    LinkedStack() : topNode(nullptr) {}
-    ~LinkedStack() { while (!isEmpty()) pop(); }
-    int pop() {
-        if (topNode == nullptr) return -1;
-        int value = topNode->data;
-        Node* temp = topNode;
-        topNode = topNode->next;
-        delete temp;
-        return value;
-    }
-    void push(int value) {
-        Node* newNode = new Node(value);
-        newNode->next = topNode;
-        topNode = newNode;
-    }
-    bool isEmpty() const { return topNode == nullptr; }
-};","Input: push(1), pop() → Output: 1",Input: pop() on empty → Output: -1,"Input: push(1), push(2), pop(), pop() → Output: 2, 1","Input: push(0), pop() → Output: 0"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Debug and Correct,"Description: This delimiter matching function handles only one type of delimiter. Fix it.
-Buggy Code:
-bool isBalanced(const std::string& s) {
-    std::stack<char> stk;
-    for (char c : s) {
-        if (c == '(') stk.push(c);
-        else if (c == ')' && !stk.empty()) stk.pop();
-        else if (c == ')') return false;
-    }
-    return stk.empty();
-}
-Input Format: std::string
-Output Format: bool
-Example: Input: ""({[]})"" → Output: true","#include <stack>
-#include <string>
-bool isBalanced(const std::string& s) {
-    std::stack<char> stk;
-    for (char c : s) {
-        if (c == '(' || c == '[' || c == '{') stk.push(c);
-        else if (c == ')' && !stk.empty() && stk.top() == '(') stk.pop();
-        else if (c == ']' && !stk.empty() && stk.top() == '[') stk.pop();
-        else if (c == '}' && !stk.empty() && stk.top() == '{') stk.pop();
-        else if (c == ')' || c == ']' || c == '}') return false;
-    }
-    return stk.empty();
-}","Input: ""({[]})"" → Output: true","Input: ""([)]"" → Output: false","Input: """" → Output: true","Input: ""{"" → Output: false"
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
 int main() {
-    std::stack<int> s;
+    int N;
+    cin >> N;
+    Stack stack;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""push"") {
+            int x;
+            cin >> x;
+            stack.push(x);
+        } else if (command == ""pop"") {
+            stack.pop();
+        } else if (command == ""peek"") {
+            stack.peek();
+        }
+    }
+    return 0;
+}","#include <iostream>
+#include <vector>
+using namespace std;
+class Stack {
+private:
+    vector<int> data;
+public:
+    void push(int x) {
+        data.push_back(x);
+    }
+    void pop() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+            data.pop_back();  // Corrected: added pop_back()
+        } else {
+            cout << ""Empty"" << endl;
+        }
+    }
+    void peek() {
+        if (!data.empty()) {
+            cout << data.back() << endl;
+        } else {
+            cout << ""Empty"" << endl;
+        }
+    }
+};
+int main() {
+    int N;
+    cin >> N;
+    Stack stack;
+    for (int i = 0; i < N; i++) {
+        string command;
+        cin >> command;
+        if (command == ""push"") {
+            int x;
+            cin >> x;
+            stack.push(x);
+        } else if (command == ""pop"") {
+            stack.pop();
+        } else if (command == ""peek"") {
+            stack.peek();
+        }
+    }
+    return 0;
+}","Input: 3
+push 1
+push 2
+pop → Output: 2","Input: 2
+push 5
+peek → Output: 5","Input: 1
+pop → Output: Empty","Input: 4
+push 10
+push 20
+pop
+peek → Output: 20
+10"
+CSCI 207,C++,Stacks,LIFO,Easy,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+    stack<int> s;
     s.push(1);
     s.push(2);
-    std::cout << s.top() << "" "";
+    cout << s.top() << endl;
     s.pop();
-    std::cout << s.top() << std::endl;
+    cout << s.top() << endl;
     return 0;
-}
-Prompt: What is the output of the following code?",2 1,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<char> s;
-    s.push('(');
-    s.push('[');
-    s.pop();
-    std::cout << s.top() << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",(,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    s.push(3);
-    s.push(5);
-    s.push(2);
-    s.pop();
-    std::cout << s.size() << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",2,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    s.push(1);
-    s.push(2);
-    while (!s.empty()) s.pop();
-    std::cout << (s.empty() ? ""Empty"" : ""Not Empty"") << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",Empty,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    s.push(10);
-    s.push(20);
-    int a = s.top();
-    s.pop();
-    int b = s.top();
-    std::cout << a << "" "" << b << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",20 10,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<std::string> s;
-    s.push(""Hello"");
-    s.push(""World"");
-    std::cout << s.top() << std::endl;
-    s.pop();
-    std::cout << s.top() << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?","World
-Hello",None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    for (int i = 0; i < 5; ++i) s.push(i);
-    while (!s.empty()) {
-        std::cout << s.top() << "" "";
-        s.pop();
-    }
-    std::cout << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",4 3 2 1 0,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    s.push(1);
-    s.push(2);
-    s.push(3);
-    s.pop();
-    s.push(4);
-    std::cout << s.top() << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",4,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<char> s;
-    s.push('a');
-    s.push('b');
-    s.push('c');
-    while (!s.empty()) {
-        std::cout << s.top();
-        s.pop();
-    }
-    return 0;
-}
-Prompt: What is the output of the following code?",cba,None,None,None,None
-CSCI 207,C++,Lecture 6: Stacks,"LIFO, Stack Operations, Implementations, Applications",Trace and Find Output,"Code Snippet:
-#include <stack>
-#include <iostream>
-int main() {
-    std::stack<int> s;
-    s.push(10);
-    s.push(20);
-    s.push(30);
-    s.pop();
-    s.push(40);
-    std::cout << s.top() << "" "" << s.size() << std::endl;
-    return 0;
-}
-Prompt: What is the output of the following code?",40 3,None,None,None,None
+}","2
+1",None,None,None,None

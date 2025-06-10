@@ -1,0 +1,180 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Data Structures,Self-Referential Structures Dynamic Memory Allocation linked list,Medium,Complete Code,"Write a C program that:
+1. Defines a struct for a singly linked list node with an integer value and a pointer to the next node.
+2. Reads an integer N (1 <= N <= 100).
+3. Reads N integers and creates a linked list with N nodes, each containing one integer.
+4. Prints the values in the linked list in order.
+
+Input Format:
+- First line: integer N
+- Second line: N space-separated integers.
+
+Output Format: N integers separated by spaces.
+Constraints: 1 <= N <= 100, -1000 <= integers <= 1000
+Example:
+Input:
+3
+1 2 3
+Output:
+1 2 3","#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+
+Node* createNode(int value) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    return newNode;
+}
+
+int main() {
+    int N, value;
+    scanf(""%d"", &N);
+    Node* head = NULL;
+    Node* current = NULL;
+    for (int i = 0; i < N; i++) {
+        scanf(""%d"", &value);
+        Node* newNode = createNode(value);
+        if (head == NULL) {
+            head = newNode;
+            current = head;
+        } else {
+            current->next = newNode;
+            current = newNode;
+        }
+    }
+    current = head;
+    while (current != NULL) {
+        printf(""%d "", current->data);
+        current = current->next;
+    }
+    printf(""\n"");
+    // Free memory (omitted for brevity)
+    return 0;
+}","Input: 3
+1 2 3 → Output: 1 2 3","Input: 2
+10 20 → Output: 10 20","Input: 1
+5 → Output: 5","Input: 4
+4 3 2 1 → Output: 4 3 2 1"
+CSCI 112,C,Data Structures,Self-Referential Structures Dynamic Memory Allocation linked list,Hard,Debug and Correct,"The following C code is intended to insert nodes at the front of a linked list and print the list, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+void insertFront(Node* head, int value) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->data = value;
+    newNode->next = head;
+    head = newNode;  // Error: head not updated outside function
+}
+void printList(Node* head) {
+    Node* current = head;
+    while (current != NULL) {
+        printf(""%d "", current->data);
+        current = current->next;
+    }
+    printf(""\n"");
+}
+int main() {
+    int N, value;
+    scanf(""%d"", &N);
+    Node* head = NULL;
+    for (int i = 0; i < N; i++) {
+        scanf(""%d"", &value);
+        insertFront(head, value);
+    }
+    printList(head);
+    return 0;
+}","#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+void insertFront(Node** head, int value) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->data = value;
+    newNode->next = *head;
+    *head = newNode;
+}
+void printList(Node* head) {
+    Node* current = head;
+    while (current != NULL) {
+        printf(""%d "", current->data);
+        current = current->next;
+    }
+    printf(""\n"");
+}
+int main() {
+    int N, value;
+    scanf(""%d"", &N);
+    Node* head = NULL;
+    for (int i = 0; i < N; i++) {
+        scanf(""%d"", &value);
+        insertFront(&head, value);
+    }
+    printList(head);
+    // Free memory (omitted for brevity)
+    return 0;
+}","Input: 3
+1 2 3 → Output: 3 2 1","Input: 2
+10 20 → Output: 20 10","Input: 1
+5 → Output: 5","Input: 4
+4 3 2 1 → Output: 1 2 3 4"
+CSCI 112,C,Data Structures,Self-Referential Structures Dynamic Memory Allocation linked list,Easy,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+int main() {
+    Node* node = (Node*)malloc(sizeof(Node));
+    node->data = 42;
+    node->next = NULL;
+    printf(""%d\n"", node->data);
+    free(node);
+    return 0;
+}",42,None,None,None,None
+CSCI 112,C,Data Structures,Self-Referential Structures Dynamic Memory Allocation linked list,Hard,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+Node* insertEnd(Node* head, int value) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    if (head == NULL) {
+        return newNode;
+    }
+    Node* current = head;
+    while (current->next != NULL) {
+        current = current->next;
+    }
+    current->next = newNode;
+    return head;
+}
+int main() {
+    Node* head = NULL;
+    head = insertEnd(head, 1);
+    head = insertEnd(head, 2);
+    head = insertEnd(head, 3);
+    Node* current = head;
+    while (current != NULL) {
+        printf(""%d "", current->data);
+        current = current->next;
+    }
+    printf(""\n"");
+    return 0;
+}",1 2 3,None,None,None,None

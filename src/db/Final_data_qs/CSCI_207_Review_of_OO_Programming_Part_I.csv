@@ -1,0 +1,65 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Review of OO Programming Part I,Classes and objects member functions,Easy,Debug and Correct,"The following C++ code defines a class 'Square' to compute its area, but it has an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+class Square {
+private:
+    int side;
+public:
+    Square(int s) {
+        side = s  // Error: missing semicolon
+    }
+    int getArea() {
+        return side * side;
+    }
+};
+int main() {
+    int s;
+    cin >> s;
+    Square sq(s);
+    cout << sq.getArea() << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+class Square {
+private:
+    int side;
+public:
+    Square(int s) {
+        side = s;  // Corrected: added semicolon
+    }
+    int getArea() {
+        return side * side;
+    }
+};
+int main() {
+    int s;
+    cin >> s;
+    Square sq(s);
+    cout << sq.getArea() << endl;
+    return 0;
+}",Input: 3 → Output: 9,Input: 1 → Output: 1,Input: 5 → Output: 25,Input: 4 → Output: 16
+CSCI 207,C++,Review of OO Programming Part I,Classes and objects member functions,Medium,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Counter {
+private:
+    int count;
+public:
+    Counter() : count(0) {}
+    void increment() {
+        count++;
+    }
+    int getCount() const {
+        return count;
+    }
+};
+int main() {
+    Counter c;
+    c.increment();
+    c.increment();
+    cout << c.getCount() << endl;
+    return 0;
+}",2,None,None,None,None

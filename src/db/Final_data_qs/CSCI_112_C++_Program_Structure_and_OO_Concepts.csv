@@ -1,0 +1,105 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C++,C++ Program Structure and OO Concepts,Classes Constructors Destructors,Easy,Complete Code,"Write a C++ program that defines a class Rectangle with private attributes length and width. Include a constructor to initialize them and a method to calculate the area. The program reads length and width from the user and prints the area.
+
+Input Format: Two integers (length width).
+Output Format: A single integer (area).
+Constraints: 1 <= length, width <= 100
+Example:
+Input: 5 3
+Output: 15","#include <iostream>
+using namespace std;
+class Rectangle {
+private:
+    int length, width;
+public:
+    Rectangle(int l, int w) {
+        length = l;
+        width = w;
+    }
+    int area() {
+        return length * width;
+    }
+};
+int main() {
+    int l, w;
+    cin >> l >> w;
+    Rectangle rect(l, w);
+    cout << rect.area() << endl;
+    return 0;
+}",Input: 4 5 → Output: 20,Input: 10 2 → Output: 20,Input: 1 1 → Output: 1,Input: 7 8 → Output: 56
+CSCI 112,C++,C++ Program Structure and OO Concepts,Classes Constructors Destructors,Medium,Debug and Correct,"The following C++ code defines a class Point and attempts to calculate the distance from origin (0,0), but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <cmath>
+using namespace std;
+class Point {
+private:
+    int x, y;
+public:
+    Point(int xCoord, int yCoord) {
+        x = xCoord;
+        y = yCoord;
+    }
+    double distance() {
+        return sqrt(x * x + y * y);
+    }
+};
+int main() {
+    int x, y;
+    cin >> x >> y;
+    Point p(x, y);
+    cout << p.distance() << endl;
+    return 0;
+}","#include <iostream>
+#include <cmath>
+using namespace std;
+class Point {
+private:
+    int x, y;
+public:
+    Point(int xCoord, int yCoord) : x(xCoord), y(yCoord) {}
+    double distance() {
+        return sqrt(x * x + y * y);
+    }
+};
+int main() {
+    int x, y;
+    cin >> x >> y;
+    Point p(x, y);
+    cout << p.distance() << endl;
+    return 0;
+}",Input: 3 4 → Output: 5,Input: 0 5 → Output: 5,Input: 1 1 → Output: 1.41421,Input: 6 8 → Output: 10
+CSCI 112,C++,C++ Program Structure and OO Concepts,Classes Constructors Destructors,Easy,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Box {
+private:
+    int size;
+public:
+    Box(int s) { size = s; }
+    int getSize() { return size; }
+};
+int main() {
+    Box b(10);
+    cout << b.getSize() << endl;
+    return 0;
+}",10,None,None,None,None
+CSCI 112,C++,C++ Program Structure and OO Concepts,Classes Constructors Destructors,Medium,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Counter {
+private:
+    int count;
+public:
+    Counter() { count = 0; }
+    void increment() { count++; }
+    int getCount() { return count; }
+};
+int main() {
+    Counter c;
+    c.increment();
+    c.increment();
+    cout << c.getCount() << endl;
+    return 0;
+}",2,None,None,None,None

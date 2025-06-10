@@ -1,0 +1,124 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Sorting,Quadratic (Insertion Bubble Selection) Logarithmic (Quicksort) Linear (Counting),Easy,Complete Code,"Implement bubble sort in C++ to sort an array in ascending order. Read N (1 ≤ N ≤ 100), followed by N integers, and print the sorted array.
+
+Input Format:
+- First line: integer N
+- Second line: N integers
+Output Format: Space-separated sorted integers
+Constraints: 1 ≤ N ≤ 100, -1000 ≤ integers ≤ 1000
+Example:
+Input:
+5
+5 2 4 1 3
+Output:
+1 2 3 4 5","#include <iostream>
+#include <vector>
+using namespace std;
+
+void bubbleSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> arr(N);
+    for (int i = 0; i < N; i++) {
+        cin >> arr[i];
+    }
+    bubbleSort(arr);
+    for (int i = 0; i < N; i++) {
+        cout << arr[i];
+        if (i < N - 1) cout << "" "";
+    }
+    return 0;
+}","Input: 5
+5 2 4 1 3 → Output: 1 2 3 4 5","Input: 3
+3 1 2 → Output: 1 2 3","Input: 1
+1 → Output: 1","Input: 4
+4 3 2 1 → Output: 1 2 3 4"
+CSCI 207,C++,Sorting,Quadratic (Insertion Bubble Selection) Logarithmic (Quicksort) Linear (Counting),Easy,Debug and Correct,"The following C++ code for selection sort has an error in the swap logic. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <vector>
+using namespace std;
+void selectionSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIdx]) minIdx = j;
+        }
+        arr[i] = arr[minIdx];  // Incorrect: overwrites without swapping
+    }
+}
+int main() {
+    int N;
+    cin >> N;
+    vector<int> arr(N);
+    for (int i = 0; i < N; i++) {
+        cin >> arr[i];
+    }
+    selectionSort(arr);
+    for (int i = 0; i < N; i++) {
+        cout << arr[i];
+        if (i < N - 1) cout << "" "";
+    }
+    return 0;
+}","#include <iostream>
+#include <vector>
+using namespace std;
+void selectionSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIdx]) minIdx = j;
+        }
+        swap(arr[i], arr[minIdx]);  // Corrected: proper swap
+    }
+}
+int main() {
+    int N;
+    cin >> N;
+    vector<int> arr(N);
+    for (int i = 0; i < N; i++) {
+        cin >> arr[i];
+    }
+    selectionSort(arr);
+    for (int i = 0; i < N; i++) {
+        cout << arr[i];
+        if (i < N - 1) cout << "" "";
+    }
+    return 0;
+}","Input: 5
+5 2 4 1 3 → Output: 1 2 3 4 5","Input: 3
+3 1 2 → Output: 1 2 3","Input: 1
+1 → Output: 1","Input: 4
+4 3 2 1 → Output: 1 2 3 4"
+CSCI 207,C++,Sorting,Quadratic (Insertion Bubble Selection) Logarithmic (Quicksort) Linear (Counting),Medium,Trace and Find Output,"Trace the steps of insertion sort on the array [4, 2, 5, 1] and determine the array after the second iteration (after inserting the third element). Output the array as space-separated integers.
+
+Code for reference:
+#include <iostream>
+#include <vector>
+using namespace std;
+void insertionSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}",2 4 5 1,None,None,None,None

@@ -1,24 +1,24 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp, BookOpen, CheckCircle, XCircle, Info, Clock, Award, Flame, Code, Play, Send, Terminal, Languages, BarChart2 } from 'lucide-react';
-
+import { 
+  ChevronDown, ChevronUp, BookOpen, CheckCircle, XCircle, 
+  Info, Clock, Award, Flame, Code, Play, Send, Terminal, 
+  Languages, BarChart2, HelpCircle
+} from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
 } from 'recharts';
-
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { studentServices } from '../services/api';
-
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { solarizedlight } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { dracula } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { solarizedlight, dracula } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
-// Add SUPPORTED_LANGUAGES at the top
+// Supported programming languages
 const SUPPORTED_LANGUAGES = ['python', 'java', 'cpp', 'c'];
 
 interface MarkdownRendererProps {
@@ -28,9 +28,66 @@ interface MarkdownRendererProps {
   isCodeBlock?: boolean;
   allowCopy?: boolean;
   className?: string;
+  isQuestion?: boolean;
 }
 
-const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, language = 'python', fontSize = 'medium', isCodeBlock = false, allowCopy = false, className }) => {
+// Updated SolutionTextarea memoized component to manage its own state
+const SolutionTextarea = React.memo(({ value: initialValue, onChange, disabled, placeholder, className, style, ...props }: any) => {
+  const [localValue, setLocalValue] = useState(initialValue);
+
+  // Keep local state in sync with initialValue prop when it changes externally
+  useEffect(() => {
+    setLocalValue(initialValue);
+  }, [initialValue]);
+
+  const handleLocalChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setLocalValue(e.target.value);
+    // Do NOT call parent onChange here to prevent frequent re-renders
+  };
+
+  const handleBlur = () => {
+    // Update parent state only when textarea loses focus and value has changed
+    if (onChange && localValue !== initialValue) {
+      onChange(localValue);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Handle Tab for indentation internally
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const target = e.target as HTMLTextAreaElement;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const value = target.value;
+      const newValue = value.substring(0, start) + '  ' + value.substring(end);
+      setLocalValue(newValue);
+      // Manually update cursor position after state update
+      // Needs a slight delay to allow state to update in some cases
+      setTimeout(() => { target.selectionStart = start + 2; target.selectionEnd = start + 2; }, 0);
+    }
+    // Do NOT call parent onKeyDown for standard keys to prevent frequent re-renders
+    // Only handle specific keys like Tab if needed internally.
+  };
+
+  return (
+    <textarea
+      value={localValue}
+      onChange={handleLocalChange}
+      onKeyDown={handleKeyDown} // Use internal keydown handler
+      onBlur={handleBlur} // Add onBlur handler
+      className={className}
+      placeholder={placeholder}
+      spellCheck="false"
+      disabled={disabled}
+      // Add wrapping styles directly to the textarea
+      style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', overflowWrap: 'anywhere', ...style }}
+      {...props} // Pass any other props
+    />
+  );
+});
+
+const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, language = 'python', fontSize = 'medium', isCodeBlock = false, allowCopy = false, className, isQuestion }) => {
   if (!content) return null;
 
   const fontSizeClass = fontSize === 'small' ? 'text-sm' : fontSize === 'large' ? 'text-lg' : 'text-base';
@@ -52,8 +109,16 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, language =
              language={match[1]}
              PreTag="pre"
              {...props}
-             className={`!bg-gray-100 dark:!bg-gray-800 !p-4 !rounded-lg !overflow-x-auto ${allowCopy ? 'data-[allow-copy=true]' : ''}`}
+             className={`!bg-gray-100 dark:!bg-gray-800 !p-4 !rounded-lg ${allowCopy ? 'data-[allow-copy=true]' : ''} overflow-x-auto`}
              data-allow-copy={allowCopy ? "true" : undefined}
+             wrapLongLines={true}
+             customStyle={{
+               whiteSpace: 'pre-wrap',
+               wordBreak: 'break-word',
+               overflowWrap: 'anywhere',
+               height: 'auto',
+               maxHeight: 'none',
+             }}
            >
              {codeContent}
            </SyntaxHighlighter>
@@ -61,7 +126,8 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, language =
       }
 
       return (
-        <code className={`bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded ${fontSizeClass}`} {...props}>
+        // Keep inline code wrapping if desired, or adjust as needed
+        <code className={`bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded ${fontSizeClass}`} style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'anywhere' }} {...props}>
           {codeContent}
         </code>
       );
@@ -86,18 +152,34 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, language =
 
   const containerClasses = `prose dark:prose-invert max-w-none ${fontSizeClass} ${className || ''}`;
 
+  // Special handling for isCodeBlock case to ensure proper wrapping
   if (isCodeBlock) {
        const codeContent = String(content).replace(/\n$/, '');
         return (
+          <div className="w-full overflow-hidden">
              <SyntaxHighlighter
                 style={getSyntaxHighlighterStyle()}
                 language={language}
                 PreTag="pre"
-                className={`!bg-gray-100 dark:!bg-gray-800 !p-4 !rounded-lg !overflow-x-auto font-mono text-sm ${allowCopy ? 'data-[allow-copy=true]' : ''} ${className || ''}`}
-                 data-allow-copy={allowCopy ? "true" : undefined}
+                className={`!bg-gray-100 dark:!bg-gray-800 !p-4 !rounded-lg font-mono text-sm ${allowCopy ? 'data-[allow-copy=true]' : ''} ${className || ''} !overflow-hidden`}
+                data-allow-copy={allowCopy ? "true" : undefined}
+                wrapLongLines={true}
+                showLineNumbers={false}
+                customStyle={{
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  overflowWrap: 'anywhere',
+                  height: 'auto',
+                  maxHeight: 'none',
+                  overflow: 'visible',
+                  width: '100%',
+                  margin: 0,
+                  padding: '1rem',
+                }}
              >
                {codeContent}
              </SyntaxHighlighter>
+          </div>
         );
   }
 
@@ -159,7 +241,7 @@ interface MCQQuestion extends BaseQuestion {
 type AnyQuestion = CompleteCodeQuestion | TraceQuestion | DebugQuestion | MCQQuestion;
 
 interface CodeEvaluationResult {
-  status: 'success' | 'failed' | 'error' | 'compilation_error' | 'runtime_error' | 'running' | 'submitting';
+  status: 'success' | 'failed' | 'error' | 'compilation_error' | 'runtime_error' | 'running' | 'submitting' | 'awaiting_input';
   isCorrect?: boolean;
   output?: string;
   error?: string;
@@ -177,6 +259,7 @@ interface CodeEvaluationResult {
   currentTestCase?: number;
   totalTestCases?: number;
   progressPhase?: 'compiling' | 'running' | 'finalizing' | 'complete';
+  execution_id?: string;
 }
 
 type CompilerResultState = CodeEvaluationResult | undefined;
@@ -191,6 +274,7 @@ const callBackendExecute = async (
   const cleanedInput = input ? cleanString(input) : '';
   console.log(`Calling backend /api/execute-code (${mode}) for QID: ${questionId}, Lang: ${language}...`);
   try {
+    // Send raw code directly to the server
     const result = await studentServices.executeCode(mode, questionId, code, language, cleanedInput);
     if (!result || typeof result.status !== 'string') {
       console.error("Backend returned unexpected data structure:", result);
@@ -348,6 +432,23 @@ const TestResultsDisplay = React.memo(({ results }: { results: CodeEvaluationRes
   };
   const cleanedResults = cleanOutputStrings(results);
 
+  // Always prioritize showing the input field if status is awaiting_input
+  if (cleanedResults.status === 'awaiting_input') {
+    return (
+      <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700">
+        <h4 className="font-medium text-blue-800 dark:text-blue-300 mb-2 flex items-center">
+          <Info className="w-5 h-5 mr-2" /> Waiting for input:
+        </h4>
+        <div className="bg-white dark:bg-gray-800 p-3 rounded border border-blue-200 dark:border-blue-800">
+          <pre data-allow-copy="true" className="whitespace-pre-wrap text-sm overflow-auto max-h-96">{cleanedResults.output || 'Program is waiting for input...'}</pre>
+        </div>
+        <p className="mt-2 text-sm text-blue-600 dark:text-blue-400">
+          Please provide input in the field below to continue execution.
+        </p>
+      </div>
+    );
+  }
+
   if (cleanedResults.status === 'compilation_error' || cleanedResults.status === 'runtime_error' || cleanedResults.status === 'error') {
       return (
            <div className="mt-4 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border-2 border-red-300 dark:border-red-700">
@@ -463,6 +564,44 @@ const reportStudentActivity = async (
     console.error('Error reporting student activity:', error);
   }
 };
+
+// Input field component for code execution
+const InputField = React.memo(({ onSubmit }: { onSubmit: (input: string) => void }) => {
+  const [input, setInput] = useState('');
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSubmit(input);
+    setInput('');
+  };
+  
+  return (
+    <form onSubmit={handleSubmit} className="mt-4 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-2 border-blue-300 dark:border-blue-700">
+      <div className="flex flex-col space-y-2">
+        <label htmlFor="code-input" className="font-medium text-blue-800 dark:text-blue-300 flex items-center">
+          <Info className="w-4 h-4 mr-2" /> Program is waiting for input:
+        </label>
+        <textarea
+          id="code-input"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          className="w-full p-2 border border-blue-300 dark:border-blue-600 rounded bg-white dark:bg-gray-800 font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          rows={3}
+          placeholder="Enter your input here..."
+          autoFocus
+        />
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium flex items-center transition-colors"
+          >
+            <Send className="w-4 h-4 mr-2" /> Submit Input
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+});
 
 const ExamTest = () => {
   const { isAuthenticated } = useAuth();
@@ -628,14 +767,43 @@ const ExamTest = () => {
           setTestFinished(true);
           return;
       }
-      setCurrentTestQuestions(data.questions);
-      setTotalTestQuestions(data.questions.length);
+
+      // Sort questions to put CSCI 102 first
+      const sortedQuestions = [...data.questions].sort((a, b) => {
+        if (a.course_id === COURSE_CODE && b.course_id !== COURSE_CODE) return -1;
+        if (a.course_id !== COURSE_CODE && b.course_id === COURSE_CODE) return 1;
+        return 0;
+      });
+
+      setCurrentTestQuestions(sortedQuestions);
+      setTotalTestQuestions(sortedQuestions.length);
       const initialUserCode: { [key: number]: string } = {};
       const initialSelectedLanguages: { [key: number]: string } = {};
       const initialUserTextAnswers: { [key: number]: string } = {};
-      data.questions.forEach((q: AnyQuestion) => {
-           if (q.type === 'complete-code' || q.type === 'debug') {
+      
+      sortedQuestions.forEach((q: AnyQuestion) => {
+           if (q.type === 'complete-code') {
                initialUserCode[q.id] = '';
+               initialSelectedLanguages[q.id] = q.language || 'python';
+           } else if (q.type === 'debug') {
+               // For debug questions, extract the buggy code and set it as initial code
+               const debugQuestion = q as DebugQuestion;
+               let extractedCode = '';
+               
+               // Enhanced regex to extract code between "Incorrect Code:" and "Input Format:"
+               const debugCodeMatch = debugQuestion.debugCorrectTask.match(/(?:Incorrect Code:|Buggy Code:)(.*?)(?:Input Format:|Input:|$)/s);
+               if (debugCodeMatch && debugCodeMatch[1]) {
+                 // Clean up the extracted code - remove markdown code blocks and extra whitespace
+                 let codeContent = debugCodeMatch[1].trim();
+                 
+                 // Remove markdown code block syntax if present
+                 codeContent = codeContent.replace(/^```[\w]*\s*\n?/gm, '').replace(/\n?```$/gm, '');
+                 
+                 // Clean up leading/trailing whitespace but preserve internal formatting
+                 extractedCode = codeContent.trim();
+               }
+               
+               initialUserCode[q.id] = extractedCode;
                initialSelectedLanguages[q.id] = q.language || 'python';
            }
            if (q.type === 'trace' || q.type === 'mcq') {
@@ -800,34 +968,137 @@ const ExamTest = () => {
      }
   };
 
-  const handleRunCode = async (questionId: number) => {
+  const handleRunCode = async (questionId: number, userInput?: string) => {
     if (!isTestActive || testFinished) return;
     const question = currentTestQuestions.find(q => q.id === questionId);
     if (!question || (question.type !== 'complete-code' && question.type !== 'debug')) return;
-    const originalCode = userCode[question.id] || '';
-    if (!originalCode.trim()) { toast.error('Please enter some code first.'); return; }
+    
+    const rawCode = userCode[question.id] || '';
+    if (!rawCode.trim() && !userInput) { toast.error('Please enter some code first.'); return; }
 
-    const code = originalCode;
     const language = question.language || selectedLanguages[question.id] || 'python';
     const toastId = `run-${question.type}-${questionId}`;
-    toast.loading(`Running ${question.type === 'debug' ? 'debug' : 'code'}...`, { id: toastId });
+    
+    // Get the current result to check if we're continuing execution
+    const currentResult = compilerResults[questionId];
+    const isAwaitingInput = currentResult?.status === 'awaiting_input';
+    
+    // If we're not providing input to an awaiting execution, show loading toast
+    if (!isAwaitingInput || !userInput) {
+      toast.loading(`Running ${question.type === 'debug' ? 'debug' : 'code'}...`, { id: toastId });
+    }
 
     try {
       setIsRunningCode(prev => ({ ...prev, [questionId]: true }));
-      setCompilerResults(prev => ({ ...prev, [questionId]: { status: 'running', output: 'Running your code...', phases: [{name: 'Execution', status: 'running', message: 'Sending code to server for execution...'}]} as CodeEvaluationResult }));
-      const results = await callBackendExecute('run', questionId, code, language, '');
-      setCompilerResults(prev => ({ ...prev, [questionId]: results }));
-      reportStudentActivity(questionId, question.type, originalCode, false, question);
+      
+      // If we're not continuing execution, update the UI to show running state
+      if (!isAwaitingInput || !userInput) {
+        setCompilerResults(prev => ({ 
+          ...prev, 
+          [questionId]: { 
+            status: 'running', 
+            output: 'Running your code...', 
+            phases: [{name: 'Execution', status: 'running', message: 'Sending code to server for execution...'}]
+          } as CodeEvaluationResult 
+        }));
+      }
+      
+      // Execute the code, either fresh or continuing with input
+      const executionResult = await studentServices.executeCode(
+        'run', 
+        questionId, 
+        rawCode, 
+        language, 
+        userInput || '', 
+        isAwaitingInput && userInput ? currentResult.execution_id : undefined
+      );
+      
+      // Check if the error might actually be an input request
+      if (executionResult.status === 'error' && executionResult.error) {
+        const errorMsg = executionResult.error.toLowerCase();
+        if (errorMsg.includes('eof') || 
+            errorMsg.includes('end of file') || 
+            errorMsg.includes('no input') || 
+            errorMsg.includes('waiting for input') ||
+            errorMsg.includes('input expected')) {
+          
+          // Convert this to an awaiting_input status
+          executionResult.status = 'awaiting_input';
+          executionResult.error = null;
+          
+          // Update phases if they exist
+          if (executionResult.phases && executionResult.phases.length > 0) {
+            const executionPhase = executionResult.phases.find((p: { name: string; status: string; message: string }) => p.name === 'Execution');
+            if (executionPhase) {
+              executionPhase.status = 'running';
+              executionPhase.message = 'Waiting for input...';
+            }
+          }
+          
+          toast.success('Code is waiting for input...', { id: toastId });
+        }
+      }
+      
+      setCompilerResults(prev => ({ ...prev, [questionId]: executionResult }));
+      
+      // Only report activity if this is a fresh execution, not input continuation
+      if (!isAwaitingInput || !userInput) {
+        reportStudentActivity(questionId, question.type, rawCode, false, question);
+      }
 
-      if (results.status === 'error') { toast.error(results.error || 'Error running code', { id: toastId }); }
-      else if (results.status === 'compilation_error') { toast.error('Compilation Failed', { id: toastId }); }
-      else if (results.status === 'runtime_error') { toast.error('Runtime Error', { id: toastId }); }
-      else { toast.success('Code executed', { id: toastId }); }
+      if (executionResult.status === 'error') { 
+        toast.error(executionResult.error || 'Error running code', { id: toastId }); 
+      } else if (executionResult.status === 'compilation_error') { 
+        toast.error('Compilation Failed', { id: toastId }); 
+      } else if (executionResult.status === 'runtime_error') { 
+        toast.error('Runtime Error', { id: toastId }); 
+      } else if (executionResult.status === 'awaiting_input') {
+        toast.success('Code is waiting for input...', { id: toastId });
+      } else { 
+        toast.success('Code executed', { id: toastId }); 
+      }
     } catch (error: any) {
       console.error(`Exception during code execution (run mode) for question ${questionId}:`, error);
       toast.error(`Error: ${error.message || 'Unknown error'}`, { id: toastId });
-       setCompilerResults(prev => ({ ...prev, [questionId]: { status: 'error', error: `Network or server error during run: ${error instanceof Error ? error.message : String(error)}`, phases: [{ name: 'Execution', status: 'error', message: `Failed: ${error instanceof Error ? error.message : String(error)}` }] } as CodeEvaluationResult }));
-    } finally { setIsRunningCode(prev => ({ ...prev, [questionId]: false })); }
+      setCompilerResults(prev => ({ 
+        ...prev, 
+        [questionId]: { 
+          status: 'error', 
+          error: `Network or server error during run: ${error instanceof Error ? error.message : String(error)}`, 
+          phases: [{ 
+            name: 'Execution', 
+            status: 'error', 
+            message: `Failed: ${error instanceof Error ? error.message : String(error)}` 
+          }] 
+        } as CodeEvaluationResult 
+      }));
+    } finally { 
+      setIsRunningCode(prev => ({ ...prev, [questionId]: false })); 
+    }
+  };
+  
+  const handleInputSubmit = (questionId: number, input: string) => {
+    if (!input.trim()) {
+      toast.error('Please enter input before submitting');
+      return;
+    }
+    
+    // Add a newline to the input if it doesn't have one
+    const formattedInput = input.endsWith('\n') ? input : input + '\n';
+    
+    // Get the current result to append the input to the output
+    const currentResult = compilerResults[questionId];
+    if (currentResult?.status === 'awaiting_input') {
+      // Update the UI to show the input in the output
+      setCompilerResults(prev => {
+        const updatedResult = { ...prev[questionId] } as CodeEvaluationResult;
+        updatedResult.output = (updatedResult.output || '') + formattedInput;
+        return { ...prev, [questionId]: updatedResult };
+      });
+      
+      // Continue execution with the input
+      handleRunCode(questionId, formattedInput);
+    }
   };
 
   const handleSubmitCode = async (questionId: number) => {
@@ -838,8 +1109,8 @@ const ExamTest = () => {
     if (!isDebug && answeredQuestions.has(questionId)) { toast.error("You have already submitted a solution for this question."); return; }
     if (question.type !== 'complete-code' && question.type !== 'debug') { toast.error(`Cannot submit code for question type: ${question.type}`); return; }
 
-    const code = userCode[question.id] || '';
-    if (!code.trim()) { toast.error('Please enter some code first.'); return; }
+    const rawCode = userCode[question.id] || '';
+    if (!rawCode.trim()) { toast.error('Please enter some code first.'); return; }
 
     const language = question.language || selectedLanguages[question.id] || 'python';
     const toastId = `submit-${question.type}-${questionId}`;
@@ -847,18 +1118,19 @@ const ExamTest = () => {
 
     try {
       setIsSubmittingCode(prev => ({ ...prev, [questionId]: true }));
-        setCompilerResults(prev => ({ ...prev, [questionId]: { status: 'submitting', summary: 'Submitting solution...', phases: [{ name: 'Submission', status: 'running', message: 'Sending solution to server...'}]} as CodeEvaluationResult }));
+      setCompilerResults(prev => ({ ...prev, [questionId]: { status: 'submitting', summary: 'Submitting solution...', phases: [{ name: 'Submission', status: 'running', message: 'Sending solution to server...'}]} as CodeEvaluationResult }));
 
-      const codeToSubmit = code;
       let result: CodeEvaluationResult;
 
       if (question.type === 'debug') {
-          result = await studentServices.debugSubmission(questionId, codeToSubmit, language);
+          // For debug questions, send raw code directly to debug submission
+          result = await studentServices.debugSubmission(questionId, rawCode, language);
       } else {
-        result = await callBackendExecute('submit', questionId, codeToSubmit, language);
+        // For other questions, send raw code directly to execute with 'submit' mode
+        result = await studentServices.executeCode('submit', questionId, rawCode, language);
       }
       setCompilerResults(prev => ({ ...prev, [questionId]: result }));
-      reportStudentActivity(questionId, question.type, code, result.isCorrect || false, question);
+      reportStudentActivity(questionId, question.type, rawCode, result.isCorrect || false, question);
       toast.dismiss(toastId);
 
       if (result.status === 'success') {
@@ -939,23 +1211,77 @@ const ExamTest = () => {
       if (isTestActive && !testFinished) { e.preventDefault(); toast.error('Right-clicking is disabled during the test.', { id: 'context-disabled', duration: 1000 }); }
    };
 
+  // Modify security-related useEffect
+  useEffect(() => {
+    if (isTestActive && !testFinished) {
+      // Prevent opening developer tools
+      const preventDevTools = (e: KeyboardEvent) => {
+        if (
+          (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) ||
+          (e.ctrlKey && e.shiftKey && e.key === 'C') ||
+          (e.key === 'F12') ||
+          (e.ctrlKey && e.shiftKey && e.key === 'K')
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      };
+
+      // Prevent right-click
+      const preventContextMenu = (e: MouseEvent) => {
+        const target = e.target as HTMLElement;
+        if (!target.closest('[data-allow-copy="true"]')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      };
+
+      // Prevent copy/paste
+      const preventCopyPaste = (e: ClipboardEvent) => {
+        const target = e.target as HTMLElement;
+        if (!target.closest('[data-allow-copy="true"]')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      };
+
+      // Add event listeners with capture phase
+      document.addEventListener('keydown', preventDevTools, true);
+      document.addEventListener('contextmenu', preventContextMenu, true);
+      document.addEventListener('copy', preventCopyPaste, true);
+      document.addEventListener('paste', preventCopyPaste, true);
+      document.addEventListener('cut', preventCopyPaste, true);
+
+      // Cleanup function
+      return () => {
+        document.removeEventListener('keydown', preventDevTools, true);
+        document.removeEventListener('contextmenu', preventContextMenu, true);
+        document.removeEventListener('copy', preventCopyPaste, true);
+        document.removeEventListener('paste', preventCopyPaste, true);
+        document.removeEventListener('cut', preventCopyPaste, true);
+      };
+    }
+  }, [isTestActive, testFinished]);
+
+  // Modify handleKeyDown to be more strict
   const handleKeyDown = (e: React.KeyboardEvent) => {
     const target = e.target as HTMLElement;
     if (target.closest('[data-allow-shortcuts="true"]')) { return; }
     if (isTestActive && !testFinished) {
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'x' || e.key === 'a' || e.key === 'p' || e.key === 's' || e.key === 'z' || e.key === 'y'))
-      {
-          e.preventDefault();
-           if(e.key === 'c') toast.error('Copying is disabled during the test.', { id: 'copy-disabled', duration: 1000 });
-           else if(e.key === 'v') toast.error('Pasting is disabled during the test.', { id: 'paste-disabled', duration: 1000 });
-           else if(e.key === 'x') toast.error('Cutting is disabled during the test.', { id: 'cut-disabled', duration: 1000 });
-           else if(e.key === 'a') toast.error('Select All is disabled during the test.', { id: 'selectall-disabled', duration: 1000 });
-           else if(e.key === 's') toast.error('Saving is not allowed during the test.', { id: 'save-disabled', duration: 1000 });
-           else toast.error(`Keyboard shortcut Ctrl/Cmd+${e.key.toUpperCase()} is disabled.`, { id: 'shortcut-disabled', duration: 1000 });
+      if (
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) ||
+        (e.ctrlKey && e.shiftKey && e.key === 'C') ||
+        (e.key === 'F12') ||
+        (e.ctrlKey && e.shiftKey && e.key === 'K') ||
+        ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'x' || e.key === 'a' || e.key === 'p' || e.key === 's' || e.key === 'z' || e.key === 'y'))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
       }
-        if (e.key === 'F12') { e.preventDefault(); toast.error('Developer tools are disabled during the test.', { id: 'f12-disabled', duration: 1000 }); }
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'J')) { e.preventDefault(); toast.error('Developer tools are disabled during the test.', { id: 'dev-tools-disabled', duration: 1000 }); }
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'C') { e.preventDefault(); toast.error('Developer tools (Inspect) are disabled during the test.', { id: 'inspect-disabled', duration: 1000 }); }
     }
   };
 
@@ -978,11 +1304,15 @@ const ExamTest = () => {
            }
        }
 
+      // Sort course_id to prioritize CSCI 102
+      const courseId = question.course_id || 'Unknown Course';
+      const displayCourseId = courseId === 'CSCI 102' ? courseId : `Other - ${courseId}`;
+
       return (
-         <div key={question.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+         <div key={question.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden w-full">
             <div className={`px-6 py-4 border-b-2 font-semibold text-white flex items-center justify-between ${headerColorClass}`}>
                   <h2 className="text-xl">
-                    {questionSequentialNumber}. {question.course_id || 'Unknown Course'} - {question.category}
+                    {questionSequentialNumber}. {displayCourseId} - {question.category}
                   </h2>
                   {isSubmitted && (<span className="ml-3">{(results?.status !== 'error' && results?.isCorrect === true) ? <CheckCircle className="h-6 w-6 text-white" /> : <XCircle className="h-6 w-6 text-white" />}</span>)}
            </div>
@@ -1029,112 +1359,512 @@ const ExamTest = () => {
         const showLanguageDropdown = question.type === 'complete-code' || question.type === 'debug';
         return (
             <>
-                <div className="mb-6">
-                   <div className="flex justify-between items-start">
-                     <MarkdownRenderer content={question.question} language={selectedLanguage} fontSize="large" className="font-bold text-gray-900 dark:text-white" />
-                      {showLanguageDropdown && (
-                         <div className="relative inline-block text-left">
-                           <button type="button" onClick={() => { if (isInteractable) setOpenDropdowns(prev => ({ ...prev, [question.id]: !prev[question.id] })); }} className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600`}>
-                             <Languages className="w-4 h-4" /><span>{selectedLanguage.toUpperCase()}</span>{(question.language && question.language.toLowerCase() !== selectedLanguage) && <span className="ml-1 text-xs text-yellow-600 dark:text-yellow-400">(Required)</span>}{isInteractable && (openDropdowns[question.id] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />)}
-                           </button>
-                           {isInteractable && openDropdowns[question.id] && (
-                             <div className="absolute right-0 mt-1 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-10">
-                               {[...new Set([...SUPPORTED_LANGUAGES, question.language || ''])].filter(Boolean).map(lang => (
-                                 <button key={lang} onClick={() => { handleLanguageChange(question.id, lang); setOpenDropdowns(prev => ({ ...prev, [question.id]: false })); }} className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-600 ${selectedLanguage === lang ? 'bg-gray-100 dark:bg-gray-600' : ''} text-gray-800 dark:text-gray-200`}>{lang.toUpperCase()} {(question.language && question.language.toLowerCase() === lang) ? '(Required)' : ''}</button>
-                               ))}
-                             </div>
-                           )}
-                         </div>
-                      )}
-                   </div>
-                 </div>
-                 {question.type === 'complete-code' && renderCompleteCodeContent(question as CompleteCodeQuestion, selectedLanguage, isInteractable, areButtonsDisabled, results)}
-                 {question.type === 'debug' && renderDebugCodeContent(question as DebugQuestion, selectedLanguage, isInteractable, areButtonsDisabled, results)}
-                 {question.type === 'trace' && renderTraceContent(question as TraceQuestion, isInteractable, isSubmitAnswerDisabled, results)}
-                 {question.type === 'mcq' && renderMcqContent(question as MCQQuestion, isInteractable, isSubmitAnswerDisabled, results)}
+                <div className="mb-8">
+                    <div className="flex justify-between items-start">
+                        <div className="flex-1 mr-4">
+                          {/* Enhanced question display with better formatting */}
+                          <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-lg p-6">
+                            <h3 className="font-bold text-indigo-800 dark:text-indigo-200 text-xl mb-4 flex items-center">
+                              <HelpCircle className="w-6 h-6 mr-2" />
+                              Question
+                            </h3>
+                            <div className="text-indigo-700 dark:text-indigo-300 leading-relaxed whitespace-pre-line text-lg">
+                              {question.question}
+                            </div>
+                          </div>
+                        </div>
+                        {showLanguageDropdown && (
+                            <div className="relative inline-block text-left">
+                                <button type="button" onClick={() => { if (isInteractable) setOpenDropdowns(prev => ({ ...prev, [question.id]: !prev[question.id] })); }} className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600`}>
+                                    <Languages className="w-4 h-4" /><span>{selectedLanguage.toUpperCase()}</span>{(question.language && question.language.toLowerCase() !== selectedLanguage) && <span className="ml-1 text-xs text-yellow-600 dark:text-yellow-400">(Required)</span>}{isInteractable && (openDropdowns[question.id] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />)}
+                                </button>
+                                {isInteractable && openDropdowns[question.id] && (
+                                    <div className="absolute right-0 mt-1 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-10">
+                                        {[...new Set([...SUPPORTED_LANGUAGES, question.language || ''])].filter(Boolean).map(lang => (
+                                            <button key={lang} onClick={() => { handleLanguageChange(question.id, lang); setOpenDropdowns(prev => ({ ...prev, [question.id]: false })); }} className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-600 ${selectedLanguage === lang ? 'bg-gray-100 dark:bg-gray-600' : ''} text-gray-800 dark:text-gray-200`}>{lang.toUpperCase()} {(question.language && question.language.toLowerCase() === lang) ? '(Required)' : ''}</button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+                {question.type === 'complete-code' && renderCompleteCodeContent(question as CompleteCodeQuestion, selectedLanguage, isInteractable, areButtonsDisabled, results)}
+                {question.type === 'debug' && renderDebugCodeContent(question as DebugQuestion, selectedLanguage, isInteractable, areButtonsDisabled, results)}
+                {question.type === 'trace' && renderTraceContent(question as TraceQuestion, isInteractable, isSubmitAnswerDisabled, results)}
+                {question.type === 'mcq' && renderMcqContent(question as MCQQuestion, isInteractable, isSubmitAnswerDisabled, results)}
             </>
         );
     };
 
     const renderCompleteCodeContent = (question: CompleteCodeQuestion, selectedLanguage: string, isInteractable: boolean, areButtonsDisabled: boolean, results: CodeEvaluationResult | undefined) => {
+        // Parse the complete code task content to separate description and format info
+        const parseCompleteCodeContent = (content: string) => {
+          // Look for title and description
+          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
+          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Input Format:|Input:|$)/s);
+          
+          // Look for input/output format
+          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s);
+          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|Constraints:|$)/s);
+          
+          // Look for example
+          const exampleMatch = content.match(/Example:\s*(.*?)(?:\nConstraints:|$)/s);
+          
+          // Look for constraints
+          const constraintsMatch = content.match(/Constraints:\s*(.*?)$/s);
+          
+          return {
+            title: titleMatch ? titleMatch[1].trim() : '',
+            description: descriptionMatch ? descriptionMatch[1].trim() : '',
+            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
+            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
+            example: exampleMatch ? exampleMatch[1].trim() : '',
+            constraints: constraintsMatch ? constraintsMatch[1].trim() : '',
+            originalContent: content
+          };
+        };
+        
+        const { title, description, inputFormat, outputFormat, example, constraints, originalContent } = parseCompleteCodeContent(question.completeCodeTask || '');
+        
         return (
             <>
-               <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                 <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Code className="w-5 h-5 mr-2 text-blue-500" /> Starter Code:</h4>
-                 <MarkdownRenderer content={question.completeCodeTask || ''} language={selectedLanguage} fontSize="medium" isCodeBlock={true} allowCopy={true} />
-               </div>
-              <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                <div className="flex justify-between items-center mb-2"><h4 className="font-medium text-gray-900 dark:text-white">Your Code</h4></div>
-                <div className="font-mono text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                  <textarea value={userCode[question.id] ?? ''} onChange={(e) => handleCodeChange(question.id, e.target.value)} onKeyDown={(e) => handleTabKey(e, question.id)} className={`w-full h-96 p-4 font-mono text-sm bg-white dark:bg-gray-800 border-0 rounded-lg focus:ring-0 resize-none overflow-y-scroll ${isInteractable ? '' : 'cursor-not-allowed'}`} placeholder={`Write your ${selectedLanguage.toUpperCase()} code here...`} spellCheck="false" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} disabled={!isInteractable} />
+                <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <h4 className="font-medium text-gray-900 dark:text-white text-xl mb-6 flex items-center">
+                      <Code className="w-6 h-6 mr-3 text-blue-500" /> Starter Code:
+                    </h4>
+                    
+                    {/* Title */}
+                    {title && (
+                      <div className="mb-6">
+                        <h5 className="font-bold text-gray-900 dark:text-white text-2xl mb-3">{title}</h5>
+                      </div>
+                    )}
+                    
+                    {/* Description - Enhanced */}
+                    {description && (
+                      <div className="mb-8">
+                        <div className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg whitespace-pre-line">
+                          {description}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Format Information Grid - Enhanced */}
+                    {(inputFormat || outputFormat) && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        {inputFormat && (
+                          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6">
+                            <h6 className="font-bold text-blue-800 dark:text-blue-200 mb-3 text-lg">Input Format:</h6>
+                            <div className="text-blue-700 dark:text-blue-300 text-base whitespace-pre-line leading-relaxed">
+                              {inputFormat}
+                            </div>
+                          </div>
+                        )}
+                        
+                        {outputFormat && (
+                          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-6">
+                            <h6 className="font-bold text-green-800 dark:text-green-200 mb-3 text-lg">Output Format:</h6>
+                            <div className="text-green-700 dark:text-green-300 text-base whitespace-pre-line leading-relaxed">
+                              {outputFormat}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    
+                    {/* Example Section - Enhanced */}
+                    {example && (
+                      <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 mb-6">
+                        <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg">Example:</h6>
+                        <div className="text-yellow-700 dark:text-yellow-300 text-base whitespace-pre-line leading-relaxed">
+                          {example}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Constraints Section - Enhanced */}
+                    {constraints && (
+                      <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-6 mb-6">
+                        <h6 className="font-bold text-purple-800 dark:text-purple-200 mb-3 text-lg">Constraints:</h6>
+                        <div className="text-purple-700 dark:text-purple-300 text-base whitespace-pre-line leading-relaxed">
+                          {constraints}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Fallback to original content if parsing fails */}
+                    {!title && !description && !inputFormat && !outputFormat && !example && !constraints && (
+                      <MarkdownRenderer 
+                          content={originalContent} 
+                          language={selectedLanguage} 
+                          fontSize="large" 
+                          isCodeBlock={false} 
+                          allowCopy={true}
+                          isQuestion={true}
+                      />
+                    )}
                 </div>
-              </div>
-             {!(testFinished && showExamAnalysis) && (
-                 <div className="flex flex-wrap gap-2">
-                   <button onClick={() => handleRunCode(question.id)} className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled={areButtonsDisabled || !userCode[question.id]}>
-                     {isRunningCode[question.id] || (results?.status === 'running' && results?.phases?.[0]?.name === 'Execution') ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Running...</>) : (<><Play className="w-4 h-4 mr-2" /> Run Code</>)}
-                   </button>
-                   <button onClick={() => handleSubmitCode(question.id)} className="flex items-center justify-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled={areButtonsDisabled || !userCode[question.id]}>
-                     {isSubmittingCode[question.id] || results?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit</>)}
-                   </button>
-                 </div>
-             )}
-             {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-4"><TestResultsDisplay results={results} /></div>)}
-             {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running...'}</p></div>)}
-           </>
+                <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div className="flex justify-between items-center mb-4"><h4 className="font-medium text-gray-900 dark:text-white text-lg">Your Code</h4></div>
+                    <div className="font-mono text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <SolutionTextarea
+                          value={userCode[question.id] ?? ''}
+                          onChange={(value: string) => handleCodeChange(question.id, value)}
+                          className={`w-full h-96 p-4 font-mono text-sm bg-white dark:bg-gray-800 border-0 rounded-lg focus:ring-0 resize-none overflow-y-scroll ${isInteractable ? '' : 'cursor-not-allowed'}`}
+                          placeholder={`Write your ${selectedLanguage.toUpperCase()} code here...`}
+                          disabled={!isInteractable}
+                        />
+                    </div>
+                </div>
+                {!(testFinished && showExamAnalysis) && (
+                    <div className="flex flex-wrap gap-2 mb-4">
+                        <button onClick={() => handleRunCode(question.id)} className="flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base" disabled={areButtonsDisabled || !userCode[question.id]}>
+                            {isRunningCode[question.id] || (results?.status === 'running' && results?.phases?.[0]?.name === 'Execution') ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Running...</>) : (<><Play className="w-4 h-4 mr-2" /> Run Code</>)}
+                        </button>
+                        <button onClick={() => handleSubmitCode(question.id)} className="flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base" disabled={areButtonsDisabled || !userCode[question.id]}>
+                            {isSubmittingCode[question.id] || results?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit</>)}
+                        </button>
+                    </div>
+                )}
+                {results && results.status === 'awaiting_input' && (
+                    <InputField onSubmit={(input) => handleInputSubmit(question.id, input)} />
+                )}
+                {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-6"><TestResultsDisplay results={results} /></div>)}
+                {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running...'}</p></div>)}
+            </>
         );
     };
 
      const renderDebugCodeContent = (question: DebugQuestion, selectedLanguage: string, isInteractable: boolean, areButtonsDisabled: boolean, results: CodeEvaluationResult | undefined) => {
-         return (
+        // Get the current code value (should already contain extracted buggy code from initialization)
+        const codeValue = userCode[question.id] || '';
+        
+        // Enhanced parsing for debug content with better structure detection
+        const parseDebugContent = (content: string) => {
+          // Look for title and description
+          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
+          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Incorrect Code:|Buggy Code:|Input Format:|Input:|$)/s);
+          
+          // Look for buggy/incorrect code
+          const buggyCodeMatch = content.match(/(?:Incorrect Code:|Buggy Code:)\s*(.*?)(?:\nInput Format:|Input:|Output Format:|Output:|$)/s);
+          
+          // Look for input/output format
+          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s);
+          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|Constraints:|$)/s);
+          
+          // Look for example
+          const exampleMatch = content.match(/Example:\s*(.*?)(?:\nConstraints:|$)/s);
+          
+          // Look for constraints
+          const constraintsMatch = content.match(/Constraints:\s*(.*?)$/s);
+          
+          // Clean buggy code if found
+          let cleanedBuggyCode = '';
+          if (buggyCodeMatch && buggyCodeMatch[1]) {
+            cleanedBuggyCode = buggyCodeMatch[1].trim()
+              .replace(/^```[\w]*\s*\n?/gm, '')
+              .replace(/\n?```$/gm, '')
+              .trim();
+          }
+          
+          return {
+            title: titleMatch ? titleMatch[1].trim() : '',
+            description: descriptionMatch ? descriptionMatch[1].trim() : '',
+            buggyCode: cleanedBuggyCode,
+            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
+            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
+            example: exampleMatch ? exampleMatch[1].trim() : '',
+            constraints: constraintsMatch ? constraintsMatch[1].trim() : '',
+            originalContent: content
+          };
+        };
+        
+        const { title, description, buggyCode, inputFormat, outputFormat, example, constraints, originalContent } = parseDebugContent(question.debugCorrectTask || '');
+        
+        return (
             <>
-              <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                <div className="flex justify-between items-center mb-2"><h4 className="font-medium text-gray-900 dark:text-white flex items-center"><Code className="w-5 h-5 mr-2 text-red-500" /> Code with Bugs:</h4></div>
-                <MarkdownRenderer content={question.debugCorrectTask || ''} language={selectedLanguage} fontSize="medium" isCodeBlock={true} allowCopy={true} />
+              <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div className="flex justify-between items-center mb-6">
+                  <h4 className="font-medium text-gray-900 dark:text-white text-xl flex items-center">
+                    <Code className="w-6 h-6 mr-3 text-red-500" /> Code with Bugs:
+                  </h4>
+                </div>
+                
+                {/* Title */}
+                {title && (
+                  <div className="mb-6">
+                    <h5 className="font-bold text-gray-900 dark:text-white text-2xl mb-3">{title}</h5>
+                  </div>
+                )}
+                
+                {/* Description Section - Enhanced */}
+                {description && (
+                  <div className="mb-8">
+                    <div className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg whitespace-pre-line">
+                      {description}
+                    </div>
+                  </div>
+                )}
+                
+                {/* Buggy Code Section - Enhanced */}
+                {buggyCode && (
+                  <div className="mb-6">
+                    <h5 className="font-semibold text-red-800 dark:text-red-200 mb-4 text-lg flex items-center">
+                      <XCircle className="w-5 h-5 mr-2" />
+                      Incorrect Code:
+                    </h5>
+                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
+                      <MarkdownRenderer 
+                          content={buggyCode} 
+                          language={selectedLanguage} 
+                          fontSize="medium" 
+                          isCodeBlock={true} 
+                          allowCopy={true}
+                          isQuestion={true}
+                          className="font-mono text-base"
+                      />
+                    </div>
+                  </div>
+                )}
+                
+                {/* Format Information Grid - Enhanced */}
+                {(inputFormat || outputFormat) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    {inputFormat && (
+                      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6">
+                        <h6 className="font-bold text-blue-800 dark:text-blue-200 mb-3 text-lg">Input Format:</h6>
+                        <div className="text-blue-700 dark:text-blue-300 text-base whitespace-pre-line leading-relaxed">
+                          {inputFormat}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {outputFormat && (
+                      <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-6">
+                        <h6 className="font-bold text-green-800 dark:text-green-200 mb-3 text-lg">Output Format:</h6>
+                        <div className="text-green-700 dark:text-green-300 text-base whitespace-pre-line leading-relaxed">
+                          {outputFormat}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+                
+                {/* Example Section - Enhanced */}
+                {example && (
+                  <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 mb-6">
+                    <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg">Example:</h6>
+                    <div className="text-yellow-700 dark:text-yellow-300 text-base whitespace-pre-line leading-relaxed">
+                      {example}
+                    </div>
+                  </div>
+                )}
+                
+                {/* Constraints Section - Enhanced */}
+                {constraints && (
+                  <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-6 mb-6">
+                    <h6 className="font-bold text-purple-800 dark:text-purple-200 mb-3 text-lg">Constraints:</h6>
+                    <div className="text-purple-700 dark:text-purple-300 text-base whitespace-pre-line leading-relaxed">
+                      {constraints}
+                    </div>
+                  </div>
+                )}
+                
+                {/* Fallback to original content if parsing fails */}
+                {!title && !description && !buggyCode && !inputFormat && !outputFormat && !example && !constraints && (
+                  <MarkdownRenderer 
+                      content={originalContent} 
+                      language={selectedLanguage} 
+                      fontSize="large" 
+                      isCodeBlock={false} 
+                      allowCopy={true}
+                      isQuestion={true}
+                  />
+                )}
               </div>
-              <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                <div className="flex justify-between items-center mb-2"><h4 className="font-medium text-gray-900 dark:text-white">Your Fixed Solution</h4></div>
+              <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div className="flex justify-between items-center mb-4"><h4 className="font-medium text-gray-900 dark:text-white text-lg">Your Fixed Solution</h4></div>
                 <div className="font-mono text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                  <textarea value={userCode[question.id] ?? ''} onChange={(e) => handleCodeChange(question.id, e.target.value)} onKeyDown={(e) => handleTabKey(e, question.id)} className={`w-full h-96 p-4 font-mono text-sm bg-white dark:bg-gray-800 border-0 rounded-lg focus:ring-0 resize-none overflow-y-scroll ${isInteractable ? '' : 'cursor-not-allowed'}`} placeholder={`Fix the bugs in the code above...`} spellCheck="false" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} disabled={!isInteractable} />
+                  <SolutionTextarea
+                    value={codeValue}
+                    onChange={(value: string) => handleCodeChange(question.id, value)}
+                    className={`w-full h-96 p-4 font-mono text-sm bg-white dark:bg-gray-800 border-0 rounded-lg focus:ring-0 resize-none overflow-y-scroll ${isInteractable ? '' : 'cursor-not-allowed'}`}
+                    placeholder={`Fix the bugs in the code above...`}
+                    disabled={!isInteractable}
+                  />
                 </div>
               </div>
               {!(testFinished && showExamAnalysis) && (
-                  <div className="flex flex-wrap gap-2">
-                    <button onClick={() => handleRunCode(question.id)} className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled={areButtonsDisabled || !userCode[question.id]}>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    <button onClick={() => handleRunCode(question.id)} className="flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base" disabled={areButtonsDisabled || !codeValue}>
                       {isRunningCode[question.id] || (results?.status === 'running' && results?.phases?.[0]?.name === 'Execution') ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Running...</>) : (<><Play className="w-4 h-4 mr-2" /> Run Code</>)}
                     </button>
-                    <button onClick={() => handleSubmitCode(question.id)} className="flex items-center justify-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled={areButtonsDisabled || !userCode[question.id]}>
+                    <button onClick={() => handleSubmitCode(question.id)} className="flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base" disabled={areButtonsDisabled || !codeValue}>
                       {isSubmittingCode[question.id] || results?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit</>)}
                     </button>
                   </div>
               )}
-             {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-4"><TestResultsDisplay results={results} /></div>)}
-             {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running...'}</p></div>)}
+              {results && results.status === 'awaiting_input' && (
+                <InputField onSubmit={(input) => handleInputSubmit(question.id, input)} />
+              )}
+             {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-6"><TestResultsDisplay results={results} /></div>)}
+             {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running...'}</p></div>)}
           </>
           );
      };
 
      const renderTraceContent = (question: TraceQuestion, isInteractable: boolean, isSubmitAnswerDisabled: boolean, results: CodeEvaluationResult | undefined) => {
+        // Enhanced parsing for trace content with better structure detection
+        const parseTraceContent = (content: string) => {
+          // Look for title and description
+          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
+          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Input:|Input Format:|```|$)/s);
+          
+          // Look for the actual code to trace (could be in code blocks or after description)
+          const codeMatch = content.match(/```[\w]*\s*\n(.*?)\n```/s) || 
+                           content.match(/(?:Description:.*?)?\n\n(.*?)(?:\nInput Format:|Input:|$)/s);
+          
+          // Look for input format
+          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s) ||
+                                  content.match(/Input:\s*(.*?)(?:\nOutput:|$)/s);
+          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|$)/s) ||
+                                   content.match(/Output:\s*(.*?)(?:\nExample:|$)/s);
+          
+          // Look for example
+          const exampleMatch = content.match(/Example:\s*(.*?)$/s);
+          
+          return {
+            title: titleMatch ? titleMatch[1].trim() : '',
+            description: descriptionMatch ? descriptionMatch[1].trim() : '',
+            code: codeMatch ? codeMatch[1].trim() : '',
+            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
+            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
+            example: exampleMatch ? exampleMatch[1].trim() : '',
+            originalContent: content
+          };
+        };
+        
+        const { title, description, code, inputFormat, outputFormat, example, originalContent } = parseTraceContent(question.traceFindOutputTask || '');
+        
           return (
                <>
-                 <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                   <h4 className="font-medium text-gray-900 dark:text-white mb-4">Code to Analyze:</h4>
-                   <MarkdownRenderer content={question.traceFindOutputTask || ''} language={question.language || 'python'} fontSize="medium" isCodeBlock={true} allowCopy={true} />
+                 <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                   <h4 className="font-medium text-gray-900 dark:text-white text-xl mb-6 flex items-center">
+                     <Terminal className="w-6 h-6 mr-3 text-purple-500" /> Code to Analyze:
+                   </h4>
+                   
+                   {/* Title */}
+                   {title && (
+                     <div className="mb-6">
+                       <h5 className="font-bold text-gray-900 dark:text-white text-2xl mb-3">{title}</h5>
+                     </div>
+                   )}
+                   
+                   {/* Description - Enhanced */}
+                   {description && (
+                     <div className="mb-8">
+                       <div className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg whitespace-pre-line">
+                         {description}
+                       </div>
+                     </div>
+                   )}
+                   
+                   {/* Code Section - Enhanced */}
+                   {code && (
+                     <div className="mb-8">
+                       <h5 className="font-semibold text-purple-800 dark:text-purple-200 mb-4 text-lg flex items-center">
+                         <Code className="w-5 h-5 mr-2" />
+                         Code to Trace:
+                       </h5>
+                       <div className="bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg p-6">
+                         <MarkdownRenderer 
+                             content={code} 
+                             language={question.language || 'python'} 
+                             fontSize="large" 
+                             isCodeBlock={true} 
+                             allowCopy={true}
+                             isQuestion={true}
+                         />
+                       </div>
+                     </div>
+                   )}
+                   
+                   {/* Format Information Grid - Enhanced */}
+                   {(inputFormat || outputFormat) && (
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                       {inputFormat && (
+                         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6">
+                           <h6 className="font-bold text-blue-800 dark:text-blue-200 mb-3 text-lg">Input:</h6>
+                           <div className="text-blue-700 dark:text-blue-300 text-base whitespace-pre-line leading-relaxed">
+                             {inputFormat}
+                           </div>
+                         </div>
+                       )}
+                       
+                       {outputFormat && (
+                         <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-6">
+                           <h6 className="font-bold text-green-800 dark:text-green-200 mb-3 text-lg">Expected Output:</h6>
+                           <div className="text-green-700 dark:text-green-300 text-base whitespace-pre-line leading-relaxed">
+                             {outputFormat}
+                           </div>
+                         </div>
+                       )}
+                     </div>
+                   )}
+                   
+                   {/* Example Section - Enhanced */}
+                   {example && (
+                     <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 mb-6">
+                       <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg">Example:</h6>
+                       <div className="text-yellow-700 dark:text-yellow-300 text-base whitespace-pre-line leading-relaxed">
+                         {example}
+                       </div>
+                     </div>
+                   )}
+                   
+                   {/* Fallback to original content if parsing fails */}
+                   {!title && !description && !code && !inputFormat && !outputFormat && !example && (
+                     <MarkdownRenderer 
+                         content={originalContent} 
+                         language={question.language || 'python'} 
+                         fontSize="large" 
+                         isCodeBlock={true} 
+                         allowCopy={true}
+                         isQuestion={true}
+                     />
+                   )}
                  </div>
-                 <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                   <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center"><Terminal className="w-4 h-4 mr-2" /> Expected Output:</h4>
-                   <textarea value={userTextAnswers[question.id] ?? ''} onChange={(e) => handleTextAnswerChange(question.id, e.target.value)} onKeyDown={(e) => handleTabKey(e, question.id)} className={`w-full h-16 p-4 font-mono text-base border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`} placeholder="Type the exact final output value here..." spellCheck="false" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} disabled={!isInteractable} />
-                   <p className="mt-2 text-sm text-gray-500 dark:text-gray-400"><Info className="inline-block w-4 h-4 mr-1"/> Enter only the final output value that would be produced by the code. Make sure to match the exact format (spacing, capitalization, etc).</p>
+                 <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
+                   <h4 className="font-medium text-gray-900 dark:text-white text-xl mb-4 flex items-center">
+                     <Terminal className="w-6 h-6 mr-3 text-purple-500" /> Your Answer:
+                   </h4>
+                   <div className="font-mono text-base bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                     <SolutionTextarea
+                       value={userTextAnswers[question.id] ?? ''}
+                       onChange={(value: string) => handleTextAnswerChange(question.id, value)}
+                       className={`w-full h-20 p-6 font-mono text-lg border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`}
+                       placeholder="Type the exact final output value here..."
+                       disabled={!isInteractable}
+                     />
+                   </div>
+                   <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                     <p className="text-blue-700 dark:text-blue-300 text-base leading-relaxed">
+                       <Info className="inline-block w-5 h-5 mr-2"/> 
+                       <strong>Instructions:</strong> Enter only the final output value that would be produced by the code. 
+                       Make sure to match the exact format including spacing, capitalization, and punctuation.
+                     </p>
+                   </div>
                  </div>
                  {!(testFinished && showExamAnalysis) && (
-                     <div className="flex flex-wrap gap-2">
-                       <button onClick={() => handleSubmitAnswer(question.id)} className={`flex items-center justify-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed`} disabled={isSubmitAnswerDisabled || results?.status === 'submitting'}>
+                     <div className="flex flex-wrap gap-2 mb-4">
+                       <button onClick={() => handleSubmitAnswer(question.id)} className={`flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base`} disabled={isSubmitAnswerDisabled || results?.status === 'submitting'}>
                          {results?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit Answer</>)}
                        </button>
                      </div>
                  )}
-                 {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-4"><TestResultsDisplay results={results} /></div>)}
-                 {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running trace check...'}</p></div>)}
+                 {results && (results.status !== 'running' && results.status !== 'submitting' || results.output || (results.testResults && results.testResults.length > 0)) && (<div className="mt-6"><TestResultsDisplay results={results} /></div>)}
+                 {results && (results.status === 'running' || results.status === 'submitting') && !results?.output && !(results.testResults && results.testResults.length > 0) && (<div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>{results.status === 'submitting' ? 'Submitting...' : 'Running trace check...'}</p></div>)}
                </>
           );
      };
@@ -1143,32 +1873,40 @@ const ExamTest = () => {
         const mcqResults = compilerResults[question.id];
          return (
             <>
-                 <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg mb-4">
-                   <h4 className="font-medium text-gray-900 dark:text-white mb-2">Your Answer:</h4>
-                    <textarea className={`w-full h-20 p-4 font-mono text-base border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`} value={userTextAnswers[question.id] ?? ''} onChange={(e) => handleTextAnswerChange(question.id, e.target.value)} onKeyDown={(e) => handleTabKey(e, question.id)} placeholder="Enter your answer here (e.g., '8', or 'Option A')..." spellCheck="false" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} disabled={!isInteractable} />
+                 <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
+                   <h4 className="font-medium text-gray-900 dark:text-white text-lg mb-2">Your Answer:</h4>
+                    <div className="font-mono text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                      <SolutionTextarea
+                        className={`w-full h-20 p-4 font-mono text-base border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`}
+                        value={userTextAnswers[question.id] ?? ''}
+                        onChange={(value: string) => handleTextAnswerChange(question.id, value)}
+                        placeholder="Enter your answer here (e.g., '8', or 'Option A')..."
+                        disabled={!isInteractable}
+                      />
+                    </div>
                  </div>
                {!(testFinished && showExamAnalysis) && (
-                   <div className="flex flex-wrap gap-2">
-                     <button onClick={() => handleSubmitAnswer(question.id)} className={`flex items-center justify-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed`} disabled={isSubmitAnswerDisabled || mcqResults?.status === 'submitting'}>
+                   <div className="flex flex-wrap gap-2 mb-4">
+                     <button onClick={() => handleSubmitAnswer(question.id)} className={`flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base`} disabled={isSubmitAnswerDisabled || mcqResults?.status === 'submitting'}>
                          {mcqResults?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit Answer</>)}
                      </button>
                    </div>
                )}
                 {mcqResults && (mcqResults.status !== 'running' && mcqResults.status !== 'submitting' || mcqResults.summary) && (
-                   <div className="mt-4">
+                   <div className="mt-6">
                        <div className={`p-4 rounded-lg ${mcqResults?.isCorrect ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200' : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-200'}`}>
                            <p className="font-semibold flex items-center">{mcqResults?.isCorrect ? <CheckCircle className="h-5 w-5 mr-2" /> : <XCircle className="h-5 w-5 mr-2" />}{mcqResults?.summary || (mcqResults?.isCorrect ? 'Correct' : 'Incorrect')}</p>
                             {mcqResults?.error && (<p className="mt-2 text-sm text-red-600 dark:text-red-400">Error: {mcqResults.error}</p>)}
                        </div>
                    </div>
                 )}
-                 {mcqResults && (mcqResults.status === 'running' || mcqResults.status === 'submitting') && !mcqResults?.summary && (<div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>Checking answer...</p></div>)}
+                 {mcqResults && (mcqResults.status === 'running' || mcqResults.status === 'submitting') && !mcqResults?.summary && (<div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>Checking answer...</p></div>)}
             </>
            );
      };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12 select-none" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} onKeyDown={handleKeyDown}>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12 select-none custom-scrollbar" onCopy={handleCopy} onPaste={handlePaste} onContextMenu={handleContextMenu} onKeyDown={handleKeyDown}>
       <AnimatePresence>
         <motion.div initial={{ y: -100 }} animate={{ y: 0 }} exit={{ y: -100 }} transition={{ duration: 0.3 }} className={`fixed top-0 left-0 right-0 z-50 shadow-lg ${isTestActive || testFinished ? 'bg-purple-700 text-white' : 'bg-gray-200 text-gray-800 dark:bg-gray-800 dark:text-gray-200'}`}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-around gap-4">
@@ -1206,7 +1944,7 @@ const ExamTest = () => {
         </motion.div>
       </AnimatePresence>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-12 pt-24">
         {!isTestActive && !testFinished && !testGenerationError && !isLoading && !showExamAnalysis && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="mb-8 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-gray-700 dark:text-gray-300 prose dark:prose-invert max-w-none">
             <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Instructions:</h3>

@@ -34,6 +34,11 @@ interface User {
   email: string;
   full_name: string;
   role: string;
+  avatar_url?: string;
+  bio?: string;
+  title?: string;
+  department?: string;
+  last_login?: string;
 }
 
 interface AuthResponse {

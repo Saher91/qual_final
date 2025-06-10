@@ -223,7 +223,9 @@ class DatabaseInitializer:
                         test_case_1 TEXT,
                         test_case_2 TEXT,
                         test_case_3 TEXT,
-                        test_case_4 TEXT
+                        test_case_4 TEXT,
+                        Level VARCHAR(50),
+                        time INT DEFAULT 0
                     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 ''')
                 
@@ -308,14 +310,16 @@ class DatabaseInitializer:
                         'TestCase3': 'Test Case 3',
                         'Test_Case_3': 'Test Case 3',
                         'TestCase4': 'Test Case 4',
-                        'Test_Case_4': 'Test Case 4'
+                        'Test_Case_4': 'Test Case 4',
+                        'Level': 'Level',
+                        'Time': 'Time'
                     }
                     
                     # Standardize column names
                     df.rename(columns=column_mapping, inplace=True)
                     
                     # Check required columns
-                    required_columns = ['Course ID', 'Language', 'Topic', 'Description', 'Question Type', 'Question', 'Solution']
+                    required_columns = ['Course ID', 'Language', 'Topic', 'Description', 'Question Type', 'Question', 'Solution', 'Level']
                     missing_columns = [col for col in required_columns if col not in df.columns]
                     
                     if missing_columns:
@@ -339,6 +343,11 @@ class DatabaseInitializer:
                             print(f"Still missing required columns: {', '.join(missing_columns)}")
                             error_count += 1
                             continue
+                    
+                    # Add time column if it doesn't exist
+                    if 'Time' not in df.columns:
+                        print("Adding default 'Time' column with value 2")
+                        df['Time'] = 2  # Set default time to 2 minutes
                     
                     # Ensure all required columns have values (non-empty)
                     for col in required_columns:
@@ -371,14 +380,16 @@ class DatabaseInitializer:
                             test_case_2 = row.get('Test Case 2', '') if 'Test Case 2' in df.columns else ''
                             test_case_3 = row.get('Test Case 3', '') if 'Test Case 3' in df.columns else ''
                             test_case_4 = row.get('Test Case 4', '') if 'Test Case 4' in df.columns else ''
+                            level = row.get('Level', '') if 'Level' in df.columns else ''
+                            time = row.get('Time', 2) if 'Time' in df.columns else 2  # Default to 2 minutes if not specified
                             
                             # Insert into MySQL
                             try:
                                 insert_query = """
                                     INSERT INTO questions 
                                     (course_id, language, topic, description, question_type, question, solution, 
-                                     test_case_1, test_case_2, test_case_3, test_case_4)
-                                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                     test_case_1, test_case_2, test_case_3, test_case_4, Level, time)
+                                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                                 """
                                 
                                 values = (
@@ -392,7 +403,9 @@ class DatabaseInitializer:
                                     str(test_case_1) if test_case_1 else None,
                                     str(test_case_2) if test_case_2 else None,
                                     str(test_case_3) if test_case_3 else None,
-                                    str(test_case_4) if test_case_4 else None
+                                    str(test_case_4) if test_case_4 else None,
+                                    str(level) if level else None,
+                                    int(time) if time else 2
                                 )
                                 
                                 self.cursor.execute(insert_query, values)

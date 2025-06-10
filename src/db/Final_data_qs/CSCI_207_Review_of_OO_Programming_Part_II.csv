@@ -1,0 +1,95 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Review of OO Programming Part II,Getter and Setter Function Overloading Function Templates Generic Classes Inheritance function overriding,Easy,Complete Code,"Define a C++ class 'Student' with a private integer grade, a constructor, and a getter for grade. Write a program that reads a grade, creates a Student, and prints the grade.
+
+Input Format: One integer.
+Output Format: One integer.
+Constraints: 0 <= grade <= 100
+Example:
+Input: 85
+Output: 85","#include <iostream>
+using namespace std;
+
+class Student {
+private:
+    int grade;
+public:
+    Student(int g) : grade(g) {}
+    int getGrade() const {
+        return grade;
+    }
+};
+
+int main() {
+    int g;
+    cin >> g;
+    Student s(g);
+    cout << s.getGrade() << endl;
+    return 0;
+}",Input: 85 → Output: 85,Input: 0 → Output: 0,Input: 100 → Output: 100,Input: 45 → Output: 45
+CSCI 207,C++,Review of OO Programming Part II,Getter and Setter Function Overloading Function Templates Generic Classes Inheritance function overriding,Easy,Debug and Correct,"The following C++ code defines a class 'Item' with a setter, but it has an error. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+using namespace std;
+class Item {
+private:
+    int value;
+public:
+    Item() : value(0) {}
+    void setValue(int v) {
+        value = v
+    }
+    int getValue() {
+        return value;
+    }
+};
+int main() {
+    int v;
+    cin >> v;
+    Item item;
+    item.setValue(v);
+    cout << item.getValue() << endl;
+    return 0;
+}","#include <iostream>
+using namespace std;
+class Item {
+private:
+    int value;
+public:
+    Item() : value(0) {}
+    void setValue(int v) {
+        value = v;  // Corrected: added semicolon
+    }
+    int getValue() {
+        return value;
+    }
+};
+int main() {
+    int v;
+    cin >> v;
+    Item item;
+    item.setValue(v);
+    cout << item.getValue() << endl;
+    return 0;
+}",Input: 10 → Output: 10,Input: 0 → Output: 0,Input: 25 → Output: 25,Input: 99 → Output: 99
+CSCI 207,C++,Review of OO Programming Part II,Getter and Setter Function Overloading Function Templates Generic Classes Inheritance function overriding,Medium,Trace and Find Output,"What is the output of the following C++ code?
+#include <iostream>
+using namespace std;
+class Base {
+public:
+    virtual void show() {
+        cout << ""Base "";
+    }
+};
+class Derived : public Base {
+public:
+    void show() override {
+        cout << ""Derived "";
+    }
+};
+int main() {
+    Base* ptr = new Derived();
+    ptr->show();
+    delete ptr;
+    return 0;
+}",Derived ,None,None,None,None

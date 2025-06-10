@@ -1,0 +1,96 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Introduction to Python,Variables Expressions and Statements. (Scalar Objects Arithmetic CASTing re-bind Math),Easy,Complete Code,"Title: Compute Arithmetic Results
+Description: Write a Python program that takes two integers as input and computes the following:
+1. Sum of the two numbers.
+2. Difference (first minus second).
+3. Product of the two numbers.
+4. Integer division of the first by the second (assume the second number is not zero).
+Use variables to store and print each result on a new line.
+
+Input Format: Two integers separated by a space.
+Output Format: Four lines: sum, difference, product, integer division.
+Example:
+Input: 6 2
+Output:
+8
+4
+12
+3","a, b = map(int, input().split())
+sum_result = a + b
+diff_result = a - b
+prod_result = a * b
+div_result = a // b
+print(sum_result)
+print(diff_result)
+print(prod_result)
+print(div_result)","Input: 6 2 → Output: 8
+4
+12
+3","Input: 10 4 → Output: 14
+6
+40
+2","Input: -5 3 → Output: -2
+-8
+-15
+-2","Input: 0 5 → Output: 5
+-5
+0
+0"
+CSCI 102,Python,Introduction to Python,Variables Expressions and Statements. (Scalar Objects Arithmetic CASTing re-bind Math),Easy,Complete Code,"Title: Type Conversion Challenge
+Description: Write a Python program that takes an integer and a float as input. Perform the following:
+1. Cast the integer to a float and print it.
+2. Cast the float to an integer (truncate decimals) and print it.
+3. Rebind the integer variable to its square (as an integer) and print it.
+
+Input Format: An integer and a float separated by a space.
+Output Format: Three lines: float version of integer, integer version of float, squared integer.
+Example:
+Input: 4 5.7
+Output:
+4.0
+5
+16","a, b = input().split()
+a = int(a)
+b = float(b)
+print(float(a))
+print(int(b))
+a = a * a
+print(a)","Input: 4 5.7 → Output: 4.0
+5
+16","Input: 0 3.2 → Output: 0.0
+3
+0","Input: -2 1.9 → Output: -2.0
+1
+4","Input: 10 0.5 → Output: 10.0
+0
+100"
+CSCI 102,Python,Introduction to Python,Variables Expressions and Statements. (Scalar Objects Arithmetic CASTing re-bind Math),Easy,Debug and Correct,"Title: Fix the Expression Evaluator
+Description: The following code aims to take two integers, compute their sum and product, and print the results. However, it contains errors. Fix the code to work correctly.
+
+Incorrect Code:
+x, y = input().split()
+print(x + y)
+print(x * y)
+
+Input Format: Two integers separated by a space.
+Output Format: Two lines: sum, product.
+Example:
+Input: 3 4
+Output:
+7
+12","x, y = map(int, input().split())
+print(x + y)
+print(x * y)","Input: 3 4 → Output: 7
+12","Input: 5 2 → Output: 7
+10","Input: -1 6 → Output: 5
+-6","Input: 0 8 → Output: 8
+0"
+CSCI 102,Python,Introduction to Python,Variables Expressions and Statements. (Scalar Objects Arithmetic CASTing re-bind Math),Easy,Trace and Find Output,"Title: Trace Variable Rebinding
+Description: What is the output of the following Python code?
+a = 3
+b = 4
+a = a + b
+b = a - b
+print(a)
+print(b)","7
+3",,,,

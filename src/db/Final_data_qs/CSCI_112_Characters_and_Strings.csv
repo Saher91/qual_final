@@ -1,0 +1,63 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 112,C,Characters and Strings,String functions character functions,Easy,Complete Code,"Write a C program that reads a string (max length 100) and prints its length (excluding the null terminator).
+
+Input Format: A single line containing a string (no spaces).
+Output Format: A single integer (the length).
+Constraints: String length <= 100
+Example:
+Input: Hello
+Output: 5","#include <stdio.h>
+int main() {
+    char str[101];
+    scanf(""%s"", str);
+    int len = 0;
+    while (str[len] != '\0') len++;
+    printf(""%d\n"", len);
+    return 0;
+}",Input: Code → Output: 4,Input: CSCI112 → Output: 7,Input: a → Output: 1,Input: Programming → Output: 11
+CSCI 112,C,Characters and Strings,String functions character functions,Medium,Debug and Correct,"The following C code is intended to count the number of vowels (a, e, i, o, u) in a string, but it contains an error. Fix the code.
+
+Incorrect Code:
+#include <stdio.h>
+int main() {
+    char str[101];
+    scanf(""%s"", str);
+    int count = 0, i = 0;
+    while (str[i] != '\0') {
+        if (str[i] == 'a' || 'e' || 'i' || 'o' || 'u') count++;
+        i++;
+    }
+    printf(""%d\n"", count);
+    return 0;
+}","#include <stdio.h>
+int main() {
+    char str[101];
+    scanf(""%s"", str);
+    int count = 0, i = 0;
+    while (str[i] != '\0') {
+        if (str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u') count++;
+        i++;
+    }
+    printf(""%d\n"", count);
+    return 0;
+}",Input: hello → Output: 2,Input: code → Output: 2,Input: sunny → Output: 1,Input: audio → Output: 4
+CSCI 112,C,Characters and Strings,String functions character functions,Easy,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+int main() {
+    char str[] = ""Test"";
+    int i = 0;
+    while (str[i] != '\0') {
+        printf(""%c "", str[i]);
+        i++;
+    }
+    printf(""\n"");
+    return 0;
+}",T e s t ,None,None,None,None
+CSCI 112,C,Characters and Strings,String functions character functions,Medium,Trace and Find Output,"What is the output of the following C code?
+#include <stdio.h>
+#include <ctype.h>
+int main() {
+    char ch = 'a';
+    printf(""%c\n"", toupper(ch));
+    return 0;
+}",A,None,None,None,None

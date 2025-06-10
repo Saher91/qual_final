@@ -28,10 +28,14 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import CourseQuestions from './pages/admin/CourseQuestions';
 import QuestionEditor from './pages/admin/QuestionEditor';
 import QuestionReview from './pages/admin/QuestionReview';
+import UserProfile from './pages/admin/UserProfile';
+import AllStatsView from './pages/admin/AllStatsView';
+import { ExamList, ExamDetail } from './pages/admin/exams';
 
 // Placeholder components for statistics and edit course
 const CourseStatistics = () => <div style={{padding:40}}><h2>Course Statistics (Placeholder)</h2></div>;
 const EditCourse = () => <div style={{padding:40}}><h2>Edit Course (Placeholder)</h2></div>;
+const ExamStart = () => <div style={{padding:40}}><h2>Start Exam (Placeholder)</h2></div>;
 
 // Scroll to top component
 const ScrollToTop = () => {
@@ -129,6 +133,16 @@ function AppContent() {
             {/* Admin routes */}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+            <Route path="/admin/profile" element={<AdminRoute><UserProfile /></AdminRoute>} />
+            <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+            <Route path="/admin/all-stats" element={<AdminRoute><AllStatsView /></AdminRoute>} />
+            
+            {/* Admin Exam Routes */}
+            <Route path="/admin/exams" element={<AdminRoute><ExamList /></AdminRoute>} />
+            <Route path="/admin/exams/:examId" element={<AdminRoute><ExamDetail /></AdminRoute>} />
+            <Route path="/admin/exams/:examId/edit" element={<AdminRoute><ExamDetail /></AdminRoute>} />
+            <Route path="/admin/exams/:examId/start" element={<AdminRoute><ExamStart /></AdminRoute>} />
+            
             <Route path="/admin/courses/:courseId" element={<AdminRoute><CourseQuestions /></AdminRoute>} />
             <Route path="/admin/courses/:courseId/statistics" element={<AdminRoute><CourseStatistics /></AdminRoute>} />
             <Route path="/admin/courses/:courseId/edit" element={<AdminRoute><EditCourse /></AdminRoute>} />

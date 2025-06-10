@@ -1,0 +1,158 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 207,C++,Graphs,Traversals (depth first breadth first Shortest Paths - Dijkstra),Hard,Complete Code,"Implement Breadth-First Search (BFS) in C++ for an undirected graph. Read N (nodes, 1-based) and M (edges), followed by M pairs of integers (u, v) representing edges, and an integer S (start node). Print nodes in BFS order starting from S.
+
+Input Format:
+- First line: N M S
+- Next M lines: u v (edges)
+Output Format: Space-separated integers (BFS order)
+Constraints: 1 ≤ N ≤ 100, 0 ≤ M ≤ N*(N-1)/2, 1 ≤ u, v, S ≤ N
+Example:
+Input:
+4 4 1
+1 2
+1 3
+2 4
+3 4
+Output:
+1 2 3 4","#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+void bfs(vector<vector<int>>& graph, int S, int N) {
+    vector<bool> visited(N + 1, false);
+    queue<int> q;
+    q.push(S);
+    visited[S] = true;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        cout << u << "" "";
+        for (int v : graph[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}
+
+int main() {
+    int N, M, S;
+    cin >> N >> M >> S;
+    vector<vector<int>> graph(N + 1);
+    for (int i = 0; i < M; i++) {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+    bfs(graph, S, N);
+    return 0;
+}","Input: 4 4 1
+1 2
+1 3
+2 4
+3 4 → Output: 1 2 3 4","Input: 3 2 2
+1 2
+2 3 → Output: 2 1 3",Input: 1 0 1 → Output: 1,"Input: 5 4 3
+1 3
+2 3
+3 4
+4 5 → Output: 3 1 2 4 5"
+CSCI 207,C++,Graphs,Traversals (depth first breadth first Shortest Paths - Dijkstra),Hard,Debug and Correct,"The following C++ code for Depth-First Search (DFS) has an error in the visited check. Fix the code.
+
+Incorrect Code:
+#include <iostream>
+#include <vector>
+using namespace std;
+void dfs(vector<vector<int>>& graph, vector<bool>& visited, int u) {
+    cout << u << "" "";
+    for (int v : graph[u]) {
+        if (!visited[v]) {  // Missing visited[u] = true
+            dfs(graph, visited, v);
+        }
+    }
+}
+int main() {
+    int N, M, S;
+    cin >> N >> M >> S;
+    vector<vector<int>> graph(N + 1);
+    for (int i = 0; i < M; i++) {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+    vector<bool> visited(N + 1, false);
+    dfs(graph, visited, S);
+    return 0;
+}","#include <iostream>
+#include <vector>
+using namespace std;
+void dfs(vector<vector<int>>& graph, vector<bool>& visited, int u) {
+    visited[u] = true;  // Corrected: mark current node visited
+    cout << u << "" "";
+    for (int v : graph[u]) {
+        if (!visited[v]) {
+            dfs(graph, visited, v);
+        }
+    }
+}
+int main() {
+    int N, M, S;
+    cin >> N >> M >> S;
+    vector<vector<int>> graph(N + 1);
+    for (int i = 0; i < M; i++) {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+    vector<bool> visited(N + 1, false);
+    dfs(graph, visited, S);
+    return 0;
+}","Input: 4 4 1
+1 2
+1 3
+2 4
+3 4 → Output: 1 2 4 3","Input: 3 2 2
+1 2
+2 3 → Output: 2 1 3",Input: 1 0 1 → Output: 1,"Input: 5 4 3
+1 3
+2 3
+3 4
+4 5 → Output: 3 1 2 4 5"
+CSCI 207,C++,Graphs,Traversals (depth first breadth first Shortest Paths - Dijkstra),Easy,Trace and Find Output,"What is the output of the following BFS code on the given graph?
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+void bfs(vector<vector<int>>& graph, int S) {
+    vector<bool> visited(graph.size(), false);
+    queue<int> q;
+    q.push(S);
+    visited[S] = true;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        cout << u << "" "";
+        for (int v : graph[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}
+int main() {
+    vector<vector<int>> graph(5);
+    graph[1].push_back(2);
+    graph[2].push_back(1);
+    graph[1].push_back(3);
+    graph[3].push_back(1);
+    graph[2].push_back(4);
+    graph[4].push_back(2);
+    bfs(graph, 1);
+    return 0;
+}",1 2 3 4,None,None,None,None

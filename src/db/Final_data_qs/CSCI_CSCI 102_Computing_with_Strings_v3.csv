@@ -1,0 +1,29 @@
+Course ID,Language,Topic,Description,Level,Question Type,Question,Solution,Test Case 1,Test Case 2,Test Case 3,Test Case 4
+CSCI 102,Python,Computing with Strings v3,String Input casting Evaluating Strings String Library,Easy,Complete Code,"Title: Capitalize String
+Description: Write a Python program that takes a lowercase string and prints it in uppercase.
+
+Input Format: A single lowercase string (no spaces).
+Output Format: The string in uppercase.
+Example:
+Input: hello
+Output:
+HELLO","s = input()
+print(s.upper())",Input: hello → Output: HELLO,Input: python → Output: PYTHON,Input: a → Output: A,Input: code → Output: CODE
+CSCI 102,Python,Computing with Strings v3,String Input casting Evaluating Strings String Library,Easy,Debug and Correct,"Title: Fix the String Length
+Description: The code should print the length of a string, but it’s incorrect. Fix it.
+
+Incorrect Code:
+s = input
+print(len(s))
+
+Input Format: A single string.
+Output Format: One integer (string length).
+Example:
+Input: test
+Output:
+4","s = input()
+print(len(s))",Input: test → Output: 4,Input: python → Output: 6,Input: a → Output: 1,Input: coding → Output: 6
+CSCI 102,Python,Computing with Strings v3,String Input casting Evaluating Strings String Library,Easy,Trace and Find Output,"Title: Trace the String Operation
+Description: What is the output of the following code if the input is ""python""?
+s = input()
+print(s[0].upper() + s[1:])",Python,,,,
