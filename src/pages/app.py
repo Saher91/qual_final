@@ -135,11 +135,18 @@ def format_question_for_frontend(q_data, internal_desired_type):
         return None
 
     # Base fields common to all question types
+    # For MCQ questions, use the actual Question field content as the question text
+    # For other types, use Description as a fallback if Question is used for task content
+    if frontend_type == 'mcq':
+        question_text = q_data.get('Question', '') or q_data.get('Description', '')
+    else:
+        question_text = q_data.get('Description', '')
+    
     formatted_q = {
         'id': q_data.get('id'),
         'type': frontend_type,
         'category': q_data.get('Topic', ''),
-        'question': q_data.get('Description', ''),
+        'question': question_text,
         'language': q_data.get('Language', '').lower(),
         'course_id': q_data.get('Course ID', ''),
         'time': q_data.get('time', 0)
@@ -245,7 +252,7 @@ def calculate_string_similarity(text1, text2):
         edit_sim = 1 - (edit_distance(text1, text2) / max_len)
         scores.append(edit_sim)
     
-    # 4. Cosine similarity (character-based)
+    # 4. Enhanced Cosine similarity (character-based with length penalty)
     def get_char_freq(text):
         freq = {}
         for char in text:
@@ -266,7 +273,15 @@ def calculate_string_similarity(text1, text2):
         
         if magnitude1 > 0 and magnitude2 > 0:
             cosine_sim = dot_product / (magnitude1 * magnitude2)
-            scores.append(cosine_sim)
+            
+            # Apply length penalty for missing/extra characters
+            len_diff = abs(len(text1) - len(text2))
+            max_len = max(len(text1), len(text2))
+            length_penalty = 1 - (len_diff / max_len) if max_len > 0 else 1
+            
+            # Weighted combination: 70% cosine similarity + 30% length penalty
+            enhanced_cosine = 0.7 * cosine_sim + 0.3 * length_penalty
+            scores.append(enhanced_cosine)
     
     # 5. Longest Common Subsequence similarity
     def lcs_length(X, Y):
@@ -288,7 +303,7 @@ def calculate_string_similarity(text1, text2):
     # Return the maximum similarity score
     return max(scores) if scores else 0.0
 
-def is_similar_answer(user_answer, expected_answer, threshold=0.8):
+def is_similar_answer(user_answer, expected_answer, threshold=0.85):
     """
     Check if user answer is similar enough to expected answer.
     
@@ -1495,13 +1510,47 @@ def check_mcq_answer():
             if frontend_type not in ['mcq']:
                 return jsonify({"status": "error", "message": f"Question type {frontend_type} is not supported for this endpoint"}), 400
 
-            # Get expected solution
-            expected_answer = question_data.get('solution', '').strip()
+            # Get expected solution and parse it to extract the correct answer
+            solution_text = question_data.get('solution', '').strip()
+            
+            # Parse the solution to extract the correct answer
+            # Expected formats:
+            # 1. "A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+            # 2. "A) option1 | B) option2 | answer:A"
+            # 3. Just the letter "A" or "B", etc.
+            
+            def extract_correct_answer(solution):
+                if not solution:
+                    return ''
+                
+                # Strategy 1: Look for "answer:" pattern
+                answer_match = re.search(r'answer:\s*([A-Za-z])', solution, re.IGNORECASE)
+                if answer_match:
+                    return answer_match.group(1).upper()
+                
+                # Strategy 2: Look for "correct:" pattern
+                correct_match = re.search(r'correct:\s*([A-Za-z])', solution, re.IGNORECASE)
+                if correct_match:
+                    return correct_match.group(1).upper()
+                
+                # Strategy 3: If solution is just a single letter, use it
+                if len(solution.strip()) == 1 and solution.strip().isalpha():
+                    return solution.strip().upper()
+                
+                # Strategy 4: Look for the last single letter in the solution
+                letters = re.findall(r'\b([A-Za-z])\b', solution)
+                if letters:
+                    return letters[-1].upper()
+                
+                # Fallback: return the whole solution for direct comparison
+                return solution.strip()
+            
+            expected_answer = extract_correct_answer(solution_text)
 
             # Clean both answers for comparison (be more lenient with MCQ answers)
             # Clean user answer, but use original selected_answer for saving
-            cleaned_user_answer_for_comp = clean_special_chars(selected_answer).lower()
-            cleaned_expected_answer = clean_special_chars(expected_answer).lower()
+            cleaned_user_answer_for_comp = clean_special_chars(selected_answer).strip().upper()
+            cleaned_expected_answer = clean_special_chars(expected_answer).strip().upper()
 
             # Compare answers - allow empty selected answer to be compared (will likely be incorrect)
             is_correct = cleaned_user_answer_for_comp == cleaned_expected_answer
@@ -2340,8 +2389,8 @@ def check_trace_answer():
             expected_solution = question_data.get('solution', '').strip()
 
             # Use similarity-based comparison instead of exact matching
-            # Set a configurable similarity threshold (0.8 means 80% similarity required)
-            similarity_threshold = 0.8
+            # Set a strict similarity threshold (0.85 means 85% similarity required)
+            similarity_threshold = 0.85
             
             # Calculate similarity and determine if answer is correct
             is_similar, similarity_score, comparison_details = is_similar_answer(

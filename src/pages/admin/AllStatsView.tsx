@@ -1072,8 +1072,8 @@ const AllStatsView = () => {
                   className="bg-gray-50 dark:bg-gray-700/50 p-6 rounded-lg shadow-sm"
                 >
                   <div className="flex items-center">
-                    <div className="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-full">
-                      <Database className="h-6 w-6 text-blue-500" />
+                    <div className="bg-green-100 dark:bg-green-900/30 p-3 rounded-full">
+                      <Database className="h-6 w-6 text-green-500" />
                     </div>
                     <div className="ml-4">
                       <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300">Total Questions</h3>

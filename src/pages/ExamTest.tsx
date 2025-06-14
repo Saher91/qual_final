@@ -790,17 +790,44 @@ const ExamTest = () => {
                const debugQuestion = q as DebugQuestion;
                let extractedCode = '';
                
-               // Enhanced regex to extract code between "Incorrect Code:" and "Input Format:"
-               const debugCodeMatch = debugQuestion.debugCorrectTask.match(/(?:Incorrect Code:|Buggy Code:)(.*?)(?:Input Format:|Input:|$)/s);
-               if (debugCodeMatch && debugCodeMatch[1]) {
-                 // Clean up the extracted code - remove markdown code blocks and extra whitespace
-                 let codeContent = debugCodeMatch[1].trim();
-                 
-                 // Remove markdown code block syntax if present
-                 codeContent = codeContent.replace(/^```[\w]*\s*\n?/gm, '').replace(/\n?```$/gm, '');
-                 
-                 // Clean up leading/trailing whitespace but preserve internal formatting
-                 extractedCode = codeContent.trim();
+              // Enhanced regex patterns to extract buggy code from various formats
+              const buggyCodePatterns = [
+                /(?:Incorrect\s*Code:|Buggy\s*Code:)\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+                /(?:Code\s*with\s*Bugs?:|Faulty\s*Code:|Wrong\s*Code:)\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+                /^\*\*(?:Incorrect\s*Code|Buggy\s*Code)\*\*:?\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+                // Look for code blocks anywhere in the content
+                /```[\w]*\s*\n(.*?)\n```/s,
+                // Look for content with specific headers
+                /(?:The\s*following\s*code|Given\s*code|Code\s*to\s*fix):\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is
+              ];
+              
+              // Try each pattern until we find code
+              for (const pattern of buggyCodePatterns) {
+                const match = debugQuestion.debugCorrectTask.match(pattern);
+                if (match && match[1] && match[1].trim()) {
+                  let codeContent = match[1].trim();
+                  
+                  // Clean up markdown code blocks and extra formatting
+                  codeContent = codeContent
+                    .replace(/^```[\w]*\s*\n?/gm, '')
+                    .replace(/\n?```$/gm, '')
+                    .replace(/^\*\*.*?\*\*:?\s*/gm, '')
+                    .trim();
+                  
+                  if (codeContent.length > 10) { // Only accept if we have substantial code
+                    extractedCode = codeContent;
+                    break;
+                  }
+                }
+              }
+              
+              // Debugging for development
+              if (process.env.NODE_ENV === 'development') {
+                console.log('Debug question buggy code extraction:', {
+                  found: !!extractedCode,
+                  codeLength: extractedCode.length,
+                  preview: extractedCode.substring(0, 100) + '...'
+                });
                }
                
                initialUserCode[q.id] = extractedCode;
@@ -927,8 +954,16 @@ const ExamTest = () => {
             setShowExplanations(prev => ({ ...prev, [questionId]: true }));
             reportStudentActivity(questionId, question.type, userAnswer, result.isCorrect || false, question);
         } else if (question.type === 'mcq') {
-          setCompilerResults(prev => ({ ...prev, [questionId]: { status: 'error', error: 'MCQ answer checking is not implemented.', phases: [{ name: 'Checking Answer', status: 'error', message: 'MCQ answer checking is not implemented.' }] } }));
-          toast.error('MCQ answer checking is not implemented.', { id: toastId });
+            const result = await studentServices.mcqAnswer(questionId, cleanedUserAnswer);
+            setCompilerResults(prev => ({ ...prev, [questionId]: result }));
+            if (result.isCorrect) {
+              toast.success("Correct answer!", { id: toastId });
+            } else {
+              toast.error("Incorrect answer.", { id: toastId });
+            }
+            setAnsweredQuestions(prev => new Set(prev).add(questionId));
+            setShowExplanations(prev => ({ ...prev, [questionId]: true }));
+            reportStudentActivity(questionId, question.type, userAnswer, result.isCorrect || false, question);
         }
     } catch (error: any) {
         console.error(`Error submitting answer for question ${questionId}:`, error);
@@ -1400,27 +1435,82 @@ const ExamTest = () => {
     const renderCompleteCodeContent = (question: CompleteCodeQuestion, selectedLanguage: string, isInteractable: boolean, areButtonsDisabled: boolean, results: CodeEvaluationResult | undefined) => {
         // Parse the complete code task content to separate description and format info
         const parseCompleteCodeContent = (content: string) => {
-          // Look for title and description
-          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
-          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Input Format:|Input:|$)/s);
+          if (!content) return { title: '', description: '', inputFormat: '', outputFormat: '', example: '', constraints: '', originalContent: content };
           
-          // Look for input/output format
-          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s);
-          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|Constraints:|$)/s);
+          // More comprehensive regex patterns with case insensitivity and flexible formatting
+          const titlePatterns = [
+            /^Title:\s*(.+?)(?:\n|$)/im,
+            /^Problem:\s*(.+?)(?:\n|$)/im,
+            /^Question:\s*(.+?)(?:\n|$)/im,
+            /^\*\*Title\*\*:?\s*(.+?)(?:\n|$)/im,
+            /^\*\*Problem\*\*:?\s*(.+?)(?:\n|$)/im
+          ];
           
-          // Look for example
-          const exampleMatch = content.match(/Example:\s*(.*?)(?:\nConstraints:|$)/s);
+          const descriptionPatterns = [
+            /Description:\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /Problem\s*Description:\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*Description\*\*:?\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /Task:\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            // Fallback: content from start until first major section
+            /^(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is
+          ];
           
-          // Look for constraints
-          const constraintsMatch = content.match(/Constraints:\s*(.*?)$/s);
+          const inputFormatPatterns = [
+            /Input\s*Format:\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /Input:\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*Input\s*Format\*\*:?\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*Input\*\*:?\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is
+          ];
+          
+          const outputFormatPatterns = [
+            /Output\s*Format:\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /Output:\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /^\*\*Output\s*Format\*\*:?\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /^\*\*Output\*\*:?\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is
+          ];
+          
+          const examplePatterns = [
+            /Example:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Examples:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Sample\s*Input\s*and\s*Output:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /^\*\*Example\*\*:?\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /^\*\*Examples\*\*:?\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Test\s*Case:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is
+          ];
+          
+          const constraintsPatterns = [
+            /Constraints:\s*(.*?)$/is,
+            /Constraint:\s*(.*?)$/is,
+            /^\*\*Constraints\*\*:?\s*(.*?)$/is,
+            /^\*\*Constraint\*\*:?\s*(.*?)$/is,
+            /Limitations:\s*(.*?)$/is,
+            /Note:\s*(.*?)$/is,
+            /Notes:\s*(.*?)$/is
+          ];
+          
+          // Helper function to find first match from multiple patterns
+          const findMatch = (patterns: RegExp[]) => {
+            for (const pattern of patterns) {
+              const match = content.match(pattern);
+              if (match && match[1] && match[1].trim()) {
+                return match[1].trim();
+              }
+            }
+            return '';
+          };
+          
+          // Add debugging for development
+          if (process.env.NODE_ENV === 'development') {
+            console.log('Parsing complete-code question content:', content.substring(0, 200) + '...');
+          }
           
           return {
-            title: titleMatch ? titleMatch[1].trim() : '',
-            description: descriptionMatch ? descriptionMatch[1].trim() : '',
-            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
-            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
-            example: exampleMatch ? exampleMatch[1].trim() : '',
-            constraints: constraintsMatch ? constraintsMatch[1].trim() : '',
+            title: findMatch(titlePatterns),
+            description: findMatch(descriptionPatterns),
+            inputFormat: findMatch(inputFormatPatterns),
+            outputFormat: findMatch(outputFormatPatterns),
+            example: findMatch(examplePatterns),
+            constraints: findMatch(constraintsPatterns),
             originalContent: content
           };
         };
@@ -1495,6 +1585,11 @@ const ExamTest = () => {
                     
                     {/* Fallback to original content if parsing fails */}
                     {!title && !description && !inputFormat && !outputFormat && !example && !constraints && (
+                      <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6">
+                        <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg flex items-center">
+                          <Info className="w-5 h-5 mr-2" />
+                          Complete Question Content:
+                        </h6>
                       <MarkdownRenderer 
                           content={originalContent} 
                           language={selectedLanguage} 
@@ -1502,7 +1597,30 @@ const ExamTest = () => {
                           isCodeBlock={false} 
                           allowCopy={true}
                           isQuestion={true}
-                      />
+                            className="text-yellow-700 dark:text-yellow-300"
+                        />
+                      </div>
+                    )}
+                    
+                    {/* Also show original content if some but not all sections are missing */}
+                    {(title || description || inputFormat || outputFormat || example || constraints) && 
+                     (!description || (!inputFormat && !outputFormat && !example)) && (
+                      <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg p-4 mt-4">
+                        <details className="cursor-pointer">
+                          <summary className="font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            View Complete Original Content
+                          </summary>
+                          <MarkdownRenderer 
+                              content={originalContent} 
+                              language={selectedLanguage} 
+                              fontSize="medium" 
+                              isCodeBlock={false} 
+                              allowCopy={true}
+                              isQuestion={true}
+                              className="text-gray-600 dark:text-gray-400 text-sm"
+                          />
+                        </details>
+                      </div>
                     )}
                 </div>
                 <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
@@ -1542,40 +1660,105 @@ const ExamTest = () => {
         
         // Enhanced parsing for debug content with better structure detection
         const parseDebugContent = (content: string) => {
-          // Look for title and description
-          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
-          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Incorrect Code:|Buggy Code:|Input Format:|Input:|$)/s);
+          if (!content) return { title: '', description: '', buggyCode: '', inputFormat: '', outputFormat: '', example: '', constraints: '', originalContent: content };
           
-          // Look for buggy/incorrect code
-          const buggyCodeMatch = content.match(/(?:Incorrect Code:|Buggy Code:)\s*(.*?)(?:\nInput Format:|Input:|Output Format:|Output:|$)/s);
+          // More comprehensive regex patterns for debug questions
+          const titlePatterns = [
+            /^Title:\s*(.+?)(?:\n|$)/im,
+            /^Problem:\s*(.+?)(?:\n|$)/im,
+            /^Question:\s*(.+?)(?:\n|$)/im,
+            /^\*\*Title\*\*:?\s*(.+?)(?:\n|$)/im,
+            /^\*\*Problem\*\*:?\s*(.+?)(?:\n|$)/im,
+            /^Debug\s*and\s*Correct:\s*(.+?)(?:\n|$)/im
+          ];
           
-          // Look for input/output format
-          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s);
-          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|Constraints:|$)/s);
+          const descriptionPatterns = [
+            /Description:\s*(.*?)(?:\n\s*\n|Incorrect\s*Code:|Buggy\s*Code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|```|$)/is,
+            /Problem\s*Description:\s*(.*?)(?:\n\s*\n|Incorrect\s*Code:|Buggy\s*Code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|```|$)/is,
+            /^\*\*Description\*\*:?\s*(.*?)(?:\n\s*\n|Incorrect\s*Code:|Buggy\s*Code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|```|$)/is,
+            /Task:\s*(.*?)(?:\n\s*\n|Incorrect\s*Code:|Buggy\s*Code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|```|$)/is,
+            // Fallback: content from start until code or major section
+            /^(.*?)(?:\n\s*\n|Incorrect\s*Code:|Buggy\s*Code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|```|$)/is
+          ];
           
-          // Look for example
-          const exampleMatch = content.match(/Example:\s*(.*?)(?:\nConstraints:|$)/s);
+          const buggyCodePatterns = [
+            /(?:Incorrect\s*Code:|Buggy\s*Code:)\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /(?:Code\s*with\s*Bugs?:|Faulty\s*Code:|Wrong\s*Code:)\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*(?:Incorrect\s*Code|Buggy\s*Code)\*\*:?\s*(.*?)(?:\n\s*\n|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            // Look for code blocks near the beginning
+            /```[\w]*\s*\n(.*?)\n```/s
+          ];
           
-          // Look for constraints
-          const constraintsMatch = content.match(/Constraints:\s*(.*?)$/s);
+          const inputFormatPatterns = [
+            /Input\s*Format:\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /Input:\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*Input\s*Format\*\*:?\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is,
+            /^\*\*Input\*\*:?\s*(.*?)(?:\n\s*\n|Output\s*Format:|Output:|Example:|Constraints:|$)/is
+          ];
           
-          // Clean buggy code if found
-          let cleanedBuggyCode = '';
-          if (buggyCodeMatch && buggyCodeMatch[1]) {
-            cleanedBuggyCode = buggyCodeMatch[1].trim()
+          const outputFormatPatterns = [
+            /Output\s*Format:\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /Output:\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /^\*\*Output\s*Format\*\*:?\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is,
+            /^\*\*Output\*\*:?\s*(.*?)(?:\n\s*\n|Example:|Constraints:|$)/is
+          ];
+          
+          const examplePatterns = [
+            /Example:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Examples:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Sample\s*Input\s*and\s*Output:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /^\*\*Example\*\*:?\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /^\*\*Examples\*\*:?\s*(.*?)(?:\n\s*\n|Constraints:|$)/is,
+            /Test\s*Case:\s*(.*?)(?:\n\s*\n|Constraints:|$)/is
+          ];
+          
+          const constraintsPatterns = [
+            /Constraints:\s*(.*?)$/is,
+            /Constraint:\s*(.*?)$/is,
+            /^\*\*Constraints\*\*:?\s*(.*?)$/is,
+            /^\*\*Constraint\*\*:?\s*(.*?)$/is,
+            /Limitations:\s*(.*?)$/is,
+            /Note:\s*(.*?)$/is,
+            /Notes:\s*(.*?)$/is
+          ];
+          
+          // Helper function to find first match from multiple patterns
+          const findMatch = (patterns: RegExp[]) => {
+            for (const pattern of patterns) {
+              const match = content.match(pattern);
+              if (match && match[1] && match[1].trim()) {
+                return match[1].trim();
+              }
+            }
+            return '';
+          };
+          
+          // Special handling for buggy code - clean markdown syntax
+          const findBuggyCode = () => {
+            const rawCode = findMatch(buggyCodePatterns);
+            if (!rawCode) return '';
+            
+            // Clean up markdown code blocks and extra formatting
+            return rawCode
               .replace(/^```[\w]*\s*\n?/gm, '')
               .replace(/\n?```$/gm, '')
+              .replace(/^\*\*.*?\*\*:?\s*/gm, '')
               .trim();
+          };
+          
+          // Add debugging for development
+          if (process.env.NODE_ENV === 'development') {
+            console.log('Parsing debug question content:', content.substring(0, 200) + '...');
           }
           
           return {
-            title: titleMatch ? titleMatch[1].trim() : '',
-            description: descriptionMatch ? descriptionMatch[1].trim() : '',
-            buggyCode: cleanedBuggyCode,
-            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
-            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
-            example: exampleMatch ? exampleMatch[1].trim() : '',
-            constraints: constraintsMatch ? constraintsMatch[1].trim() : '',
+            title: findMatch(titlePatterns),
+            description: findMatch(descriptionPatterns),
+            buggyCode: findBuggyCode(),
+            inputFormat: findMatch(inputFormatPatterns),
+            outputFormat: findMatch(outputFormatPatterns),
+            example: findMatch(examplePatterns),
+            constraints: findMatch(constraintsPatterns),
             originalContent: content
           };
         };
@@ -1673,6 +1856,11 @@ const ExamTest = () => {
                 
                 {/* Fallback to original content if parsing fails */}
                 {!title && !description && !buggyCode && !inputFormat && !outputFormat && !example && !constraints && (
+                  <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6">
+                    <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg flex items-center">
+                      <Info className="w-5 h-5 mr-2" />
+                      Complete Question Content:
+                    </h6>
                   <MarkdownRenderer 
                       content={originalContent} 
                       language={selectedLanguage} 
@@ -1680,7 +1868,30 @@ const ExamTest = () => {
                       isCodeBlock={false} 
                       allowCopy={true}
                       isQuestion={true}
-                  />
+                        className="text-yellow-700 dark:text-yellow-300"
+                    />
+                  </div>
+                )}
+                
+                {/* Also show original content if some but not all sections are missing */}
+                {(title || description || buggyCode || inputFormat || outputFormat || example || constraints) && 
+                 (!description || (!buggyCode && !inputFormat && !outputFormat && !example)) && (
+                  <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg p-4 mt-4">
+                    <details className="cursor-pointer">
+                      <summary className="font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        View Complete Original Content
+                      </summary>
+                      <MarkdownRenderer 
+                          content={originalContent} 
+                          language={selectedLanguage} 
+                          fontSize="medium" 
+                          isCodeBlock={false} 
+                          allowCopy={true}
+                          isQuestion={true}
+                          className="text-gray-600 dark:text-gray-400 text-sm"
+                      />
+                    </details>
+                  </div>
                 )}
               </div>
               <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
@@ -1717,30 +1928,154 @@ const ExamTest = () => {
      const renderTraceContent = (question: TraceQuestion, isInteractable: boolean, isSubmitAnswerDisabled: boolean, results: CodeEvaluationResult | undefined) => {
         // Enhanced parsing for trace content with better structure detection
         const parseTraceContent = (content: string) => {
-          // Look for title and description
-          const titleMatch = content.match(/^Title:\s*(.+?)(?:\n|$)/m);
-          const descriptionMatch = content.match(/Description:\s*(.*?)(?:\n\n|Input:|Input Format:|```|$)/s);
+          if (!content) return { title: '', description: '', code: '', inputFormat: '', outputFormat: '', example: '', originalContent: content };
           
-          // Look for the actual code to trace (could be in code blocks or after description)
-          const codeMatch = content.match(/```[\w]*\s*\n(.*?)\n```/s) || 
-                           content.match(/(?:Description:.*?)?\n\n(.*?)(?:\nInput Format:|Input:|$)/s);
+          // More comprehensive regex patterns for trace questions
+          const titlePatterns = [
+            /^Title:\s*(.+?)(?:\n|$)/im,
+            /^Problem:\s*(.+?)(?:\n|$)/im,
+            /^Question:\s*(.+?)(?:\n|$)/im,
+            /^\*\*Title\*\*:?\s*(.+?)(?:\n|$)/im,
+            /^\*\*Problem\*\*:?\s*(.+?)(?:\n|$)/im,
+            /^Trace\s*and\s*Find\s*Output:\s*(.+?)(?:\n|$)/im
+          ];
           
-          // Look for input format
-          const inputFormatMatch = content.match(/Input Format:\s*(.*?)(?:\nOutput Format:|Output:|$)/s) ||
-                                  content.match(/Input:\s*(.*?)(?:\nOutput:|$)/s);
-          const outputFormatMatch = content.match(/Output Format:\s*(.*?)(?:\nExample:|$)/s) ||
-                                   content.match(/Output:\s*(.*?)(?:\nExample:|$)/s);
+          const descriptionPatterns = [
+            /Description:\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            /Problem\s*Description:\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            /^\*\*Description\*\*:?\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            /Task:\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            /What\s*is\s*the\s*output\s*of\s*the\s*following\s*code[?:]?\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            /What\s*is\s*the\s*output\s*of:\s*(.*?)(?:\n\s*\n|Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|Input\s*Format:|Input:|Output\s*Format:|Output:|Example:|```|$)/is,
+            // For questions that start with explanation/context before showing code
+            /^([^`]*?)(?:\n\s*(?:Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|```[\w]*\s*\n))/is,
+            // Fallback: extract any meaningful text before code sections
+            /^((?:(?!Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|```[\w]*\s*\n).{10,})*?)(?:Code\s*to\s*trace:|Trace\s*the\s*following:|Given\s*code:|```[\w]*\s*\n|$)/is
+          ];
           
-          // Look for example
-          const exampleMatch = content.match(/Example:\s*(.*?)$/s);
+          const codePatterns = [
+            // Look for code blocks first (most specific)
+            /```[\w]*\s*\n(.*?)\n```/gs,
+            // Look for code after specific headers - don't stop at Input: if it's clearly part of code
+            /(?:Code\s*to\s*trace:|Trace\s*the\s*following\s*code:|Given\s*code:)\s*\n?(.*?)(?:\n\s*\n(?:Output\s*Format:|Output:|Example:|Your\s*Answer:|$))/is,
+            /^\*\*Code\s*to\s*trace\*\*:?\s*\n?(.*?)(?:\n\s*\n(?:Output\s*Format:|Output:|Example:|Your\s*Answer:|$))/is,
+            /^\*\*Code\*\*:?\s*\n?(.*?)(?:\n\s*\n(?:Output\s*Format:|Output:|Example:|Your\s*Answer:|$))/is,
+            // Look for indented code blocks (common in plain text)
+            /\n(\s{4,}.*(?:\n\s{4,}.*)*)/s,
+            // Look for code that appears to be Python/programming syntax - more comprehensive
+            /((?:def\s+\w+|class\s+\w+|if\s+.*:|for\s+.*:|while\s+.*:|print\s*\(|input\s*\(|import\s+\w+|from\s+\w+|Node\*?|struct\s+\w+|int\s+\w+|void\s+\w+).*(?:\n.*)*?)(?:\n\s*\n(?:Output\s*Format:|Output:|Example:|Your\s*Answer:|$))/is,
+            // Fallback: look for content between sections that looks like code
+            /(?:Description:.*?)?\n\n((?:(?!Output\s*Format:|Output:|Example:|Your\s*Answer:).|\n)*?)(?:\n(?:Output\s*Format:|Output:|Example:|Your\s*Answer:|$))/is
+          ];
+          
+          const inputFormatPatterns = [
+            // Only match input sections that clearly describe input format, not code
+            /Input\s*Format:\s*([^{};=\(\)\[\]]+?)(?:\n\s*\n|Output\s*Format:|Output:|Expected\s*Output:|Example:|$)/is,
+            /^\*\*Input\s*Format\*\*:?\s*([^{};=\(\)\[\]]+?)(?:\n\s*\n|Output\s*Format:|Output:|Expected\s*Output:|Example:|$)/is,
+            /Given\s*input:\s*([^{};=\(\)\[\]]+?)(?:\n\s*\n|Output\s*Format:|Output:|Expected\s*Output:|Example:|$)/is,
+            // Match input values like "If x = 7" but not code
+            /If\s+[\w_]+\s*=\s*([^{};=\(\)\[\]]+?)(?:\n|$)/im
+          ];
+          
+          const outputFormatPatterns = [
+            /Output\s*Format:\s*(.*?)(?:\n\s*\n|Example:|$)/is,
+            /Output:\s*(.*?)(?:\n\s*\n|Example:|$)/is,
+            /Expected\s*Output:\s*(.*?)(?:\n\s*\n|Example:|$)/is,
+            /^\*\*Output\s*Format\*\*:?\s*(.*?)(?:\n\s*\n|Example:|$)/is,
+            /^\*\*Output\*\*:?\s*(.*?)(?:\n\s*\n|Example:|$)/is,
+            /^\*\*Expected\s*Output\*\*:?\s*(.*?)(?:\n\s*\n|Example:|$)/is
+          ];
+          
+          const examplePatterns = [
+            /Example:\s*(.*?)$/is,
+            /Examples:\s*(.*?)$/is,
+            /Sample\s*Input\s*and\s*Output:\s*(.*?)$/is,
+            /^\*\*Example\*\*:?\s*(.*?)$/is,
+            /^\*\*Examples\*\*:?\s*(.*?)$/is,
+            /Test\s*Case:\s*(.*?)$/is,
+            /Sample\s*Run:\s*(.*?)$/is
+          ];
+          
+          // Helper function to find first match from multiple patterns
+          const findMatch = (patterns: RegExp[]) => {
+            for (const pattern of patterns) {
+              const match = content.match(pattern);
+              if (match && match[1] && match[1].trim()) {
+                return match[1].trim();
+              }
+            }
+            return '';
+          };
+          
+          // Enhanced code extraction with better cleaning
+          const findCode = () => {
+            // Try patterns in order of specificity
+            for (const pattern of codePatterns) {
+              const match = content.match(pattern);
+              if (match && match[1] && match[1].trim()) {
+                let rawCode = match[1].trim();
+                
+                // Clean up markdown code blocks and extra formatting
+                rawCode = rawCode
+                  .replace(/^```[\w]*\s*\n?/gm, '')
+                  .replace(/\n?```$/gm, '')
+                  .replace(/^\*\*.*?\*\*:?\s*/gm, '')
+                  .replace(/^Code\s*to\s*trace:\s*/gim, '')
+                  .replace(/^Trace\s*the\s*following\s*code:\s*/gim, '')
+                  .replace(/^Given\s*code:\s*/gim, '')
+                  .trim();
+                
+                // If this looks like actual code (has programming keywords or structure), use it
+                if (rawCode.length > 10 && (
+                  /(?:def\s+\w+|class\s+\w+|if\s+.*:|for\s+.*:|while\s+.*:|print\s*\(|input\s*\(|import\s+\w+|from\s+\w+|=\s*.*|return\s+|#.*)/i.test(rawCode) ||
+                  /^\s*[\w_]+\s*\(\s*.*\s*\)\s*$/m.test(rawCode) ||
+                  /^\s*[\w_]+\s*=\s*.*$/m.test(rawCode)
+                )) {
+                  return rawCode;
+                }
+              }
+            }
+            
+            // If no good code found, try to extract anything that looks code-like
+            const lines = content.split('\n');
+            const codeLines: string[] = [];
+            let inCodeSection = false;
+            
+            for (const line of lines) {
+              const trimmedLine = line.trim();
+              
+              // Start code section indicators
+              if (/(?:code\s*to\s*trace|trace\s*the\s*following|given\s*code|^```)/i.test(trimmedLine)) {
+                inCodeSection = true;
+                continue;
+              }
+              
+              // End code section indicators
+              if (inCodeSection && (/^(?:input|output|example|```$)/i.test(trimmedLine) || (!trimmedLine && codeLines.length > 0))) {
+                break;
+              }
+              
+              // Collect code lines
+              if (inCodeSection && trimmedLine) {
+                codeLines.push(line);
+              }
+            }
+            
+            return codeLines.length > 0 ? codeLines.join('\n').trim() : '';
+          };
+          
+          // Add debugging for development
+          if (process.env.NODE_ENV === 'development') {
+            console.log('Parsing trace question content:', content.substring(0, 200) + '...');
+          }
           
           return {
-            title: titleMatch ? titleMatch[1].trim() : '',
-            description: descriptionMatch ? descriptionMatch[1].trim() : '',
-            code: codeMatch ? codeMatch[1].trim() : '',
-            inputFormat: inputFormatMatch ? inputFormatMatch[1].trim() : '',
-            outputFormat: outputFormatMatch ? outputFormatMatch[1].trim() : '',
-            example: exampleMatch ? exampleMatch[1].trim() : '',
+            title: findMatch(titlePatterns),
+            description: findMatch(descriptionPatterns),
+            code: findCode(),
+            inputFormat: findMatch(inputFormatPatterns),
+            outputFormat: findMatch(outputFormatPatterns),
+            example: findMatch(examplePatterns),
             originalContent: content
           };
         };
@@ -1764,31 +2099,16 @@ const ExamTest = () => {
                    {/* Description - Enhanced */}
                    {description && (
                      <div className="mb-8">
-                       <div className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg whitespace-pre-line">
-                         {description}
+                       <h5 className="font-bold text-gray-800 dark:text-gray-200 mb-4 text-xl">Description:</h5>
+                       <div className="bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg p-6">
+                         <div className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg whitespace-pre-line">
+                           {description}
+                         </div>
                        </div>
                      </div>
                    )}
                    
-                   {/* Code Section - Enhanced */}
-                   {code && (
-                     <div className="mb-8">
-                       <h5 className="font-semibold text-purple-800 dark:text-purple-200 mb-4 text-lg flex items-center">
-                         <Code className="w-5 h-5 mr-2" />
-                         Code to Trace:
-                       </h5>
-                       <div className="bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg p-6">
-                         <MarkdownRenderer 
-                             content={code} 
-                             language={question.language || 'python'} 
-                             fontSize="large" 
-                             isCodeBlock={true} 
-                             allowCopy={true}
-                             isQuestion={true}
-                         />
-                       </div>
-                     </div>
-                   )}
+
                    
                    {/* Format Information Grid - Enhanced */}
                    {(inputFormat || outputFormat) && (
@@ -1823,32 +2143,39 @@ const ExamTest = () => {
                      </div>
                    )}
                    
-                   {/* Fallback to original content if parsing fails */}
+                   {/* Fallback to original content if parsing completely fails */}
                    {!title && !description && !code && !inputFormat && !outputFormat && !example && (
+                     <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6">
+                       <h6 className="font-bold text-yellow-800 dark:text-yellow-200 mb-3 text-lg flex items-center">
+                         <Info className="w-5 h-5 mr-2" />
+                         Question Content:
+                       </h6>
                      <MarkdownRenderer 
                          content={originalContent} 
                          language={question.language || 'python'} 
                          fontSize="large" 
-                         isCodeBlock={true} 
+                           isCodeBlock={false} 
                          allowCopy={true}
                          isQuestion={true}
-                     />
+                           className="text-yellow-700 dark:text-yellow-300"
+                       />
+                     </div>
                    )}
                  </div>
-                 <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
-                   <h4 className="font-medium text-gray-900 dark:text-white text-xl mb-4 flex items-center">
-                     <Terminal className="w-6 h-6 mr-3 text-purple-500" /> Your Answer:
+                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-8 rounded-xl mb-6 shadow-lg border-2 border-green-200 dark:border-green-700">
+                   <h4 className="font-bold text-green-800 dark:text-green-200 text-xl mb-6 flex items-center">
+                     <Terminal className="w-6 h-6 mr-3" /> Your Answer:
                    </h4>
-                   <div className="font-mono text-base bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                   <div className="bg-white dark:bg-gray-800 border-2 border-green-300 dark:border-green-600 rounded-xl shadow-inner">
                      <SolutionTextarea
                        value={userTextAnswers[question.id] ?? ''}
                        onChange={(value: string) => handleTextAnswerChange(question.id, value)}
-                       className={`w-full h-20 p-6 font-mono text-lg border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`}
+                       className={`w-full h-24 p-6 font-mono text-xl border-0 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-green-500/50 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`}
                        placeholder="Type the exact final output value here..."
                        disabled={!isInteractable}
                      />
                    </div>
-                   <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                   <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
                      <p className="text-blue-700 dark:text-blue-300 text-base leading-relaxed">
                        <Info className="inline-block w-5 h-5 mr-2"/> 
                        <strong>Instructions:</strong> Enter only the final output value that would be produced by the code. 
@@ -1871,36 +2198,218 @@ const ExamTest = () => {
 
      const renderMcqContent = (question: MCQQuestion, isInteractable: boolean, isSubmitAnswerDisabled: boolean, results: CodeEvaluationResult | undefined) => {
         const mcqResults = compilerResults[question.id];
-         return (
+        
+        // Enhanced MCQ solution parsing with multiple format support
+        const parseMcqSolution = (solution: string) => {
+          if (!solution) return { options: [], correctAnswer: '', questionText: '' };
+          
+          // Try multiple parsing strategies
+          
+          // Strategy 1: "A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+          let parts = solution.split(/\s+answer:\s*/i);
+          if (parts.length >= 2) {
+            const optionsText = parts[0].trim();
+            const correctAnswer = parts[1].trim();
+            
+            // Split options by "|" and clean them up
+            const options = optionsText.split('|').map(option => option.trim()).filter(option => option.length > 0);
+            
+            if (options.length > 0) {
+              return { options, correctAnswer, questionText: '' };
+            }
+          }
+          
+          // Strategy 2: Look for options without explicit "answer:" separator
+          // Format: "A) option1 | B) option2 | C) option3 | D) option4"
+          const pipeOptions = solution.split('|').map(option => option.trim()).filter(option => option.length > 0);
+          if (pipeOptions.length >= 2) {
+            // Try to extract answer from the last option or look for patterns
+            const lastOption = pipeOptions[pipeOptions.length - 1];
+            const answerMatch = lastOption.match(/answer:\s*([A-Z])/i);
+            if (answerMatch) {
+              const correctAnswer = answerMatch[1].toUpperCase();
+              const cleanOptions = pipeOptions.slice(0, -1);
+              cleanOptions.push(lastOption.replace(/\s*answer:\s*[A-Z]/i, '').trim());
+              return { options: cleanOptions.filter(opt => opt.length > 0), correctAnswer, questionText: '' };
+            }
+            return { options: pipeOptions, correctAnswer: '', questionText: '' };
+          }
+          
+          // Strategy 3: Look for newline-separated options
+          const lineOptions = solution.split('\n').map(line => line.trim()).filter(line => line.length > 0 && /^[A-Z]\)/.test(line));
+          if (lineOptions.length >= 2) {
+            // Look for answer indication
+            const answerMatch = solution.match(/answer:\s*([A-Z])/i) || solution.match(/correct:\s*([A-Z])/i);
+            const correctAnswer = answerMatch ? answerMatch[1].toUpperCase() : '';
+            return { options: lineOptions, correctAnswer, questionText: '' };
+          }
+          
+          // Strategy 4: Fallback - no clear options found
+          return { options: [], correctAnswer: '', questionText: '' };
+        };
+        
+        const { options, correctAnswer } = parseMcqSolution(question.answer || '');
+        const selectedAnswer = userTextAnswers[question.id] ?? '';
+        
+        // Get the actual question text - for MCQ, the question field contains the question
+        const questionText = question.question || 'Question text not available';
+        
+        return (
             <>
-                 <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
-                   <h4 className="font-medium text-gray-900 dark:text-white text-lg mb-2">Your Answer:</h4>
+                {/* Options Display */}
+                {options.length > 0 ? (
+                  <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-8 rounded-xl mb-6 shadow-lg border-2 border-purple-200 dark:border-purple-700">
+                    <h4 className="font-bold text-purple-800 dark:text-purple-200 text-xl mb-6 flex items-center">
+                      <HelpCircle className="w-6 h-6 mr-3" />
+                      Select Your Answer:
+                    </h4>
+                    <div className="space-y-4">
+                      {options.map((option, index) => {
+                        const optionMatch = option.match(/^([A-Z])\)\s*(.+)$/);
+                        const optionLetter = optionMatch ? optionMatch[1] : String.fromCharCode(65 + index);
+                        const optionText = optionMatch ? optionMatch[2] : option.replace(/^[A-Z]\)\s*/, '');
+                        const isSelected = selectedAnswer === optionLetter || selectedAnswer === optionLetter.toLowerCase();
+                        
+                        return (
+                          <motion.button
+                            key={index}
+                            type="button"
+                            onClick={() => isInteractable ? handleTextAnswerChange(question.id, optionLetter) : undefined}
+                            disabled={!isInteractable}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
+                            className={`w-full p-5 text-left rounded-xl border-2 transition-all duration-200 text-base ${
+                              isSelected
+                                ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200 shadow-md transform scale-[1.02]'
+                                : isInteractable
+                                  ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-purple-300 dark:hover:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/10 text-gray-700 dark:text-gray-300'
+                                  : 'border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+                            }`}
+                          >
+                            <div className="flex items-center">
+                              <div className={`w-8 h-8 rounded-full border-2 mr-4 flex items-center justify-center text-sm font-bold ${
+                                isSelected
+                                  ? 'border-purple-500 bg-purple-500 text-white'
+                                  : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400'
+                              }`}>
+                                {isSelected ? '✓' : optionLetter}
+                              </div>
+                              <span className="flex-1 text-lg">{optionLetter}) {optionText}</span>
+                            </div>
+                          </motion.button>
+                        );
+                      })}
+                    </div>
+                    
+                    {selectedAnswer && (
+                      <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                        <p className="text-blue-700 dark:text-blue-300 text-base flex items-center">
+                          <Info className="inline-block w-5 h-5 mr-2"/> 
+                          <strong>Selected:</strong> {selectedAnswer}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  // Fallback for questions without parsed options - show the raw data and allow manual input
+                  <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg mb-6 shadow-sm border border-gray-200 dark:border-gray-700">
+                    <h4 className="font-medium text-gray-900 dark:text-white text-lg mb-4">Multiple Choice Question</h4>
+                    
+                    {/* Show the raw answer data in a more readable format */}
+                    <div className="mb-4 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                      <p className="text-yellow-700 dark:text-yellow-300 text-sm mb-2">
+                        <Info className="inline-block w-4 h-4 mr-2"/> 
+                        Options format not recognized. Raw solution data:
+                      </p>
+                      <div className="bg-white dark:bg-gray-800 p-3 rounded border border-yellow-300 dark:border-yellow-700 max-h-32 overflow-y-auto">
+                        <pre className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+                          {question.answer || 'No answer data available'}
+                        </pre>
+                      </div>
+                      <p className="text-yellow-600 dark:text-yellow-400 text-xs mt-2">
+                        Expected format: "A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+                      </p>
+                    </div>
+                    
+                    <h5 className="font-medium text-gray-900 dark:text-white text-base mb-2">Your Answer:</h5>
                     <div className="font-mono text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
                       <SolutionTextarea
                         className={`w-full h-20 p-4 font-mono text-base border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500 resize-none ${isInteractable ? '' : 'cursor-not-allowed'}`}
                         value={userTextAnswers[question.id] ?? ''}
                         onChange={(value: string) => handleTextAnswerChange(question.id, value)}
-                        placeholder="Enter your answer here (e.g., '8', or 'Option A')..."
+                        placeholder="Enter your answer here (e.g., 'A', 'B', 'C', or 'D')..."
                         disabled={!isInteractable}
                       />
                     </div>
-                 </div>
+                  </div>
+                )}
+
                {!(testFinished && showExamAnalysis) && (
                    <div className="flex flex-wrap gap-2 mb-4">
-                     <button onClick={() => handleSubmitAnswer(question.id)} className={`flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base`} disabled={isSubmitAnswerDisabled || mcqResults?.status === 'submitting'}>
-                         {mcqResults?.status === 'submitting' ? (<><div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> Submitting...</>) : (<><Send className="w-4 h-4 mr-2" /> Submit Answer</>)}
+                     <button 
+                       onClick={() => handleSubmitAnswer(question.id)} 
+                       className={`flex items-center justify-center px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base`} 
+                       disabled={isSubmitAnswerDisabled || mcqResults?.status === 'submitting'}
+                     >
+                         {mcqResults?.status === 'submitting' ? (
+                           <>
+                             <div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div> 
+                             Submitting...
+                           </>
+                         ) : (
+                           <>
+                             <Send className="w-4 h-4 mr-2" /> 
+                             Submit Answer
+                           </>
+                         )}
                      </button>
                    </div>
                )}
+               
                 {mcqResults && (mcqResults.status !== 'running' && mcqResults.status !== 'submitting' || mcqResults.summary) && (
                    <div className="mt-6">
-                       <div className={`p-4 rounded-lg ${mcqResults?.isCorrect ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200' : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-200'}`}>
-                           <p className="font-semibold flex items-center">{mcqResults?.isCorrect ? <CheckCircle className="h-5 w-5 mr-2" /> : <XCircle className="h-5 w-5 mr-2" />}{mcqResults?.summary || (mcqResults?.isCorrect ? 'Correct' : 'Incorrect')}</p>
-                            {mcqResults?.error && (<p className="mt-2 text-sm text-red-600 dark:text-red-400">Error: {mcqResults.error}</p>)}
+                       <div className={`p-4 rounded-lg border-2 ${mcqResults?.isCorrect ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-200 border-green-200 dark:border-green-700' : 'bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-200 border-red-200 dark:border-red-700'}`}>
+                           <p className="font-semibold flex items-center mb-2">
+                             {mcqResults?.isCorrect ? <CheckCircle className="h-5 w-5 mr-2" /> : <XCircle className="h-5 w-5 mr-2" />}
+                             {mcqResults?.isCorrect ? 'Correct answer!' : 'Incorrect answer'}
+                           </p>
+                           {!mcqResults?.isCorrect && (
+                             <div className="mt-2 text-sm">
+                               <p><strong>Your Answer:</strong> {selectedAnswer || 'No answer selected'}</p>
+                               {correctAnswer && (
+                                 <p><strong>Correct Answer:</strong> {correctAnswer}</p>
+                               )}
+                               {!correctAnswer && question.answer && (
+                                 <div className="mt-2">
+                                   <p><strong>Solution Information:</strong></p>
+                                   <div className="bg-gray-100 dark:bg-gray-800 p-2 rounded text-xs mt-1">
+                                     {question.answer}
+                                   </div>
+                                 </div>
+                               )}
+                             </div>
+                           )}
+                           {mcqResults?.isCorrect && selectedAnswer && (
+                             <p className="text-sm">
+                               <strong>Your Answer:</strong> {selectedAnswer}
+                             </p>
+                           )}
+                           {mcqResults?.error && (
+                             <p className="mt-2 text-sm opacity-75">Error: {mcqResults.error}</p>
+                           )}
                        </div>
                    </div>
                 )}
-                 {mcqResults && (mcqResults.status === 'running' || mcqResults.status === 'submitting') && !mcqResults?.summary && (<div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700"><p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center"><div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>Checking answer...</p></div>)}
+                
+                {mcqResults && (mcqResults.status === 'running' || mcqResults.status === 'submitting') && !mcqResults?.summary && (
+                  <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-blue-300 dark:border-blue-700">
+                    <p className="text-blue-700 dark:text-blue-300 animate-pulse flex items-center">
+                      <div className="animate-spin h-5 w-5 mr-2 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></div>
+                      Checking answer...
+                    </p>
+                  </div>
+                )}
             </>
            );
      };

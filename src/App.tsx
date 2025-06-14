@@ -30,11 +30,11 @@ import QuestionEditor from './pages/admin/QuestionEditor';
 import QuestionReview from './pages/admin/QuestionReview';
 import UserProfile from './pages/admin/UserProfile';
 import AllStatsView from './pages/admin/AllStatsView';
+import EditCourse from './pages/admin/EditCourse';
 import { ExamList, ExamDetail } from './pages/admin/exams';
 
 // Placeholder components for statistics and edit course
 const CourseStatistics = () => <div style={{padding:40}}><h2>Course Statistics (Placeholder)</h2></div>;
-const EditCourse = () => <div style={{padding:40}}><h2>Edit Course (Placeholder)</h2></div>;
 const ExamStart = () => <div style={{padding:40}}><h2>Start Exam (Placeholder)</h2></div>;
 
 // Scroll to top component

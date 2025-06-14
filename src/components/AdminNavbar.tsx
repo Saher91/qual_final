@@ -36,7 +36,7 @@ const AdminNavbar: React.FC<AdminNavbarProps> = ({ title = "Admin Dashboard" }) 
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/admin/dashboard" className="flex-shrink-0 flex items-center">
-              <Database className="h-8 w-8 text-blue-600 mr-2" />
+              <Database className="h-8 w-8 text-green-600 mr-2" />
               <span className="text-xl font-bold text-gray-900 dark:text-white hidden md:block">
                 {title}
               </span>

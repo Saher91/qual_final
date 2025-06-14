@@ -8,7 +8,8 @@ QUESTIONS_PER_EXAM = 10
 QUESTION_TYPES = {
     'COMPLETE_CODE': 'Complete Code Task',
     'DEBUG': 'Debug and Correct Task',
-    'TRACE': 'Trace and Find Output Task'
+    'TRACE': 'Trace and Find Output Task',
+    'MCQ': 'Multiple Choice Question'
 }
 
 # Topics Order (for display and organization)
@@ -46,9 +47,10 @@ SUPPORTED_LANGUAGES = {
 
 # Question Distribution Settings
 QUESTION_DISTRIBUTION: Dict[str, int] = {
-    'Complete Code Task': 4,
-    'Debug and Correct Task': 3,
-    'Trace and Find Output Task': 3
+    'Complete Code Task': 3,
+    'Debug and Correct Task': 2,
+    'Trace and Find Output Task': 3,
+    'Multiple Choice Question': 2
 }
 
 # Topic Distribution (percentage of questions from each topic)

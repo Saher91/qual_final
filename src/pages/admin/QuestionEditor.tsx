@@ -374,6 +374,47 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
     }
   };
 
+  // Parse MCQ solution format to extract options and correct answer
+  const parseMcqSolution = (solution: string) => {
+    if (!solution) return { options: [], correctAnswer: '', isValid: false };
+    
+    try {
+      // Strategy 1: "A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+      let parts = solution.split(/\s+answer:\s*/i);
+      if (parts.length >= 2) {
+        const optionsText = parts[0].trim();
+        const correctAnswer = parts[1].trim();
+        
+        // Split options by "|" and clean them up
+        const options = optionsText.split('|').map(option => option.trim()).filter(option => option.length > 0);
+        
+        if (options.length > 0) {
+          return { options, correctAnswer, isValid: true };
+        }
+      }
+      
+      // Strategy 2: Look for options without explicit "answer:" separator
+      const pipeOptions = solution.split('|').map(option => option.trim()).filter(option => option.length > 0);
+      if (pipeOptions.length >= 2) {
+        // Try to extract answer from the last option or look for patterns
+        const lastOption = pipeOptions[pipeOptions.length - 1];
+        const answerMatch = lastOption.match(/answer:\s*([A-Z])/i);
+        if (answerMatch) {
+          const correctAnswer = answerMatch[1].toUpperCase();
+          const cleanOptions = pipeOptions.slice(0, -1);
+          cleanOptions.push(lastOption.replace(/\s*answer:\s*[A-Z]/i, '').trim());
+          return { options: cleanOptions.filter(opt => opt.length > 0), correctAnswer, isValid: true };
+        }
+        return { options: pipeOptions, correctAnswer: '', isValid: true };
+      }
+      
+      return { options: [], correctAnswer: '', isValid: false };
+    } catch (error) {
+      console.error('Error parsing MCQ solution:', error);
+      return { options: [], correctAnswer: '', isValid: false };
+    }
+  };
+
   return (
     <AdminLayout>
       <div className="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mb-8">
@@ -633,9 +674,30 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
                 value={formData.solution || ''}
                 onChange={handleChange}
                 rows={6}
-                placeholder="Enter the solution or expected answer..."
+                placeholder={formData.type === 'mcq' 
+                  ? "For MCQ: Enter options and answer like: A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+                  : "Enter the solution or expected answer..."
+                }
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono"
               />
+              
+              {formData.type === 'mcq' && (
+                <div className="mt-3 p-3 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+                  <h4 className="text-sm font-semibold text-purple-800 dark:text-purple-200 mb-2">MCQ Format Guide:</h4>
+                  <p className="text-sm text-purple-700 dark:text-purple-300 mb-2">
+                    Use the following format for multiple choice questions:
+                  </p>
+                  <code className="text-xs bg-purple-100 dark:bg-purple-900/40 px-2 py-1 rounded text-purple-800 dark:text-purple-200">
+                    A) First option | B) Second option | C) Third option | D) Fourth option answer:B
+                  </code>
+                  <ul className="text-xs text-purple-600 dark:text-purple-400 mt-2 space-y-1">
+                    <li>• Separate options with " | " (pipe with spaces)</li>
+                    <li>• Start each option with letter and closing parenthesis (A), B), etc.)</li>
+                    <li>• End with "answer:" followed by the correct letter</li>
+                    <li>• The correct answer letter should match one of your options</li>
+                  </ul>
+                </div>
+              )}
               
               <AnimatePresence>
                 {previewSolution && formData.solution && (
@@ -647,14 +709,95 @@ const QuestionEditor: React.FC<QuestionEditorProps> = ({
                     className="mt-3 border-t border-gray-200 dark:border-gray-700 pt-3 overflow-hidden"
                   >
                     <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Preview:</p>
-                    <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
-                      <ReactMarkdown
-                        rehypePlugins={[rehypeSanitize, rehypeRaw]}
-                        remarkPlugins={[remarkGfm]}
-                      >
-                        {formData.solution}
-                      </ReactMarkdown>
-                    </div>
+                    {formData.type === 'mcq' ? (
+                      // Special MCQ Preview
+                      (() => {
+                        const { options, correctAnswer, isValid } = parseMcqSolution(formData.solution);
+                        
+                        return (
+                          <div className="p-4 bg-white dark:bg-gray-800 rounded-lg">
+                            {isValid && options.length > 0 ? (
+                              <div className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-900/20 dark:to-violet-900/20 border border-purple-200 dark:border-purple-700 rounded-lg p-4">
+                                <h4 className="text-sm font-semibold text-purple-800 dark:text-purple-200 mb-3 flex items-center">
+                                  <FileQuestion className="h-4 w-4 mr-2" />
+                                  Multiple Choice Options
+                                </h4>
+                                
+                                <div className="space-y-2">
+                                  {options.map((option, index) => {
+                                    const optionMatch = option.match(/^([A-Z])\)\s*(.+)$/);
+                                    const optionLetter = optionMatch ? optionMatch[1] : String.fromCharCode(65 + index);
+                                    const optionText = optionMatch ? optionMatch[2] : option.replace(/^[A-Z]\)\s*/, '');
+                                    const isCorrect = optionLetter === correctAnswer.toUpperCase();
+                                    
+                                    return (
+                                      <div
+                                        key={index}
+                                        className={`p-3 rounded border flex items-center text-sm ${
+                                          isCorrect
+                                            ? 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-700'
+                                            : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                                        }`}
+                                      >
+                                        <div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-3 ${
+                                          isCorrect 
+                                            ? 'bg-green-500 text-white'
+                                            : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                                        }`}>
+                                          {isCorrect ? '✓' : optionLetter}
+                                        </div>
+                                        <span className={`${
+                                          isCorrect 
+                                            ? 'text-green-800 dark:text-green-200 font-medium' 
+                                            : 'text-gray-700 dark:text-gray-300'
+                                        }`}>
+                                          {optionLetter}) {optionText}
+                                        </span>
+                                        {isCorrect && (
+                                          <span className="ml-auto text-xs text-green-600 dark:text-green-400 font-medium">
+                                            Correct
+                                          </span>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                                
+                                {correctAnswer && (
+                                  <div className="mt-3 p-2 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded text-xs">
+                                    <span className="text-green-700 dark:text-green-300 font-medium">
+                                      Correct Answer: {correctAnswer.toUpperCase()}
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              // Fallback for invalid MCQ format
+                              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-300 dark:border-yellow-700 rounded p-3">
+                                <p className="text-sm text-yellow-700 dark:text-yellow-300 mb-2">
+                                  ⚠️ MCQ format not recognized. Expected: "A) option1 | B) option2 | C) option3 | D) option4 answer:C"
+                                </p>
+                                <div className="bg-white dark:bg-gray-800 border border-yellow-300 dark:border-yellow-600 rounded p-2">
+                                  <pre className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+                                    {formData.solution}
+                                  </pre>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()
+                    ) : (
+                      // Regular markdown preview for other types
+                      <div className="p-4 bg-white dark:bg-gray-800 rounded-lg prose dark:prose-invert prose-sm max-w-none">
+                        <ReactMarkdown
+                          rehypePlugins={[rehypeSanitize, rehypeRaw]}
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {formData.solution}
+                        </ReactMarkdown>
+                      </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>

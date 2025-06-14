@@ -169,7 +169,12 @@ const CourseQuestions = () => {
   // UI states
   const [expandedQuestionId, setExpandedQuestionId] = useState<number | null>(null);
   const [showFilterPanel, setShowFilterPanel] = useState(false);
-  const [viewMode, setViewMode] = useState<'list' | 'topic' | 'stats'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'topic' | 'stats'>(() => {
+    // Get initial view mode from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const view = urlParams.get('view');
+    return (view === 'stats' || view === 'topic') ? view : 'list';
+  });
 
   // Delete confirmation
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -1146,7 +1151,7 @@ const CourseQuestions = () => {
               <ArrowLeft className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </button>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
-              <Database className="h-7 w-7 mr-3 text-blue-500" />
+              <Database className="h-7 w-7 mr-3 text-green-500" />
               {courseId} Question Bank
             </h1>
           </div>
